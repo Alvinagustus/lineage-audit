@@ -38,7 +38,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lineage â€” Whole-Corpus Methodology Audit on SubQ Savant 1.4 &amp; Snap 1.3</title>
+<title>Lineage — Whole-Corpus Methodology Audit on SubQ Savant 1.4 &amp; Snap 1.3</title>
 <meta name="description" content="Audit 80 real arXiv LaTeX papers in one 1.92M-token SubQ Savant 1.4 context window, verified verbatim and calibrated with SubQ Snap 1.3.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -258,16 +258,16 @@ const html = `<!doctype html>
         </div>
         <aside class="specimen" aria-label="Verified citation telephone specimen">
           <div class="specimen-head">
-            <span class="specimen-title">citation_telephone Â· 2312.06635 â†” 2404.02882</span>
+            <span class="specimen-title">citation_telephone · 2312.06635 ↔ 2404.02882</span>
             <span class="specimen-score">Snap 1.3: 99.8%</span>
           </div>
           <p class="specimen-why">LASP characterizes GLA as using data-independent gating, inverting GLA's own stated mechanism.</p>
           <div class="specimen-q">
-            <span>GLA (arXiv:2312.06635) Â· Verbatim LaTeX</span>
+            <span>GLA (arXiv:2312.06635) · Verbatim LaTeX</span>
             In this work, we consider a data-dependent gating mechanism for linear attention.
           </div>
           <div class="specimen-q b">
-            <span>LASP (arXiv:2404.02882) Â· Verbatim LaTeX</span>
+            <span>LASP (arXiv:2404.02882) · Verbatim LaTeX</span>
             GLA~\\citep{yang2023gated} introduces data-independent gating and a hardware-efficient training algorithm.
           </div>
         </aside>
@@ -283,7 +283,7 @@ const html = `<!doctype html>
         <div class="ablation-grid" id="ablation-arms"></div>
         <div class="callout-proof">
           <div>
-            <strong>10 / 10 flagship whole-corpus findings missed by BM25 Top-60 RAG</strong> â€” because 60 retrieved chunks only touch <strong>24 of 80 papers</strong> (70% of the corpus stays invisible).
+            <strong>10 / 10 flagship whole-corpus findings missed by BM25 Top-60 RAG</strong> — because 60 retrieved chunks only touch <strong>24 of 80 papers</strong> (70% of the corpus stays invisible).
           </div>
           <button class="btn btn-outline" id="toggle-rag-btn" style="padding:8px 14px;font-size:13px">Inspect RAG arm findings</button>
         </div>
@@ -395,7 +395,7 @@ const html = `<!doctype html>
 
   <footer>
     <div class="container">
-      Lineage Â· Whole-corpus methodology audit built with SubQ Savant 1.4 &amp; SubQ Snap 1.3 Â· MIT License Â· <a href="https://github.com/Alvinagustus/lineage-audit" target="_blank" rel="noopener">github.com/Alvinagustus/lineage-audit</a>
+      Lineage · Whole-corpus methodology audit built with SubQ Savant 1.4 &amp; SubQ Snap 1.3 · MIT License · <a href="https://github.com/Alvinagustus/lineage-audit" target="_blank" rel="noopener">github.com/Alvinagustus/lineage-audit</a>
     </div>
   </footer>
 
@@ -424,20 +424,20 @@ document.getElementById('ablation-arms').innerHTML = [
   {
     cls: 'arm winner',
     title: 'Whole-Corpus SubQ Savant 1.4 (Lineage)',
-    meta: w.prompt_tokens.toLocaleString('en-US') + ' input tokens Â· 80/80 papers visible Â· no chunking',
+    meta: w.prompt_tokens.toLocaleString('en-US') + ' input tokens · 80/80 papers visible · no chunking',
     rows: [
       ['Papers visible in context', '80 / 80 (100%)', 100, ''],
-      ['High-confidence conflicts (Snap â‰¥ 75%)', w.snap_high_conf + ' / ' + w.verified_conflicts, Math.round((w.snap_high_conf / 11) * 100), ''],
+      ['High-confidence conflicts (Snap ≥ 75%)', w.snap_high_conf + ' / ' + w.verified_conflicts, Math.round((w.snap_high_conf / 11) * 100), ''],
       ['Avg Snap 1.3 semantic entailment', (w.snap_avg_conf * 100).toFixed(1) + '%', Math.round(w.snap_avg_conf * 100), ''],
     ],
   },
   {
     cls: 'arm',
     title: 'BM25 Top-60 Chunk RAG + Savant 1.4',
-    meta: r.prompt_tokens.toLocaleString('en-US') + ' input tokens Â· ' + r.papers_touched + '/80 papers visible Â· ' + r.total_chunks.toLocaleString('en-US') + ' chunks',
+    meta: r.prompt_tokens.toLocaleString('en-US') + ' input tokens · ' + r.papers_touched + '/80 papers visible · ' + r.total_chunks.toLocaleString('en-US') + ' chunks',
     rows: [
       ['Papers visible in context', r.papers_touched + ' / 80 (' + Math.round((r.papers_touched / 80) * 100) + '%)', Math.round((r.papers_touched / 80) * 100), 'rag'],
-      ['High-confidence conflicts (Snap â‰¥ 75%)', r.snap_high_conf + ' / ' + r.verified_conflicts, Math.round((r.snap_high_conf / 11) * 100), 'rag'],
+      ['High-confidence conflicts (Snap ≥ 75%)', r.snap_high_conf + ' / ' + r.verified_conflicts, Math.round((r.snap_high_conf / 11) * 100), 'rag'],
       ['Avg Snap 1.3 semantic entailment', (r.snap_avg_conf * 100).toFixed(1) + '%', Math.round(r.snap_avg_conf * 100), 'rag'],
     ],
   },
@@ -451,7 +451,7 @@ document.getElementById('toggle-rag-btn').onclick = () => {
   el.style.display = open ? 'none' : 'block';
   if (!open && !el.innerHTML) {
     el.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Type</th><th>Pair</th><th>Snap 1.3</th><th>Summary</th></tr></thead><tbody>' +
-      r.conflicts.map((c) => '<tr><td class="mono">' + esc(c.type) + '</td><td class="mono">' + esc(c.paperA.id) + ' â†” ' + esc(c.paperB.id) + '</td><td class="mono">' + ((c.snap_confidence || 0) * 100).toFixed(1) + '%</td><td>' + esc(c.why) + '</td></tr>').join('') +
+      r.conflicts.map((c) => '<tr><td class="mono">' + esc(c.type) + '</td><td class="mono">' + esc(c.paperA.id) + ' ↔ ' + esc(c.paperB.id) + '</td><td class="mono">' + ((c.snap_confidence || 0) * 100).toFixed(1) + '%</td><td>' + esc(c.why) + '</td></tr>').join('') +
       '</tbody></table></div>';
   }
 };
@@ -471,13 +471,13 @@ function renderCerts() {
     const low = typeof c.snap_confidence === 'number' && c.snap_confidence < (D.snapUsage.threshold || 0.75);
     return '<article class="cert"><div class="cert-head"><div class="cert-id">' +
       '<span class="cat cat-' + esc(c.type) + '">' + esc(c.type.replace(/_/g, ' ')) + '</span>' +
-      '<a href="https://arxiv.org/abs/' + esc(c.paperA.id) + '" target="_blank" rel="noopener">arXiv:' + esc(c.paperA.id) + '</a> â†” ' +
+      '<a href="https://arxiv.org/abs/' + esc(c.paperA.id) + '" target="_blank" rel="noopener">arXiv:' + esc(c.paperA.id) + '</a> ↔ ' +
       '<a href="https://arxiv.org/abs/' + esc(c.paperB.id) + '" target="_blank" rel="noopener">arXiv:' + esc(c.paperB.id) + '</a>' +
       '</div><div class="chips"><span class="chip-ok">Verbatim verified</span>' +
-      (typeof c.snap_confidence === 'number' ? '<span class="' + (low ? 'chip-low' : 'chip-snap') + '">Snap 1.3: ' + (c.snap_confidence * 100).toFixed(1) + '%' + (low ? ' Â· Low conf' : '') + '</span>' : '') +
+      (typeof c.snap_confidence === 'number' ? '<span class="' + (low ? 'chip-low' : 'chip-snap') + '">Snap 1.3: ' + (c.snap_confidence * 100).toFixed(1) + '%' + (low ? ' · Low conf' : '') + '</span>' : '') +
       '</div></div><p class="cert-why">' + esc(c.why) + '</p><div class="qpair">' +
-      '<div class="qpanel"><div class="qpanel-lbl">Side A Â· arXiv:' + esc(c.paperA.id) + '</div><code>' + esc(c.paperA.quote) + '</code></div>' +
-      '<div class="qpanel"><div class="qpanel-lbl">Side B Â· arXiv:' + esc(c.paperB.id) + '</div><code>' + esc(c.paperB.quote) + '</code></div>' +
+      '<div class="qpanel"><div class="qpanel-lbl">Side A · arXiv:' + esc(c.paperA.id) + '</div><code>' + esc(c.paperA.quote) + '</code></div>' +
+      '<div class="qpanel"><div class="qpanel-lbl">Side B · arXiv:' + esc(c.paperB.id) + '</div><code>' + esc(c.paperB.quote) + '</code></div>' +
       '</div></article>';
   }).join('');
 }
@@ -513,7 +513,7 @@ function renderReadiness() {
   document.getElementById('readiness-body').innerHTML = rows.map((r) =>
     '<tr class="clickable" data-p="' + esc(r.paper) + '"><td class="mono"><a href="https://arxiv.org/abs/' + esc(r.paper) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' + esc(r.paper) + '</a></td>' +
     '<td>' + esc(r.method) + '</td><td><span class="sc sc-' + r.score + '">' + r.score + '/5</span></td>' +
-    '<td class="mono muted">' + esc(r.missing.join(', ') || 'â€”') + '</td></tr>'
+    '<td class="mono muted">' + esc(r.missing.join(', ') || '—') + '</td></tr>'
   ).join('');
   document.querySelectorAll('#readiness-body tr.clickable').forEach((tr) => tr.onclick = () => openDrawer(tr.dataset.p));
 }
@@ -553,7 +553,7 @@ function renderProof() {
     const list = D.ledger.filter((x) => proofTab === 'demoted' ? (x.status === 'unproven' || x.status === 'unknown_paper') : x.status === 'proven');
     const slice = list.slice(0, 120);
     panel.innerHTML = '<div class="table-wrap"><table><thead><tr><th style="width:110px">Paper</th><th style="width:160px">Field</th><th style="width:95px">Status</th><th>Quote</th></tr></thead><tbody>' +
-      slice.map((l) => '<tr><td class="mono">' + esc(l.paper) + '</td><td class="mono muted">' + esc(l.field) + '</td><td class="mono">' + esc(l.status) + '</td><td class="mono" style="font-size:12px">' + esc(l.quote || l.value || 'â€”') + '</td></tr>').join('') +
+      slice.map((l) => '<tr><td class="mono">' + esc(l.paper) + '</td><td class="mono muted">' + esc(l.field) + '</td><td class="mono">' + esc(l.status) + '</td><td class="mono" style="font-size:12px">' + esc(l.quote || l.value || '—') + '</td></tr>').join('') +
       (list.length > 120 ? '<tr><td colspan="4" class="mono muted">Showing first 120 of ' + list.length + ' rows (full ledger in results/80-papers/ledger.json).</td></tr>' : '') +
       '</tbody></table></div>';
   } else {
@@ -568,13 +568,13 @@ const drawer = document.getElementById('drawer'), backdrop = document.getElement
 function openDrawer(id) {
   const t = tombMap.get(id);
   if (!t) return;
-  document.getElementById('d-id').innerHTML = '<a href="https://arxiv.org/abs/' + esc(id) + '" target="_blank" rel="noopener">arXiv:' + esc(id) + ' â†—</a>';
+  document.getElementById('d-id').innerHTML = '<a href="https://arxiv.org/abs/' + esc(id) + '" target="_blank" rel="noopener">arXiv:' + esc(id) + ' ↗</a>';
   document.getElementById('d-method').textContent = t.fields?.method?.value || id;
   let out = '';
   for (const [k, v] of Object.entries(t.fields || {})) {
-    const snap = typeof v.snap_confidence === 'number' ? ' Â· Snap ' + (v.snap_confidence * 100).toFixed(0) + '%' : '';
+    const snap = typeof v.snap_confidence === 'number' ? ' · Snap ' + (v.snap_confidence * 100).toFixed(0) + '%' : '';
     const st = v.verified === false ? 'DEMOTED' : v.quote ? 'VERIFIED' + snap : 'ABSENT';
-    out += '<div class="frow"><div class="frow-k"><span>' + esc(k) + (v.section ? ' Â· ' + esc(v.section) : '') + '</span><strong>' + st + '</strong></div>' +
+    out += '<div class="frow"><div class="frow-k"><span>' + esc(k) + (v.section ? ' · ' + esc(v.section) : '') + '</span><strong>' + st + '</strong></div>' +
       '<div class="frow-v">' + esc(v.value || 'not reported') + '</div>' +
       (v.quote ? '<div class="frow-q ' + (v.verified === false ? 'bad' : '') + '">' + esc(v.quote) + '</div>' : '') + '</div>';
   }
