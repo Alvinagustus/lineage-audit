@@ -1,0 +1,1971 @@
+{
+  "readiness": [
+    {
+      "paper": "1609.05866",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2003.14080",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2112.02262",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2203.15609",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2204.07731",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2205.14756",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2210.08431",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2310.01777",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2312.11135",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2401.00912",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2402.18668",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2405.11751",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2405.18428",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2406.07368",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2412.03814",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2501.02573",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2501.15061",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2502.05741",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2503.11030",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2503.14376",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2503.16653",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2505.16157",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2506.08520",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2506.09316",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2506.13315",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2506.21137",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2507.01004",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2507.03340",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2507.16577",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2508.20407",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2509.12817",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2510.08771",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2510.16816",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2510.21956",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2510.27258",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2511.03190",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2511.05560",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2511.06294",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2512.12602",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2512.15038",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2601.07832",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2601.13683",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2601.17042",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2602.01744",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2602.04346",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2602.05230",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2603.02727",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2603.06228",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2603.27666",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2604.20368",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2605.06946",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2605.07333",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2605.08587",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2605.11196",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2605.29157",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2606.01294",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2606.07317",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2607.02303",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2607.17419",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2607.18794",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2607.21553",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2608.06628",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2608.12149",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2609.12399",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2609.22506",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2609.33093",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2609.35664",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2610.02816",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2610.05842",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2610.10761",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2610.11251",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2610.15715",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2610.37645",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2611.01909",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2611.26637",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2611.32063",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2611.32877",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2611.36424",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2611.40678",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2612.04321",
+      "method": "not reported",
+      "score": 0,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "metric",
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2310.11685",
+      "method": "Theoretical and synthetic comparison of softmax versus linear attention",
+      "score": 2,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2403.13600",
+      "method": "VL-Mamba multimodal LLM with vision selective scan connector",
+      "score": 2,
+      "max": 5,
+      "missing": [
+        "metric",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2406.02080",
+      "method": "Previous-hidden-state initialization with truncated BPTT for length extension",
+      "score": 2,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2407.19832",
+      "method": "Mamba-2 multimodal LLM with Mamba-2 Scan Connector (MSC) and SwiGLU",
+      "score": 2,
+      "max": 5,
+      "missing": [
+        "metric",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2601.22379",
+      "method": "SPLA: block sparse exact attention plus residual linear attention",
+      "score": 2,
+      "max": 5,
+      "missing": [
+        "metric",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2610.26834",
+      "method": "Kronecker Delta Rule: bilinear scalar-target delta rule with Kronecker features; KronLSTM",
+      "score": 2,
+      "max": 5,
+      "missing": [
+        "baseline_setup",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2612.03155",
+      "method": "Permutation-independent capacity analysis of Hebbian linear attention with geometric constructions",
+      "score": 2,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2006.04768",
+      "method": "Linformer low-rank linear self-attention",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2210.04259",
+      "method": "Linear attention coupled Fourier neural operator (LAFNO)",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2305.12498",
+      "method": "Multi-head state space model with inter-head gating; Stateformer hybrid",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2311.14495",
+      "method": "Stable reparameterization for state-space models",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "metric",
+        "code"
+      ]
+    },
+    {
+      "paper": "2401.13660",
+      "method": "Token-free byte-level Mamba SSM",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2402.04347",
+      "method": "Learnable linear attention trained to mimic softmax attention",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2404.02882",
+      "method": "LASP sequence parallelism with P2P ring communication for linear attention",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2502.01578",
+      "method": "Refined gated linear attention with bounded exp feature, stable norm, refining gate",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2502.05869",
+      "method": "HyLiFormer hyperbolic linear attention Transformer with HTC and HLA",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2506.09507",
+      "method": "TransXSSM hybrid Transformer-SSM with unified rotary position embedding",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2506.14802",
+      "method": "ss-Mamba: semantic index embeddings + KAN spline temporal encoding + Mamba SSM",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2507.06457",
+      "method": "Systematic evaluation of linear-attention generations and hybrid ratios",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "dataset",
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2507.06674",
+      "method": "SiMBA text-to-music decoder vs Transformer, single DAC codebook",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2509.25223",
+      "method": "Residual linear attention (RLA) and Residual Delta Net (RDN)",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2510.05901",
+      "method": "Component-level diagnostics and balanced hybrid conversion (HedgeCATs, SSD)",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2510.20952",
+      "method": "LLM-integrated Bayesian state space model (LBS)",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2602.02195",
+      "method": "Spectral state-rank analysis and Joint Rank-Norm Pruning (JRNP)",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2602.12128",
+      "method": "HOLA/HLA higher-order Hadamard linear attention with untied feature maps",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2602.12675",
+      "method": "SLA2: sparse-linear attention with learnable routing and quantization-aware training",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2602.21204",
+      "method": "Analytical reduction of TTT with KV binding to learned linear attention; ablations",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2603.00742",
+      "method": "Theoretical/empirical analysis of Muon simplicity bias via deep linear networks and linear attention",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2603.16063",
+      "method": "ViT-AdaLA three-stage linearization: attention alignment, feature alignment, SFT",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2603.19209",
+      "method": "Controlled frozen vision-backbone swaps (VMamba SSM vs ViT-family) in a LLaVA-style VLM",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2604.10064",
+      "method": "Affine-kernel linear attention in OpenCLIP ViTs, with normalized Q/K and no denominator",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2605.19049",
+      "method": "KVBuffer: IO-aware serving with buffered KVs for chunkwise/speculative/short-context linear attention",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2606.01765",
+      "method": "Algebraic characterization of recurrent language model expressivity via transformation monoids and wreath products",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2606.10650",
+      "method": "Dynamic Linear Attention with information-aware state merging and capacity-bounded memory",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2608.07616",
+      "method": "HSMLA: multi-scale ReLU linear attention plus query-sparse local softmax refinement",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2608.28444",
+      "method": "Empirical comparison of sliding-window attention with sinks against retrofitted linear attention",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2610.14219",
+      "method": "LLoPS learnable low-rank polynomial sketch for linear attention",
+      "score": 3,
+      "max": 5,
+      "missing": [
+        "seeds",
+        "code"
+      ]
+    },
+    {
+      "paper": "2006.16236",
+      "method": "Linear attention transformer with feature maps",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2009.14794",
+      "method": "FAVOR+ positive orthogonal random features for Performer",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2111.00396",
+      "method": "S4 structured state space model with NPLR parameterization",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2212.14052",
+      "method": "H3 layer stacking shift and diagonal SSMs with multiplicative interactions",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2308.00442",
+      "method": "Focused linear attention with focused mapping and depthwise convolution",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2312.00752",
+      "method": "Selective state space model (S6) with hardware-aware scan; Mamba architecture",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2312.06635",
+      "method": "Gated linear attention with hardware-efficient chunkwise training",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2312.08874",
+      "method": "Agent attention with agent tokens; equivalent generalized linear attention",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2402.01771",
+      "method": "Mamba SSM combined with mixture-of-experts; BlackMamba",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2403.00818",
+      "method": "Dense hidden connections across SSM layers (DenseSSM) with selective transition and fusion",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2405.16605",
+      "method": "Mamba reformulated as a linear attention variant; Mamba-Inspired Linear Attention (MILA)",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2406.02395",
+      "method": "Tree topology scanning for state space models (GrootVL)",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2406.07522",
+      "method": "Hybrid Mamba + sliding-window attention + MLP (Samba)",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2406.08128",
+      "method": "Short-long convolutions with hardware-efficient linear attention (CHELA)",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "code"
+      ]
+    },
+    {
+      "paper": "2409.05395",
+      "method": "Controlled comparison of Transformer and Mamba vision-language models",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2410.10101",
+      "method": "Polynomial-time agnostic PAC learning of multi-head linear attention via convex regression and SVD",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "code"
+      ]
+    },
+    {
+      "paper": "2410.22710",
+      "method": "Focused linear attention Transformer for detector-free local feature matching (LoFLAT)",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "code"
+      ]
+    },
+    {
+      "paper": "2411.07635",
+      "method": "Rank-Augmented Linear Attention (RALA) and RAVLT vision backbone",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2412.06590",
+      "method": "Injective linear attention (InLine) with local residual",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2501.16182",
+      "method": "L2ViT alternating linear global attention and local window attention with local concentration",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2502.04958",
+      "method": "SSMLoRA: LoRA extended with an SSM connecting low-rank matrices",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2502.07563",
+      "method": "LASP-2 all-gather sequence parallelism for linear attention; LASP-2H for hybrids",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2504.04308",
+      "method": "GLA as weighted preconditioned gradient descent; landscape analysis",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "code"
+      ]
+    },
+    {
+      "paper": "2505.03005",
+      "method": "RADLADS three-stage distillation from softmax Transformers to RWKV linear-attention decoders",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2505.23666",
+      "method": "Sparse caching plus sliding-window and linear attention (LoLA)",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2506.04761",
+      "method": "Log-linear attention maintaining O(log T) hierarchical hidden states",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2507.00698",
+      "method": "Magnitude-aware linear attention (MALA) and MAViT",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2507.12442",
+      "method": "SSM-Scope benchmarking/characterization of long-context inference",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2512.07539",
+      "method": "Frequency-domain RWKV-style linear attention (FRWKV)",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2602.04852",
+      "method": "Structured pruning of joint key/query channels in linear attention (DRRQR and variants)",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2602.13958",
+      "method": "NP-specific chemical language models with Mamba/Mamba-2 and GPT baselines",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2604.22771",
+      "method": "Entropic Deviation (ED) measurement of token distributions",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2605.18848",
+      "method": "ELA exact decomposable-kernel linear attention; Hyper-Link; Memory Lobe; MoE routing bias",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2609.12814",
+      "method": "RunningTensor order-3 tensor recurrent state with rank-1 writes, two queries, tensor delta rule",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "code"
+      ]
+    },
+    {
+      "paper": "2609.39034",
+      "method": "Switching Linear Attention: mixture of linear regressors trained by online EM; temporal and gated variants",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2610.28976",
+      "method": "SSMCGM-Stream streaming SSM with scenario decoder, counterfactuals, memory and LLM agent",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "seeds"
+      ]
+    },
+    {
+      "paper": "2611.18974",
+      "method": "Bilateral log-linear attention: forward Fenwick hierarchy plus reverse origin-anchored hierarchy",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "code"
+      ]
+    },
+    {
+      "paper": "2611.32969",
+      "method": "Empirical and synthetic study of linear-attention recall capacity; repetition and TLCE training interventions",
+      "score": 4,
+      "max": 5,
+      "missing": [
+        "code"
+      ]
+    },
+    {
+      "paper": "2606.24650",
+      "method": "Harmonic three-level hierarchical SSM with prediction-error inter-level signals",
+      "score": 5,
+      "max": 5,
+      "missing": []
+    },
+    {
+      "paper": "2607.07953",
+      "method": "Comparative study of recurrent linear-attention mechanisms; CLER and CLVR cross-layer routing",
+      "score": 5,
+      "max": 5,
+      "missing": []
+    },
+    {
+      "paper": "2609.13899",
+      "method": "URCHIN single-layer horizontal spiking SSM (PHCSSM) with Dale's-law E/I connectome",
+      "score": 5,
+      "max": 5,
+      "missing": []
+    },
+    {
+      "paper": "2609.17888",
+      "method": "SSM-based KV distillation plus random-subset demonstration selection",
+      "score": 5,
+      "max": 5,
+      "missing": []
+    },
+    {
+      "paper": "2609.36529",
+      "method": "Triadic linear attention with third-order tensor state, two keys and two queries; triadic GDN/sGLA",
+      "score": 5,
+      "max": 5,
+      "missing": []
+    }
+  ],
+  "grid": {
+    "scope": "benchmark reproducibility & efficiency coverage",
+    "datasets": [
+      [
+        "wikitext",
+        9
+      ],
+      [
+        "fineweb-edu",
+        9
+      ],
+      [
+        "mqar",
+        8
+      ],
+      [
+        "ruler",
+        8
+      ],
+      [
+        "lra",
+        7
+      ],
+      [
+        "pg-19",
+        6
+      ],
+      [
+        "pile",
+        6
+      ],
+      [
+        "slimpajama",
+        5
+      ]
+    ],
+    "metrics": [
+      [
+        "papers",
+        58
+      ],
+      [
+        "verified seeds",
+        17
+      ],
+      [
+        "verified code",
+        33
+      ],
+      [
+        "speed/latency",
+        31
+      ],
+      [
+        "memory",
+        16
+      ]
+    ],
+    "gaps": [
+      {
+        "dataset": "lra",
+        "metric": "memory"
+      },
+      {
+        "dataset": "pile",
+        "metric": "verified seeds"
+      },
+      {
+        "dataset": "pile",
+        "metric": "memory"
+      },
+      {
+        "dataset": "slimpajama",
+        "metric": "verified seeds"
+      }
+    ],
+    "cells": [
+      {
+        "dataset": "wikitext",
+        "counts": {
+          "papers": 9,
+          "verified seeds": 3,
+          "verified code": 4,
+          "speed/latency": 4,
+          "memory": 3
+        }
+      },
+      {
+        "dataset": "fineweb-edu",
+        "counts": {
+          "papers": 9,
+          "verified seeds": 5,
+          "verified code": 5,
+          "speed/latency": 4,
+          "memory": 1
+        }
+      },
+      {
+        "dataset": "mqar",
+        "counts": {
+          "papers": 8,
+          "verified seeds": 4,
+          "verified code": 3,
+          "speed/latency": 6,
+          "memory": 4
+        }
+      },
+      {
+        "dataset": "ruler",
+        "counts": {
+          "papers": 8,
+          "verified seeds": 2,
+          "verified code": 3,
+          "speed/latency": 4,
+          "memory": 3
+        }
+      },
+      {
+        "dataset": "lra",
+        "counts": {
+          "papers": 7,
+          "verified seeds": 2,
+          "verified code": 3,
+          "speed/latency": 2,
+          "memory": 0
+        }
+      },
+      {
+        "dataset": "pg-19",
+        "counts": {
+          "papers": 6,
+          "verified seeds": 1,
+          "verified code": 5,
+          "speed/latency": 4,
+          "memory": 2
+        }
+      },
+      {
+        "dataset": "pile",
+        "counts": {
+          "papers": 6,
+          "verified seeds": 0,
+          "verified code": 6,
+          "speed/latency": 2,
+          "memory": 0
+        }
+      },
+      {
+        "dataset": "slimpajama",
+        "counts": {
+          "papers": 5,
+          "verified seeds": 0,
+          "verified code": 4,
+          "speed/latency": 5,
+          "memory": 3
+        }
+      }
+    ]
+  },
+  "dag": {
+    "edges": [
+      {
+        "from": "2602.12128",
+        "to": "2510.27258"
+      }
+    ],
+    "inDeg": {
+      "2510.27258": 1
+    },
+    "outDeg": {
+      "2602.12128": 1
+    }
+  }
+}

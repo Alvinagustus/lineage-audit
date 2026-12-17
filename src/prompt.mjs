@@ -85,3 +85,32 @@ Hard rules:
 - Be complete rather than eager: it is fine to return zero conflicts.
 `;
 }
+
+export function buildCheckPrompt({ draft, refCount }) {
+  return `You are running a PRE-SUBMISSION SCIENTIFIC LINT on ONE candidate manuscript against a reference corpus of ${refCount} published arXiv papers in a single whole-corpus pass.
+
+CANDIDATE MANUSCRIPT UNDER AUDIT:
+- Paper ID: ${draft.id}
+- Title: ${draft.title || draft.id}
+
+The full LaTeX source of ${draft.id} AND all ${refCount} reference papers is attached.
+Your job is to check whether ${draft.id} makes ANY verifiable methodological, citation, or baseline errors relative to the ${refCount} reference papers:
+1. citation_telephone: ${draft.id} cites or characterizes a reference paper in THIS corpus in a way that inverts, misquotes, or contradicts what that reference paper's own LaTeX says (e.g., wrong gating/selectivity mechanism, wrong complexity, wrong equation/matrices).
+2. baseline_drift: ${draft.id} copies or re-reports numbers/properties for a reference baseline that differ from or swap rows with the original paper's table/text.
+3. incompatible_baseline: ${draft.id} compares against a reference baseline under mismatched parameter count, compute budget, context length, or model variant (e.g., mislabeling a smaller variant as a larger one).
+4. metric_aliasing: ${draft.id} compares a metric under the same name that is computed differently in the reference paper (different task subset, normalization, tokenizer, or shot count).
+5. split_mismatch: ${draft.id} evaluates on a different split, preprocessing, or pretraining-vs-scratch protocol than the reference paper while placing numbers side-by-side.
+6. buried_contradiction: a detail buried in a reference paper's appendix, footnote, or ablation table contradicts an assumption or claim in ${draft.id}.
+
+CRITICAL RULES (every quote is mechanically substring-checked against raw LaTeX on disk — any mismatch is discarded):
+- EVERY conflict MUST pair ${draft.id} (as paperB.id) with ONE exact reference paper arXiv ID from the attached corpus (as paperA.id).
+- Copy a **contiguous, character-for-character substring (45 to 170 characters)** directly from each paper's raw LaTeX source.
+- Keep any LaTeX macros inside the span EXACTLY as written, OR pick a clean contiguous prose/table span inside one line/sentence.
+- NEVER paraphrase, NEVER normalize punctuation/hyphens, NEVER use ellipses (...), NEVER stitch non-adjacent clauses.
+- Report 1 to 6 rock-solid, high-signal findings. If there are genuinely no concrete incompatibilities, return {"conflicts":[]}.`;
+}
+
+export function buildCheckReminder(draftId) {
+  return `REMINDER: Return ONE JSON object only: {"conflicts":[{"type":"incompatible_baseline|metric_aliasing|split_mismatch|buried_contradiction|baseline_drift|citation_telephone","paperA":{"id":"<ref_arxiv_id>","quote":"<verbatim LaTeX from ref>","claim":"<one line>"},"paperB":{"id":"${draftId}","quote":"<verbatim LaTeX from ${draftId}>","claim":"<one line>"},"why":"<one or two lines explaining the error in ${draftId}>"}]}
+Every finding must have paperB.id === "${draftId}" and exact verbatim contiguous substrings from raw LaTeX. No prose, no code fences.`;
+}

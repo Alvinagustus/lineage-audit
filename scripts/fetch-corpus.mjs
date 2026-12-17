@@ -43,7 +43,11 @@ const defaultQueries = [
   'all:"long context" AND all:"transformer"',
 ];
 
-const known = customQueries.length ? [] : defaultKnown;
+const seedPath = getFlag("seed", "");
+const seedIds = seedPath && fs.existsSync(seedPath)
+  ? (JSON.parse(fs.readFileSync(seedPath, "utf8")).tombstones || []).map((t) => t.paper).filter(Boolean)
+  : [];
+const known = customQueries.length ? seedIds : [...new Set([...seedIds, ...defaultKnown])];
 const queries = customQueries.length ? customQueries : defaultQueries;
 
 fs.mkdirSync(ROOT, { recursive: true });
@@ -95,7 +99,10 @@ for (const [rawId, title] of ids) {
     let text = '';
     for (const f of tex) text += '\n' + fs.readFileSync(f, 'utf8');
     text = text.split('\n').filter((l) => !l.trim().startsWith('%')).join('\n');
-    fs.writeFileSync(path.join(dir, 'all.tex'), text);
+    fs.writeFileSync(path.join(dir, "all.tex"), text);
+    for (const ent of fs.readdirSync(dir)) {
+      if (ent !== "all.tex") fs.rmSync(path.join(dir, ent), { recursive: true, force: true });
+    }
     manifest[id] = { title, chars: text.length };
     done++;
     console.log(done + '/' + WANT, id, '| chars:', text.length);

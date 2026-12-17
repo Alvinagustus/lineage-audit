@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -12,13 +13,33 @@ export function findCli() {
   return 'opencode';
 }
 
-async function postOnce({ key, body, stream, timeoutMs }) {
+export const EFFORT_MIN_TOKENS = { low: 16384, medium: 49152, high: 65536, max: 131072 };
+export function resolveMaxTokens(effort, requested) {
+  const floor = EFFORT_MIN_TOKENS[String(effort || "medium").toLowerCase()] || 49152;
+  const req = Number(requested);
+  return Number.isFinite(req) && req > 0 ? Math.max(floor, req) : floor;
+}
+
+export function buildCacheKey(files = [], explicitKey = '') {
+  if (explicitKey) return explicitKey;
+  if (!files.length) return 'lineage-no-corpus-v1';
+  const h = crypto.createHash('sha256');
+  for (const f of files) {
+    const stat = fs.statSync(f);
+    h.update(path.basename(f) + ':' + stat.size + ';');
+  }
+  return 'lineage-corpus-' + h.digest('hex').slice(0, 16) + '-v1';
+}
+
+async function postOnce({ key, body, stream, timeoutMs, cacheKey }) {
+  const headers = {
+    Authorization: 'Bearer ' + key,
+    'Content-Type': 'application/json',
+  };
+  if (cacheKey) headers['x-session-id'] = cacheKey;
   const res = await fetch('https://api.subq.ai/v1/chat/completions', {
     method: 'POST',
-    headers: {
-      Authorization: 'Bearer ' + key,
-      'Content-Type': 'application/json',
-    },
+    headers,
     body,
     signal: AbortSignal.timeout(timeoutMs),
   });
@@ -30,7 +51,14 @@ async function postOnce({ key, body, stream, timeoutMs }) {
   }
   if (!stream) {
     const json = await res.json();
-    return { text: json.choices?.[0]?.message?.content || '', usage: json.usage || null };
+    const text = json.choices?.[0]?.message?.content || "";
+    const usage = json.usage || null;
+    if (!text.trim()) {
+      const rt = usage?.completion_tokens_details?.reasoning_tokens ?? "n/a";
+      const ct = usage?.completion_tokens ?? "n/a";
+      throw new Error(`SubQ API returned empty content (reasoning_tokens=${rt}, completion_tokens=${ct}). Increase LINEAGE_MAX_TOKENS or lower LINEAGE_EFFORT.`);
+    }
+    return { text, usage };
   }
   let content = '';
   let usage = null;
@@ -57,37 +85,63 @@ async function postOnce({ key, body, stream, timeoutMs }) {
   }
   buf += decoder.decode();
   if (buf.trim()) processLine(buf);
+  if (!content.trim()) {
+    const rt = usage?.completion_tokens_details?.reasoning_tokens ?? "n/a";
+    const ct = usage?.completion_tokens ?? "n/a";
+    throw new Error(`SubQ API returned empty content (reasoning_tokens=${rt}, completion_tokens=${ct}). Increase LINEAGE_MAX_TOKENS or lower LINEAGE_EFFORT.`);
+  }
   return { text: content, usage };
 }
 
-export async function runModelApi({ prompt, files = [], reminder = '', timeoutMs = 20 * 60 * 1000 }) {
+export async function runModelApi({
+  prompt,
+  files = [],
+  reminder = '',
+  timeoutMs = 20 * 60 * 1000,
+  cacheKey = '',
+  extraMessages = [],
+}) {
   const key = process.env.SUBQ_API_KEY;
   if (!key) throw new Error('SUBQ_API_KEY not set (needed for the api backend)');
-  let text = prompt;
-  for (const f of files) {
-    text += `\n\n===== ATTACHED FILE: ${path.basename(f)} =====\n` + fs.readFileSync(f, 'utf8');
+  const resolvedCacheKey = buildCacheKey(files, cacheKey);
+
+  // Pin frozen corpus in the first user message so follow-up checks & closed-loop repair turns hit ~99% prompt cache.
+  const messages = [
+    {
+      role: 'system',
+      content:
+        'You are a meticulous research-paper auditor. Read the entire attached corpus, including tables, footnotes and appendices, and return exactly the JSON object requested. No prose. No code fences.',
+    },
+  ];
+  if (files.length > 0) {
+    let corpusBlock = 'FROZEN ATTACHED CORPUS (all following audit, check, and repair turns refer to these exact LaTeX sources):';
+    for (const f of files) {
+      corpusBlock += `\n\n===== ATTACHED FILE: ${path.basename(f)} =====\n` + fs.readFileSync(f, 'utf8');
+    }
+    messages.push({ role: 'user', content: corpusBlock });
   }
-  if (reminder) text += '\n\n' + reminder;
+  const taskMsg = reminder ? `${prompt}\n\n${reminder}` : prompt;
+  messages.push({ role: 'user', content: taskMsg });
+  for (const m of extraMessages) messages.push(m);
+
   const stream = process.env.LINEAGE_STREAM !== '0';
-  const body = JSON.stringify({
+  const payload = {
     model: process.env.LINEAGE_MODEL_API || 'subq-savant-1.4',
-    messages: [
-      {
-        role: 'system',
-        content:
-          'You are a meticulous research-paper auditor. Read the entire attached corpus, including tables, footnotes and appendices, and return exactly the JSON object requested. No prose. No code fences.',
-      },
-      { role: 'user', content: text },
-    ],
-    reasoning_effort: process.env.LINEAGE_EFFORT || 'high',
-    max_tokens: Number(process.env.LINEAGE_MAX_TOKENS || 32000),
+    messages,
+    reasoning_effort: process.env.LINEAGE_EFFORT || 'medium',
+    max_tokens: resolveMaxTokens(process.env.LINEAGE_EFFORT || 'medium', process.env.LINEAGE_MAX_TOKENS),
+    prompt_cache_key: resolvedCacheKey,
     stream,
-  });
-  const attempts = Math.max(1, Number(process.env.LINEAGE_RETRIES || 1));
+    ...(stream ? { stream_options: { include_usage: true } } : {}),
+  };
+  const body = JSON.stringify(payload);
+  const rawRetries = Number(process.env.LINEAGE_RETRIES);
+  const attempts = Number.isFinite(rawRetries) && rawRetries >= 1 ? Math.floor(rawRetries) : 1;
   let lastErr;
   for (let i = 0; i < attempts; i++) {
     try {
-      return await postOnce({ key, body, stream, timeoutMs });
+      const out = await postOnce({ key, body, stream, timeoutMs, cacheKey: resolvedCacheKey });
+      return { ...out, cacheKey: resolvedCacheKey };
     } catch (e) {
       lastErr = e;
       const transient = /ECONNRESET|ETIMEDOUT|EPIPE|fetch failed/i.test(String(e.code || '') + ' ' + e.message);

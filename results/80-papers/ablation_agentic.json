@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-17",
+  "model": "subq-savant-1.4",
+  "method": "Agentic 6-Query RAG (+1 cached repair turn), 2000-char chunks, top-60",
+  "corpus_papers": 80,
+  "planned_queries": [
+    "Transformer Mamba linear attention baseline comparison perplexity accuracy outperforms",
+    "bits per byte bits per dimension word perplexity metric evaluation",
+    "WikiText-103 Pile SlimPajama FineWeb-Edu LRA benchmark dataset split zero-shot evaluation",
+    "hybrid Transformer SSM sliding window attention ratio Gated DeltaNet RetNet efficiency long context",
+    "distillation conversion softmax teacher linear attention student recovery accuracy LoLCATs Hedgehog RWKV",
+    "recall retrieval MQAR RULER NIAH LongBench associative memory capacity accuracy"
+  ],
+  "total_chunks": 4049,
+  "chunks_retrieved": 60,
+  "papers_touched": 24,
+  "papers_touched_ids": [
+    "2006.04768",
+    "2212.14052",
+    "2312.00752",
+    "2401.13660",
+    "2402.01771",
+    "2402.04347",
+    "2406.07522",
+    "2502.01578",
+    "2502.07563",
+    "2505.03005",
+    "2505.23666",
+    "2506.04761",
+    "2507.06457",
+    "2510.05901",
+    "2602.04852",
+    "2602.12128",
+    "2603.16063",
+    "2606.10650",
+    "2606.24650",
+    "2608.28444",
+    "2610.14219",
+    "2610.26834",
+    "2611.18974",
+    "2611.32969"
+  ],
+  "prompt_tokens": 49357,
+  "cached_tokens": 0,
+  "verified_conflicts": 10,
+  "quotes_proven": 20,
+  "quotes_demoted": 0,
+  "snap_high_conf": 7,
+  "snap_avg_conf": 0.7867,
+  "flagship_recalled": 2,
+  "flagship_total": 10,
+  "conflicts": [
+    {
+      "type": "metric_aliasing",
+      "paperA": {
+        "id": "2505.03005",
+        "quote": "we compare them via relative score: the ratio of benchmark accuracy scores between each student and teacher model",
+        "claim": "Defines relative score as a chance-corrected student/teacher ratio, subtracting random-guess accuracy."
+      },
+      "paperB": {
+        "id": "2608.28444",
+        "quote": "Performance recovery (student score divided by teacher score) on MMLU-5shot and the average of 6 benchmarks",
+        "claim": "Reports recovery as the raw student/teacher accuracy ratio without chance correction."
+      },
+      "why": "Both papers summarize converted models with a 'relative/recovery' score, but one subtracts random-chance accuracy and the other does not, so their MMLU and average recoveries are not on the same scale.",
+      "snap_confidence": 0.1251
+    },
+    {
+      "type": "baseline_drift",
+      "paperA": {
+        "id": "2510.05901",
+        "quote": "LoLCATs claims to recover base model performance, but appears to do so entirely using SWA.",
+        "claim": "Argues that LoLCATs' apparent recovery is attributable to its sliding-window attention path, not its linear attention."
+      },
+      "paperB": {
+        "id": "2608.28444",
+        "quote": "Most importantly, LoLCATs \\citep{zhang2024lolcatslowranklinearizinglarge} showed that one could linearize models with as little as 40M tokens using Low-Rank Adaptation (LoRA)",
+        "claim": "Credits LoLCATs with successful 40M-token linearization via LoRA."
+      },
+      "why": "The same LoLCATs baseline is characterized as SWA-driven in one paper and as a successful low-token linear-attention conversion in another, so downstream comparisons inherit incompatible views of that baseline.",
+      "snap_confidence": 0.9912
+    },
+    {
+      "type": "citation_telephone",
+      "paperA": {
+        "id": "2608.28444",
+        "quote": "we know that sink-free SWA leads to catastrophic failure once the first (sink) tokens are out of the sliding window.",
+        "claim": "Asserts that sliding-window attention without sinks fails catastrophically once early tokens leave the window."
+      },
+      "paperB": {
+        "id": "2406.07522",
+        "quote": "we choose Sliding Window Attention, a simple static sparse attention pattern, because it can easily leverage the highly optimized FlashAttention kernels",
+        "claim": "Adopts ordinary sink-free sliding-window attention and reports it as an efficient, competitive pattern."
+      },
+      "why": "The blanket failure claim about sink-free SWA is contradicted by Samba's design, which uses sink-free SWA and reports training speed-up and strong performance.",
+      "snap_confidence": 0.3967
+    },
+    {
+      "type": "incompatible_baseline",
+      "paperA": {
+        "id": "2610.26834",
+        "quote": "For the hybrid setting, we employ a window size of 2048 at a $5{:}1$ ratio of linear attention to SWA layers.",
+        "claim": "Defines 'hybrid' as a 5:1 linear-attention-to-SWA stack with window 2048."
+      },
+      "paperB": {
+        "id": "2507.06457",
+        "quote": "The dominant remedy is to interleave a small number of full-attention layers with many linear-time layers",
+        "claim": "Describes 'hybrid' as interleaving a few full-attention layers among many linear layers."
+      },
+      "why": "'Hybrid' denotes SWA+linear in one paper and full-attention+linear in the other, so hybrid-vs-pure comparisons and claimed mixing ratios are not like-for-like.",
+      "snap_confidence": 0.9762
+    },
+    {
+      "type": "split_mismatch",
+      "paperA": {
+        "id": "2602.04852",
+        "quote": "The models are trained at sequence length 2K and evaluated at both 2K and 4K.",
+        "claim": "Evaluates at 4K after 2K training, i.e., in a length-extrapolation regime."
+      },
+      "paperB": {
+        "id": "2506.04761",
+        "quote": "We do not evaluate on sequences longer than those used in training (i.e., no length generalization).",
+        "claim": "Explicitly restricts evaluation to training-length sequences."
+      },
+      "why": "Long-context and RULER scores are compared across papers that use opposite context-length regimes (extrapolation versus no length generalization).",
+      "snap_confidence": 0.988
+    },
+    {
+      "type": "metric_aliasing",
+      "paperA": {
+        "id": "2401.13660",
+        "quote": "Similarly, we can compute word-level $\\ppl$ from the observed subword-level negative log-likelihood loss",
+        "claim": "Converts subword-level loss to word-level perplexity so tokenizer-dependent numbers can be compared."
+      },
+      "paperB": {
+        "id": "2312.00752",
+        "quote": "Pile refers to the validation split, comparing only against models trained on the same dataset and tokenizer (GPT-NeoX-20B).",
+        "claim": "Reports Pile perplexity but only compares models sharing one tokenizer."
+      },
+      "why": "Same-named perplexity is tokenizer-dependent: one paper normalizes across tokenizations, the other restricts comparisons to a single tokenizer, so Pile perplexities are not directly comparable.",
+      "snap_confidence": 0.904
+    },
+    {
+      "type": "metric_aliasing",
+      "paperA": {
+        "id": "2602.12128",
+        "quote": "Results on MQAR across different sequence lengths. NTP denotes next-token prediciotn loss, MQAR the retrieval loss (cross-entropy), ACC the accuracy in percent.",
+        "claim": "Defines MQAR metrics as next-token loss, retrieval cross-entropy, and percentage accuracy."
+      },
+      "paperB": {
+        "id": "2506.04761",
+        "quote": "Average accuracies and standard deviations (in parentheses) on MQAR over 5 seeds. Training was early stopped when accuracy exceeded 99\\%.",
+        "claim": "Reports MQAR accuracy averaged over seeds with early stopping at 99%."
+      },
+      "why": "MQAR 'accuracy' is measured under different sequence lengths, vocabularies, and early-stopping rules, so headline MQAR accuracies across papers are not the same metric.",
+      "snap_confidence": 0.6672
+    },
+    {
+      "type": "incompatible_baseline",
+      "paperA": {
+        "id": "2506.04761",
+        "quote": "In (Log-Linear) Mamba-2 models, both the state and head dimensions are set to 16.",
+        "claim": "Runs MQAR with Mamba-2 state and head dimensions of 16."
+      },
+      "paperB": {
+        "id": "2611.32969",
+        "quote": "The baseline model dimension is 64 with four square heads, giving the linear-attention models a recurrent state size of $S=h d_k d_v=1024$ entries.",
+        "claim": "Runs MQAR with a recurrent state of 1024 entries."
+      },
+      "why": "MQAR accuracy is strongly state-size-dependent, yet the papers compare models at vastly different recurrent state sizes, so their MQAR rankings are not comparable.",
+      "snap_confidence": 0.9002
+    },
+    {
+      "type": "buried_contradiction",
+      "paperA": {
+        "id": "2505.03005",
+        "quote": "We tried using LoRA to perform PEFT, but rank reduction was generally quite detrimental to performance.",
+        "claim": "Reports that LoRA rank reduction generally hurt conversion performance."
+      },
+      "paperB": {
+        "id": "2505.23666",
+        "quote": "After attention distillation, the whole model is finetuned with LoRA",
+        "claim": "Relies on LoRA fine-tuning as a core step of its efficient linearization recipe."
+      },
+      "why": "A training-detail ablation in RADLADS contradicts the assumption behind LoLA's LoRA-based conversion, with the two papers drawing opposite conclusions about LoRA's utility.",
+      "snap_confidence": 0.9393
+    },
+    {
+      "type": "split_mismatch",
+      "paperA": {
+        "id": "2505.23666",
+        "quote": "tasks such as QasperQA, MultiFieldQA, HotpotQA, 2WikiMQA, Musique, TREC, TriviaQA spanning Single-doc QA, Multi-Doc QA, \\& Few-shot Learning.",
+        "claim": "Evaluates LongBench on seven selected tasks."
+      },
+      "paperB": {
+        "id": "2506.04761",
+        "quote": "Narrative QA, QasperQA, MultiField QA, HotpotQA, 2WikiMultiQA, Musique, GovReport, QMSum, MultiNews, TREC, TriviaQA, SamSum, LCC, and RepoBench-P.",
+        "claim": "Evaluates LongBench on fourteen tasks."
+      },
+      "why": "Both report LongBench averages, but over different task subsets, so the average scores are split-incompatible.",
+      "snap_confidence": 0.9789
+    }
+  ],
+  "usage": {
+    "plan": {
+      "prompt_tokens": 6150,
+      "completion_tokens": 544,
+      "total_tokens": 6694,
+      "prompt_tokens_details": {
+        "cached_tokens": 6144
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 430
+      }
+    },
+    "extract": {
+      "prompt_tokens": 43207,
+      "completion_tokens": 24830,
+      "total_tokens": 68037,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 23090
+      }
+    },
+    "repair": null
+  },
+  "snap_summary": {
+    "model": "subq-snap-1.3",
+    "threshold": 0.75,
+    "conflictsChecked": 10,
+    "conflictsHighConf": 7,
+    "avgConflictConf": 0.7867,
+    "fieldsChecked": 0,
+    "fieldsHighConf": 0,
+    "avgFieldConf": 0,
+    "usage": {
+      "input_tokens": 2457,
+      "output_tokens": 0,
+      "requests": 1
+    }
+  }
+}

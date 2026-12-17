@@ -7,3 +7,6 @@ corpus-*/
 .env
 .env.*
 .DS_Store
+
+**/pack/
+**/draft/

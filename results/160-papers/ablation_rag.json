@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-17",
+  "model": "subq-savant-1.4",
+  "reasoning_effort": "high",
+  "corpus_papers": 160,
+  "rag_arm": {
+    "method": "BM25 Okapi (k1=1.5, b=0.75), 2000-char chunks, top-60 across 6 audit queries",
+    "total_chunks": 7843,
+    "chunks_retrieved": 60,
+    "papers_touched": 28,
+    "papers_touched_ids": [
+      "2009.14794",
+      "2111.00396",
+      "2212.14052",
+      "2311.14495",
+      "2312.06635",
+      "2312.11135",
+      "2402.01771",
+      "2403.13600",
+      "2404.02882",
+      "2405.18428",
+      "2406.02080",
+      "2406.07522",
+      "2406.08128",
+      "2501.15061",
+      "2504.04308",
+      "2506.14802",
+      "2506.21137",
+      "2510.27258",
+      "2512.12602",
+      "2603.16063",
+      "2606.01294",
+      "2608.07616",
+      "2608.12149",
+      "2609.12814",
+      "2609.35664",
+      "2610.05842",
+      "2610.11251",
+      "2610.14219"
+    ],
+    "prompt_tokens": 37985,
+    "completion_tokens": 37038,
+    "candidates_returned": 10,
+    "verified_conflicts": 10,
+    "quotes_proven": 20,
+    "quotes_demoted": 0,
+    "snap_high_conf": 10,
+    "snap_avg_conf": 0.9636,
+    "conflicts": [
+      {
+        "type": "split_mismatch",
+        "paperA": {
+          "id": "2610.14219",
+          "quote": "Instead of the original train-from-scratch protocol, we adopt the pretraining-and-finetuning protocol of \\citet{amos2023never}",
+          "claim": "Evaluates LRA with a pretraining-and-finetuning protocol rather than the original train-from-scratch setup."
+        },
+        "paperB": {
+          "id": "2501.15061",
+          "quote": "All models are trained from scratch using the AdamW optimizer.",
+          "claim": "Trains all LRA models from scratch with AdamW."
+        },
+        "why": "Both report LRA accuracy, but under incompatible training protocols (pretrain/finetune vs from scratch), so their LRA numbers are not on the same footing even though they share the benchmark name.",
+        "snap_confidence": 0.9971
+      },
+      {
+        "type": "baseline_drift",
+        "paperA": {
+          "id": "2212.14052",
+          "quote": "We use the same hyperparameters as S4D, and make the layer bidirectional by making two copies and running them in opposite directions.",
+          "claim": "Treats S4D as a fixed LRA baseline, reusing its hyperparameters and making it bidirectional."
+        },
+        "paperB": {
+          "id": "2111.00396",
+          "quote": "The results reported in \\cref{tab:lra} have been updated to results from the papers \\citep{gu2022s4d,gu2022hippo}.",
+          "claim": "States that its LRA table now contains updated S4-LegS numbers taken from later S4D/HiPPO papers."
+        },
+        "why": "The S4/S4D baseline that later papers copy is not stable: the S4 authors themselves warn that circulating LRA numbers were re-run and updated from the S4D paper, so matching S4D hyperparameters does not reproduce the original S4 baseline.",
+        "snap_confidence": 0.9951
+      },
+      {
+        "type": "baseline_drift",
+        "paperA": {
+          "id": "2311.14495",
+          "quote": "Both the exponential and best parameterizations demonstrate stability",
+          "claim": "Frames S4 as the exponential-parameterization baseline and compares a new best parameterization against it on LRA."
+        },
+        "paperB": {
+          "id": "2111.00396",
+          "quote": "the method S4-LegS in those works refers to the \\emph{same model} presented in this paper",
+          "claim": "Explains that S4-LegS in follow-up work is the same model as S4, with the -LegS suffix naming a specific HiPPO initialization."
+        },
+        "why": "A re-evaluates S4 as an exp-parameterized model, but the S4 paper says the S4 numbers in later work are S4-LegS, a particular initialization; the identity and configuration of the baseline have drifted, so the claimed improvement is measured against an ambiguous S4.",
+        "snap_confidence": 0.9532
+      },
+      {
+        "type": "baseline_drift",
+        "paperA": {
+          "id": "2603.16063",
+          "quote": "$\\mathrm{ELU+1}$ feature map consistently achieves a lower training loss compared to other activation functions.",
+          "claim": "Selects ELU+1 as the default linear-attention feature map because it trains stably and converges better."
+        },
+        "paperB": {
+          "id": "2009.14794",
+          "quote": "we empirically found that the Linear Transformer possessed numerical instability during training via unstable training curves",
+          "claim": "Performer's appendix reports that the ELU+1 Linear Transformer baseline was numerically unstable and stopped with exploding gradients (NaNs)."
+        },
+        "why": "The same ELU+1 Linear Transformer that A adopts as a stable default is the one B's appendix says diverges to NaNs; B also swapped the baseline's GeLU MLP for ReLU and reused Performer-ReLU hyperparameters, so the Linear Transformer baseline differs across the corpus.",
+        "snap_confidence": 0.9255
+      },
+      {
+        "type": "citation_telephone",
+        "paperA": {
+          "id": "2312.06635",
+          "quote": "GLA has a 2D forget gate \\(\\rmG_t \\in (0,1)^{d_k \\times d_v}\\) that varies over time:",
+          "claim": "Defines GLA's forget gate as a full 2D rank-1 outer-product matrix over d_k by d_v."
+        },
+        "paperB": {
+          "id": "2606.01294",
+          "quote": "GLA~\\citep{gla} adds a learned per-key forget gate",
+          "claim": "Summarizes GLA as adding a learned per-key forget gate."
+        },
+        "why": "The later paper collapses GLA's 2D matrix-valued gate into a scalar per-key gate; the GLA paper's own definition does not support that simplification, yet it is used to motivate newer designs.",
+        "snap_confidence": 0.9959
+      },
+      {
+        "type": "citation_telephone",
+        "paperA": {
+          "id": "2610.05842",
+          "quote": "its long-range weighting patterns often remain relatively diffuse and less selective than those of softmax attention",
+          "claim": "Argues that GLA's long-range weighting stays diffuse and less selective than softmax, with early writes attenuated by later gates."
+        },
+        "paperB": {
+          "id": "2312.06635",
+          "quote": "GLA Transformer is found to be particularly strong at length generalization and recall-intensive tasks among linear recurrent models.",
+          "claim": "Claims GLA is particularly strong on length generalization and recall-intensive tasks."
+        },
+        "why": "The later paper directly qualifies the strength the GLA paper claims for recall-intensive tasks, arguing that its shared compressed state makes early information progressively less accessible.",
+        "snap_confidence": 0.9542
+      },
+      {
+        "type": "buried_contradiction",
+        "paperA": {
+          "id": "2009.14794",
+          "quote": "All models do not learn anything on Path-X task, contrary to the Pathfinder task and this is denoted by FAIL.",
+          "claim": "Repeats the LRA paper's statement that no model learns Path-X."
+        },
+        "paperB": {
+          "id": "2111.00396",
+          "quote": "Notably, \\methodabbrv{} solves the Path-X task, an extremely challenging task",
+          "claim": "Reports that S4 solves Path-X, the 16K-length LRA task."
+        },
+        "why": "A's appendix presents Path-X as unlearnable by all models, while B reports solving it; the claim A reproduces is stale and contradicts a result in the same corpus.",
+        "snap_confidence": 0.9986
+      },
+      {
+        "type": "incompatible_baseline",
+        "paperA": {
+          "id": "2610.14219",
+          "quote": "Under this protocol, softmax attention consistently outperforms linear attention variants",
+          "claim": "Under its unified pretrain-finetune LRA protocol, softmax attention beats linear-attention variants."
+        },
+        "paperB": {
+          "id": "2506.21137",
+          "quote": "sets a new state-of-the-art on the Long Range Arena (LRA) benchmark",
+          "claim": "NaLaFormer, a linear-attention model, claims a new LRA state of the art."
+        },
+        "why": "The two claims rest on different protocols and baseline sets: A re-runs baselines under one protocol, while B compares against prior-paper numbers. B's linear-attention SOTA claim therefore coexists with A's finding that softmax wins; they are not measuring the same LRA.",
+        "snap_confidence": 0.9716
+      },
+      {
+        "type": "metric_aliasing",
+        "paperA": {
+          "id": "2501.15061",
+          "quote": "The models were pretrained on 8 NVIDIA A800 GPUs and fine-tuned on 8 NVIDIA RTX A6000 and 8 NVIDIA RTX 3090 GPUs.",
+          "claim": "Reports efficiency results from a specific multi-GPU training setup."
+        },
+        "paperB": {
+          "id": "2608.07616",
+          "quote": "HSMLA-B2 achieves $82.1\\%$ top-1 accuracy with a $2.3\\times$ speedup over Swin Transformer-B",
+          "claim": "Reports 82.1% top-1 and a 2.3x speedup over Swin Transformer-B."
+        },
+        "why": "Speedup and latency are hardware- and implementation-dependent: A's numbers come from A800/A6000/3090 runs, while B's speedup is relative to its own Swin-B measurement, so the same efficiency metric is aliased across different hardware and baseline implementations.",
+        "snap_confidence": 0.9638
+      },
+      {
+        "type": "metric_aliasing",
+        "paperA": {
+          "id": "2009.14794",
+          "quote": "The authors leave Path-X on this benchmark for future challengers but do not include it on the average (Avg.) score as it has no impact on relative performance.",
+          "claim": "Notes that LRA's official average excludes Path-X."
+        },
+        "paperB": {
+          "id": "2406.08128",
+          "quote": "Pathfinder~\\citep{linsley2018learning}, and its extreme long version (Path-X; \\citet{tay2020long})",
+          "claim": "Includes Path-X among the six LRA tasks it evaluates and reports a single 88.26 average."
+        },
+        "why": "The label LRA average denotes different task sets: A documents that the benchmark average excludes Path-X, while B evaluates the extreme Path-X regime as one of its six tasks and reports one aggregate number. Averages from these papers are therefore not the same metric.",
+        "snap_confidence": 0.8815
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 37985,
+      "completion_tokens": 37038,
+      "total_tokens": 75023,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 35186
+      }
+    },
+    "snap_summary": {
+      "model": "subq-snap-1.3",
+      "threshold": 0.75,
+      "conflictsChecked": 10,
+      "conflictsHighConf": 10,
+      "avgConflictConf": 0.9636,
+      "fieldsChecked": 0,
+      "fieldsHighConf": 0,
+      "avgFieldConf": 0,
+      "usage": {
+        "input_tokens": 2527,
+        "output_tokens": 0,
+        "requests": 1
+      }
+    }
+  },
+  "whole_corpus_arm": {
+    "method": "SubQ Savant 1.4 whole-corpus (no chunking, no RAG)",
+    "prompt_tokens": 1917734,
+    "completion_tokens": 70385,
+    "verified_conflicts": 2,
+    "snap_high_conf": 2,
+    "snap_avg_conf": 0.9975
+  }
+}

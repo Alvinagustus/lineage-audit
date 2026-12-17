@@ -147,3 +147,64 @@ test('CLI report command handles --out without positional collision and creates 
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('erratum and pre-submission check markdown formatting', async () => {
+  const { formatErratumMarkdown, formatOpenReviewComment, renderCheckMarkdown } = await import('../src/erratum.mjs');
+  const { buildCheckPrompt, buildCheckReminder } = await import('../src/prompt.mjs');
+  const conflict = {
+    type: 'citation_telephone',
+    paperA: { id: '2312.06635', quote: 'data-dependent gating', claim: 'GLA uses data-dependent gating.' },
+    paperB: { id: '2404.02882', quote: 'data-independent gating', claim: 'LASP says GLA uses data-independent gating.' },
+    why: 'LASP inverts GLA gating.',
+    snap_confidence: 0.998,
+  };
+  const erratum = formatErratumMarkdown(conflict, 1);
+  assert.match(erratum, /arXiv:2312\.06635/);
+  assert.match(erratum, /99\.8%/);
+  const orComment = formatOpenReviewComment(conflict);
+  assert.match(orComment, /Methodology \/ Citation Check/);
+  const md = renderCheckMarkdown({
+    draft: { id: '2404.02882', title: 'LASP' },
+    mode: 'held-out',
+    refCount: 79,
+    usage: { prompt_tokens: 1900000, completion_tokens: 12000 },
+    snap: { threshold: 0.75, conflictsChecked: 1, conflictsHighConf: 1, avgConflictConf: 0.998 },
+    conflicts: [conflict],
+    proven: 2,
+    unproven: 0,
+  });
+  assert.match(md, /held-out against \*\*79 reference papers\*\*/);
+  assert.match(md, /Copyable OpenReview/);
+
+  const prompt = buildCheckPrompt({ draft: { id: '2404.02882', title: 'LASP' }, refCount: 79 });
+  assert.match(prompt, /2404\.02882/);
+  const rem = buildCheckReminder('2404.02882');
+  assert.match(rem, /paperB\.id === "2404\.02882"/);
+});
+
+test('buildRepairFeedback and buildCacheKey work deterministically', async () => {
+  const { buildRepairFeedback } = await import('../src/repair.mjs');
+  const { buildCacheKey } = await import('../src/model.mjs');
+  const candidates = [
+    { type: 'citation_telephone', paperA: { id: '2312.06635', quote: 'bad quote' }, paperB: { id: '2404.02882', quote: 'good quote' } },
+  ];
+  const ledger = [
+    { paper: '2312.06635', field: 'conflict_0_citation_telephone_A', status: 'unproven', quote: 'bad quote' },
+    { paper: '2404.02882', field: 'conflict_0_citation_telephone_B', status: 'proven', quote: 'good quote' },
+  ];
+  const fb = buildRepairFeedback(candidates, ledger);
+  assert.equal(fb.count, 1);
+  assert.match(fb.prompt, /Side A \(2312\.06635\)/);
+  assert.equal(buildRepairFeedback(candidates, [{ paper: 'x', field: 'conflict_0_t_A', status: 'proven', quote: 'q' }]), null);
+  assert.equal(buildCacheKey([], 'custom-key'), 'custom-key');
+  assert.match(buildCacheKey([]), /^lineage-no-corpus-v1$/);
+});
+
+test('resolveMaxTokens enforces safe reasoning floors by effort level', async () => {
+  const { resolveMaxTokens } = await import('../src/model.mjs');
+  assert.equal(resolveMaxTokens('low', 4096), 16384);
+  assert.equal(resolveMaxTokens('medium', 24576), 49152);
+  assert.equal(resolveMaxTokens('high', 32000), 65536);
+  assert.equal(resolveMaxTokens('max', 65536), 131072);
+  assert.equal(resolveMaxTokens('medium', 98304), 98304);
+});

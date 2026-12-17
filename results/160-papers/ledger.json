@@ -1,0 +1,6685 @@
+[
+  {
+    "paper": "1609.05866",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "1609.05866",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "1609.05866",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "1609.05866",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "1609.05866",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "1609.05866",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2003.14080",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2003.14080",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2003.14080",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2003.14080",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2003.14080",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2003.14080",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2006.04768",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Linformer: Self-Attention with Linear Complexity"
+  },
+  {
+    "paper": "2006.04768",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "BookCorpus"
+  },
+  {
+    "paper": "2006.04768",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "validation perplexity"
+  },
+  {
+    "paper": "2006.04768",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "RoBERTa"
+  },
+  {
+    "paper": "2006.04768",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2006.04768",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2006.04768",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "We use the same $k$ across all layers and heads of Linformer."
+  },
+  {
+    "paper": "2006.16236",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "linear transformers"
+  },
+  {
+    "paper": "2006.16236",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "MNIST"
+  },
+  {
+    "paper": "2006.16236",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "bits/dim"
+  },
+  {
+    "paper": "2006.16236",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "Reformer"
+  },
+  {
+    "paper": "2006.16236",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2006.16236",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://linear-transformers.com/"
+  },
+  {
+    "paper": "2006.16236",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "elu"
+  },
+  {
+    "paper": "2009.14794",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Rethinking Attention with Performers"
+  },
+  {
+    "paper": "2009.14794",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "TrEMBL"
+  },
+  {
+    "paper": "2009.14794",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2009.14794",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "Reformer"
+  },
+  {
+    "paper": "2009.14794",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2009.14794",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "github.com/google-research/google-research/tree/master/performer"
+  },
+  {
+    "paper": "2111.00396",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Efficiently Modeling Long Sequences with Structured State Spaces"
+  },
+  {
+    "paper": "2111.00396",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "Long Range Arena"
+  },
+  {
+    "paper": "2111.00396",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2111.00396",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "Transformer"
+  },
+  {
+    "paper": "2111.00396",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2111.00396",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/HazyResearch/state-spaces"
+  },
+  {
+    "paper": "2112.02262",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2112.02262",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2112.02262",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2112.02262",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2112.02262",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2112.02262",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2203.15609",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2203.15609",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2203.15609",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2203.15609",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2203.15609",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2203.15609",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2204.07731",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2204.07731",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2204.07731",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2204.07731",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2204.07731",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2204.07731",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2205.14756",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2205.14756",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2205.14756",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2205.14756",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2205.14756",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2205.14756",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2210.04259",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Linear attention coupled Fourier neural operator for simulation of three-dimensional turbulence"
+  },
+  {
+    "paper": "2210.04259",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "3D homogeneous isotropic turbulence"
+  },
+  {
+    "paper": "2210.04259",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "relative error"
+  },
+  {
+    "paper": "2210.04259",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "Fourier neural operator"
+  },
+  {
+    "paper": "2210.04259",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2210.04259",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2210.04259",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we choose $T=4$"
+  },
+  {
+    "paper": "2210.08431",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2210.08431",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2210.08431",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2210.08431",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2210.08431",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2210.08431",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2212.14052",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Hungry Hungry Hippos"
+  },
+  {
+    "paper": "2212.14052",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "OpenWebText"
+  },
+  {
+    "paper": "2212.14052",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2212.14052",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "S4D"
+  },
+  {
+    "paper": "2212.14052",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2212.14052",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/HazyResearch/H3"
+  },
+  {
+    "paper": "2212.14052",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we use SSM state size 64"
+  },
+  {
+    "paper": "2305.12498",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Multi-Head State Space Model for Speech Recognition"
+  },
+  {
+    "paper": "2305.12498",
+    "field": "dataset",
+    "status": "proven",
+    "support": 1,
+    "quote": "LibriSpeech"
+  },
+  {
+    "paper": "2305.12498",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "WER"
+  },
+  {
+    "paper": "2305.12498",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "Conformer"
+  },
+  {
+    "paper": "2305.12498",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2305.12498",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2305.12498",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "the number of heads $H$ needs to be even"
+  },
+  {
+    "paper": "2308.00442",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "FLatten Transformer: Vision Transformer using Focused Linear Attention"
+  },
+  {
+    "paper": "2308.00442",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "ImageNet-1K"
+  },
+  {
+    "paper": "2308.00442",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Top-1"
+  },
+  {
+    "paper": "2308.00442",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "Swin"
+  },
+  {
+    "paper": "2308.00442",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2308.00442",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/LeapLabTHU/FLatten-Transformer"
+  },
+  {
+    "paper": "2308.00442",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "Practically, we choose $p=3$ for all models in the paper without additional tuning."
+  },
+  {
+    "paper": "2310.01777",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2310.01777",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2310.01777",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2310.01777",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2310.01777",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2310.01777",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2310.11685",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Why Softmax Attention Outperforms Linear Attention"
+  },
+  {
+    "paper": "2310.11685",
+    "field": "dataset",
+    "status": "unproven",
+    "support": 0,
+    "quote": "synthetic"
+  },
+  {
+    "paper": "2310.11685",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Ratio of Success"
+  },
+  {
+    "paper": "2310.11685",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "linear attention"
+  },
+  {
+    "paper": "2310.11685",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2310.11685",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2310.11685",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "We deploy all our experiments on an Apple MacBook Pro with M2 chip and 16GB of memory."
+  },
+  {
+    "paper": "2311.14495",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "StableSSM"
+  },
+  {
+    "paper": "2311.14495",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "WikiText-103"
+  },
+  {
+    "paper": "2311.14495",
+    "field": "metric",
+    "status": "unproven",
+    "support": 0,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2311.14495",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "Softplus"
+  },
+  {
+    "paper": "2311.14495",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "replicated three times"
+  },
+  {
+    "paper": "2311.14495",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2311.14495",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "We choose $a=1, b=0.5$"
+  },
+  {
+    "paper": "2312.00752",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
+  },
+  {
+    "paper": "2312.00752",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "the Pile"
+  },
+  {
+    "paper": "2312.00752",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2312.00752",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "Transformer++"
+  },
+  {
+    "paper": "2312.00752",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2312.00752",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/state-spaces/mamba"
+  },
+  {
+    "paper": "2312.00752",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "We always fix to $E=2$"
+  },
+  {
+    "paper": "2312.06635",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Gated Linear Attention Transformers with Hardware-Efficient Training"
+  },
+  {
+    "paper": "2312.06635",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "SlimPajama"
+  },
+  {
+    "paper": "2312.06635",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2312.06635",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "Transformer++"
+  },
+  {
+    "paper": "2312.06635",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2312.06635",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/sustcsonglin/flash-linear-attention"
+  },
+  {
+    "paper": "2312.08874",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Agent Attention: On the Integration of Softmax and Linear Attention"
+  },
+  {
+    "paper": "2312.08874",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "ImageNet-1K"
+  },
+  {
+    "paper": "2312.08874",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Top-1"
+  },
+  {
+    "paper": "2312.08874",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "Swin"
+  },
+  {
+    "paper": "2312.08874",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2312.08874",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/LeapLabTHU/Agent-Attention"
+  },
+  {
+    "paper": "2312.08874",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "In the default setting, agent tokens $A$ is obtained through pooling"
+  },
+  {
+    "paper": "2312.11135",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2312.11135",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2312.11135",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2312.11135",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2312.11135",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2312.11135",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2401.00912",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2401.00912",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2401.00912",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2401.00912",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2401.00912",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2401.00912",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2401.13660",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "MambaByte: Token-free Selective State Space Model"
+  },
+  {
+    "paper": "2401.13660",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "PG19"
+  },
+  {
+    "paper": "2401.13660",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "bits per byte"
+  },
+  {
+    "paper": "2401.13660",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "MegaByte"
+  },
+  {
+    "paper": "2401.13660",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2401.13660",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2401.13660",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we propose an adaptation of speculative decoding"
+  },
+  {
+    "paper": "2402.01771",
+    "field": "method",
+    "status": "proven",
+    "support": 0.5,
+    "quote": "BlackMamba: Mixture of Experts for State-Space Models"
+  },
+  {
+    "paper": "2402.01771",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "The total dataset comprised 1.8 trillion tokens"
+  },
+  {
+    "paper": "2402.01771",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Downstream Average"
+  },
+  {
+    "paper": "2402.01771",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "Pythia"
+  },
+  {
+    "paper": "2402.01771",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2402.01771",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/Zyphra/BlackMamba"
+  },
+  {
+    "paper": "2402.01771",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "We trained with 8 experts"
+  },
+  {
+    "paper": "2402.04347",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "learnable linear attention"
+  },
+  {
+    "paper": "2402.04347",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "WikiText-103"
+  },
+  {
+    "paper": "2402.04347",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2402.04347",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "Performer"
+  },
+  {
+    "paper": "2402.04347",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2402.04347",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2402.04347",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we also set $\\Phi$ as a mapping from $\\mathbb{R}^d \\mapsto \\mathbb{R}^{2d}$"
+  },
+  {
+    "paper": "2402.18668",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2402.18668",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2402.18668",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2402.18668",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2402.18668",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2402.18668",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2403.00818",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "DenseMamba: State Space Models with Dense Hidden Connection for Efficient Large Language Models"
+  },
+  {
+    "paper": "2403.00818",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "The Pile"
+  },
+  {
+    "paper": "2403.00818",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.5,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2403.00818",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "RetNet"
+  },
+  {
+    "paper": "2403.00818",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2403.00818",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/WailordHe/DenseSSM"
+  },
+  {
+    "paper": "2403.00818",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "the two-layer fusion approach is considered to be more optimal"
+  },
+  {
+    "paper": "2403.13600",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "VL-Mamba: Exploring State Space Models for Multimodal Learning"
+  },
+  {
+    "paper": "2403.13600",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.11,
+    "quote": "VQA-v2"
+  },
+  {
+    "paper": "2403.13600",
+    "field": "metric",
+    "status": "unproven",
+    "support": 0,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2403.13600",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "LLaVA-1.5"
+  },
+  {
+    "paper": "2403.13600",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2403.13600",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2403.13600",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we choose Mamba-2.8B-Slimpj for other experiments"
+  },
+  {
+    "paper": "2404.02882",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Linear Attention Sequence Parallelism"
+  },
+  {
+    "paper": "2404.02882",
+    "field": "dataset",
+    "status": "unproven",
+    "support": 0,
+    "quote": "The Pile"
+  },
+  {
+    "paper": "2404.02882",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "Throughput"
+  },
+  {
+    "paper": "2404.02882",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "Ring Attention"
+  },
+  {
+    "paper": "2404.02882",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2404.02882",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/OpenNLPLab/LASP"
+  },
+  {
+    "paper": "2405.11751",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.11751",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.11751",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.11751",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.11751",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.11751",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.16605",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Demystify Mamba in Vision: A Linear Attention Perspective"
+  },
+  {
+    "paper": "2405.16605",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "ImageNet-1K"
+  },
+  {
+    "paper": "2405.16605",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Top-1"
+  },
+  {
+    "paper": "2405.16605",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "VMamba"
+  },
+  {
+    "paper": "2405.16605",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.16605",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/LeapLabTHU/MLLA"
+  },
+  {
+    "paper": "2405.16605",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we additionally employ the overfitting prevention strategy MESA"
+  },
+  {
+    "paper": "2405.18428",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.18428",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.18428",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.18428",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.18428",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2405.18428",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.02080",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "LongSSM: On the Length Extension of State-space Models in Language Modelling"
+  },
+  {
+    "paper": "2406.02080",
+    "field": "dataset",
+    "status": "unproven",
+    "support": 0,
+    "quote": "WikiText-103"
+  },
+  {
+    "paper": "2406.02080",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2406.02080",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "zero-initialized"
+  },
+  {
+    "paper": "2406.02080",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.02080",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.02080",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "training sequence length 16"
+  },
+  {
+    "paper": "2406.02395",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "GrootVL: Tree Topology is All You Need in State Space Model"
+  },
+  {
+    "paper": "2406.02395",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "ImageNet-1K"
+  },
+  {
+    "paper": "2406.02395",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "AP"
+  },
+  {
+    "paper": "2406.02395",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "VMamba"
+  },
+  {
+    "paper": "2406.02395",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.02395",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/EasonXiao-888/GrootVL"
+  },
+  {
+    "paper": "2406.02395",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we set $m=4$ for visual tasks"
+  },
+  {
+    "paper": "2406.07368",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.07368",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.07368",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.07368",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.07368",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.07368",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.07522",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "Samba: Simple Hybrid State Space Models for Efficient Unlimited Context Language Modeling"
+  },
+  {
+    "paper": "2406.07522",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "SlimPajama"
+  },
+  {
+    "paper": "2406.07522",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2406.07522",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.29,
+    "quote": "Mamba-SWA-MLP"
+  },
+  {
+    "paper": "2406.07522",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.07522",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/microsoft/Samba"
+  },
+  {
+    "paper": "2406.07522",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "window size $w= 2048$"
+  },
+  {
+    "paper": "2406.08128",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Short-Long Convolutions Help Hardware-Efficient Linear Attention to Focus on Long Sequences"
+  },
+  {
+    "paper": "2406.08128",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "Long Range Arena"
+  },
+  {
+    "paper": "2406.08128",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2406.08128",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "Mega"
+  },
+  {
+    "paper": "2406.08128",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "average of five runs with different random seeds"
+  },
+  {
+    "paper": "2406.08128",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.08128",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "One is fixed the size at three, and the other varies with the sequence length"
+  },
+  {
+    "paper": "2407.19832",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "ML-Mamba: Efficient Multi-Modal Large Language Model Utilizing Mamba-2"
+  },
+  {
+    "paper": "2407.19832",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.14,
+    "quote": "VQA-v2"
+  },
+  {
+    "paper": "2407.19832",
+    "field": "metric",
+    "status": "unproven",
+    "support": 0,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2407.19832",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "LLaVA-1.5"
+  },
+  {
+    "paper": "2407.19832",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2407.19832",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2409.05395",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Shaking Up VLMs"
+  },
+  {
+    "paper": "2409.05395",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.09,
+    "quote": "VQAv2"
+  },
+  {
+    "paper": "2409.05395",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2409.05395",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "Pythia-VL"
+  },
+  {
+    "paper": "2409.05395",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2409.05395",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/gpantaz/vl_mamba"
+  },
+  {
+    "paper": "2409.05395",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we set the maximum sequence length to 1024"
+  },
+  {
+    "paper": "2410.10101",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Learning Linear Attention in Polynomial Time"
+  },
+  {
+    "paper": "2410.10101",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "synthetic data"
+  },
+  {
+    "paper": "2410.10101",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.5,
+    "quote": "mean squared error"
+  },
+  {
+    "paper": "2410.10101",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "multi-layer linear attention"
+  },
+  {
+    "paper": "2410.10101",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "three different runs"
+  },
+  {
+    "paper": "2410.10101",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2410.10101",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "using $d^2$ heads"
+  },
+  {
+    "paper": "2410.22710",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "LoFLAT: Local Feature Matching using Focused Linear Attention Transformer"
+  },
+  {
+    "paper": "2410.22710",
+    "field": "dataset",
+    "status": "proven",
+    "support": 1,
+    "quote": "MegaDepth"
+  },
+  {
+    "paper": "2410.22710",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "AUC"
+  },
+  {
+    "paper": "2410.22710",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "LoFTR"
+  },
+  {
+    "paper": "2410.22710",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "random seed of 66"
+  },
+  {
+    "paper": "2410.22710",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2410.22710",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "resized the original images to 500 $\\times$ 500 pixels"
+  },
+  {
+    "paper": "2411.07635",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Breaking the Low-Rank Dilemma of Linear Attention"
+  },
+  {
+    "paper": "2411.07635",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "ImageNet"
+  },
+  {
+    "paper": "2411.07635",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Top1-acc"
+  },
+  {
+    "paper": "2411.07635",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "Swin"
+  },
+  {
+    "paper": "2411.07635",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2411.07635",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/qhfan/RALA"
+  },
+  {
+    "paper": "2412.03814",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2412.03814",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2412.03814",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2412.03814",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2412.03814",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2412.03814",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2412.06590",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Bridging the Divide: Reconsidering Softmax and Linear Attention"
+  },
+  {
+    "paper": "2412.06590",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "ImageNet-1K"
+  },
+  {
+    "paper": "2412.06590",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Top-1"
+  },
+  {
+    "paper": "2412.06590",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "Swin"
+  },
+  {
+    "paper": "2412.06590",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2412.06590",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/LeapLabTHU/InLine"
+  },
+  {
+    "paper": "2412.06590",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we simply transform the normalization of linear attention from division to subtraction"
+  },
+  {
+    "paper": "2501.02573",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.02573",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.02573",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.02573",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.02573",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.02573",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.15061",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.15061",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.15061",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.15061",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.15061",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.15061",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.16182",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "The Linear Attention Resurrection in Vision Transformer"
+  },
+  {
+    "paper": "2501.16182",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "ImageNet-1k"
+  },
+  {
+    "paper": "2501.16182",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Top-1"
+  },
+  {
+    "paper": "2501.16182",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "Swin"
+  },
+  {
+    "paper": "2501.16182",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2501.16182",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/ChuanyangZheng/L2ViT"
+  },
+  {
+    "paper": "2501.16182",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we clamp the denominator of Eq. (4) into the range $[1e2, +\\infty)$"
+  },
+  {
+    "paper": "2502.01578",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "ReGLA: Refining Gated Linear Attention"
+  },
+  {
+    "paper": "2502.01578",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "WikiText-103"
+  },
+  {
+    "paper": "2502.01578",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "Perplexity"
+  },
+  {
+    "paper": "2502.01578",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "HedgeHog"
+  },
+  {
+    "paper": "2502.01578",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.01578",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.01578",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "$\\frac{1}{e\\sqrt{d(e^2-1)}}$"
+  },
+  {
+    "paper": "2502.04958",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "SSMLoRA: Enhancing Low-Rank Adaptation with State Space Model"
+  },
+  {
+    "paper": "2502.04958",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "GLUE"
+  },
+  {
+    "paper": "2502.04958",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2502.04958",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "LoRA"
+  },
+  {
+    "paper": "2502.04958",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.04958",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/yuhkalhic/SSMLoRA"
+  },
+  {
+    "paper": "2502.04958",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we set the rank $r=8$"
+  },
+  {
+    "paper": "2502.05741",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.05741",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.05741",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.05741",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.05741",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.05741",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.05869",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "HyLiFormer: Hyperbolic Linear Attention for Skeleton-based Human Action Recognition"
+  },
+  {
+    "paper": "2502.05869",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "NTU RGB+D"
+  },
+  {
+    "paper": "2502.05869",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "Accuracy"
+  },
+  {
+    "paper": "2502.05869",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.14,
+    "quote": "SkateFormer"
+  },
+  {
+    "paper": "2502.05869",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.05869",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.07563",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "LASP-2: Rethinking Sequence Parallelism for Linear Attention and Its Hybrid"
+  },
+  {
+    "paper": "2502.07563",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "SlimPajama"
+  },
+  {
+    "paper": "2502.07563",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "throughput"
+  },
+  {
+    "paper": "2502.07563",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "Ring Attention"
+  },
+  {
+    "paper": "2502.07563",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2502.07563",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/OpenSparseLLMs/Linear-MoE"
+  },
+  {
+    "paper": "2502.07563",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "only a single all-gather collective communication is needed"
+  },
+  {
+    "paper": "2503.11030",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.11030",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.11030",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.11030",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.11030",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.11030",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.14376",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.14376",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.14376",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.14376",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.14376",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.14376",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.16653",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.16653",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.16653",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.16653",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.16653",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2503.16653",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2504.04308",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Gating is Weighting: Understanding Gated Linear Attention through In-context Learning"
+  },
+  {
+    "paper": "2504.04308",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "multi-task prompt"
+  },
+  {
+    "paper": "2504.04308",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "risk"
+  },
+  {
+    "paper": "2504.04308",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "linear attention"
+  },
+  {
+    "paper": "2504.04308",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "repeat $10$ model trainings"
+  },
+  {
+    "paper": "2504.04308",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2504.04308",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we introduce delimiters to mark the boundary of each task"
+  },
+  {
+    "paper": "2505.03005",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "RADLADS: Rapid Attention Distillation to Linear Attention Decoders at Scale"
+  },
+  {
+    "paper": "2505.03005",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "DCLM"
+  },
+  {
+    "paper": "2505.03005",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Relative score"
+  },
+  {
+    "paper": "2505.03005",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "MOHAWK"
+  },
+  {
+    "paper": "2505.03005",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2505.03005",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/recursal/RADLADS-paper"
+  },
+  {
+    "paper": "2505.03005",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "Our conversion process requires only 350-700M tokens"
+  },
+  {
+    "paper": "2505.16157",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2505.16157",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2505.16157",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2505.16157",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2505.16157",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2505.16157",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2505.23666",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "LoLA: Low-Rank Linear Attention With Sparse Caching"
+  },
+  {
+    "paper": "2505.23666",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "RULER"
+  },
+  {
+    "paper": "2505.23666",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2505.23666",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "LoLCATs"
+  },
+  {
+    "paper": "2505.23666",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2505.23666",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/lukemcdermotttt/LoLA-release"
+  },
+  {
+    "paper": "2506.04761",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Log-Linear Attention"
+  },
+  {
+    "paper": "2506.04761",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "MQAR"
+  },
+  {
+    "paper": "2506.04761",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2506.04761",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "Mamba-2"
+  },
+  {
+    "paper": "2506.04761",
+    "field": "seeds",
+    "status": "unproven",
+    "support": 0,
+    "quote": "we run each configuration with five seeds"
+  },
+  {
+    "paper": "2506.04761",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/HanGuo97/log-linear-attention"
+  },
+  {
+    "paper": "2506.04761",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we adopt the weakly admissible structure"
+  },
+  {
+    "paper": "2506.08520",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.08520",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.08520",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.08520",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.08520",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.08520",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.09316",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.09316",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.09316",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.09316",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.09316",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.09316",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.09507",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Unified RoPE"
+  },
+  {
+    "paper": "2506.09507",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.13,
+    "quote": "Smollm-Corpus"
+  },
+  {
+    "paper": "2506.09507",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.5,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2506.09507",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "Jamba"
+  },
+  {
+    "paper": "2506.09507",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.09507",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.09507",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "We adopt a 7:1 ratio of SS to SA blocks per module"
+  },
+  {
+    "paper": "2506.13315",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.13315",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.13315",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.13315",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.13315",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.13315",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.14802",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "ss-Mamba: Semantic-Spline Selective State-Space Model"
+  },
+  {
+    "paper": "2506.14802",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "daily-frequency foundation model"
+  },
+  {
+    "paper": "2506.14802",
+    "field": "metric",
+    "status": "proven",
+    "support": 1,
+    "quote": "RMSE"
+  },
+  {
+    "paper": "2506.14802",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "TimesFM"
+  },
+  {
+    "paper": "2506.14802",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.14802",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.21137",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.21137",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.21137",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.21137",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.21137",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2506.21137",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.00698",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Rectifying Magnitude Neglect in Linear Attention"
+  },
+  {
+    "paper": "2507.00698",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.14,
+    "quote": "ImageNet-1K"
+  },
+  {
+    "paper": "2507.00698",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Top1-acc"
+  },
+  {
+    "paper": "2507.00698",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "Softmax"
+  },
+  {
+    "paper": "2507.00698",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.00698",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/qhfan/MALA"
+  },
+  {
+    "paper": "2507.00698",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we employ $\\phi(.) = \\text{ELU}(.) + 1$"
+  },
+  {
+    "paper": "2507.01004",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.01004",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.01004",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.01004",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.01004",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.01004",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.03340",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.03340",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.03340",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.03340",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.03340",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.03340",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.06457",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "A Systematic Analysis of Hybrid Linear Attention"
+  },
+  {
+    "paper": "2507.06457",
+    "field": "dataset",
+    "status": "unproven",
+    "support": 0,
+    "quote": "FineWeb-Edu"
+  },
+  {
+    "paper": "2507.06457",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2507.06457",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.14,
+    "quote": "Transformer"
+  },
+  {
+    "paper": "2507.06457",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.06457",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://huggingface.co/collections/m-a-p/hybrid-linear-attention-research"
+  },
+  {
+    "paper": "2507.06457",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we trained and will open-source 72 models"
+  },
+  {
+    "paper": "2507.06674",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Exploring State-Space-Model based Language Model in Music Generation"
+  },
+  {
+    "paper": "2507.06674",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "MusicCaps"
+  },
+  {
+    "paper": "2507.06674",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "FAD"
+  },
+  {
+    "paper": "2507.06674",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.5,
+    "quote": "Cross Transformer"
+  },
+  {
+    "paper": "2507.06674",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.06674",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.06674",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we restrict our modeling to the first-layer codebook of DAC"
+  },
+  {
+    "paper": "2507.12442",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Characterizing State Space Model and Hybrid Language Model Performance with Long Context"
+  },
+  {
+    "paper": "2507.12442",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.13,
+    "quote": "Qwen2.5"
+  },
+  {
+    "paper": "2507.12442",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "TTFT"
+  },
+  {
+    "paper": "2507.12442",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "Hybrid"
+  },
+  {
+    "paper": "2507.12442",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.12442",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/sapmitra/ssm-scope"
+  },
+  {
+    "paper": "2507.12442",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "the batch size is strictly set to 1"
+  },
+  {
+    "paper": "2507.16577",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.16577",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.16577",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.16577",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.16577",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2507.16577",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2508.20407",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2508.20407",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2508.20407",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2508.20407",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2508.20407",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2508.20407",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2509.12817",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2509.12817",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2509.12817",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2509.12817",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2509.12817",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2509.12817",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2509.25223",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Enhancing linear attention with residual learning"
+  },
+  {
+    "paper": "2509.25223",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.1,
+    "quote": "WikiText"
+  },
+  {
+    "paper": "2509.25223",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2509.25223",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "RetNet"
+  },
+  {
+    "paper": "2509.25223",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2509.25223",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2509.25223",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we set the clipping threshold to $c=1$"
+  },
+  {
+    "paper": "2510.05901",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Untangling Component Imbalance in Hybrid Linear Attention Conversion Methods"
+  },
+  {
+    "paper": "2510.05901",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "FineWeb-Edu"
+  },
+  {
+    "paper": "2510.05901",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2510.05901",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "LoLCATs"
+  },
+  {
+    "paper": "2510.05901",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.05901",
+    "field": "code",
+    "status": "absent",
+    "value": "not released at submission"
+  },
+  {
+    "paper": "2510.05901",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "The LA component only operates on tokens outside the sliding-window, which has size $64$."
+  },
+  {
+    "paper": "2510.08771",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.08771",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.08771",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.08771",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.08771",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.08771",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.16816",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.16816",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.16816",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.16816",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.16816",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.16816",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.20952",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "LLM-Integrated Bayesian State Space Models for Multimodal Time-Series Forecasting"
+  },
+  {
+    "paper": "2510.20952",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "TTC-Climate"
+  },
+  {
+    "paper": "2510.20952",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "RMSE"
+  },
+  {
+    "paper": "2510.20952",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "HybridMMF"
+  },
+  {
+    "paper": "2510.20952",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.20952",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.20952",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we use a single layer GRU with state and hidden dimensions both equal to 16"
+  },
+  {
+    "paper": "2510.21956",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.21956",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.21956",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.21956",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.21956",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.21956",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.27258",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.27258",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.27258",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.27258",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.27258",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2510.27258",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.03190",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.03190",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.03190",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.03190",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.03190",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.03190",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.05560",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.05560",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.05560",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.05560",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.05560",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.05560",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.06294",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.06294",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.06294",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.06294",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.06294",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2511.06294",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.07539",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "FRWKV: FREQUENCY-DOMAIN LINEAR ATTENTION FOR LONG-TERM TIME SERIES FORECASTING"
+  },
+  {
+    "paper": "2512.07539",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "ETTm1"
+  },
+  {
+    "paper": "2512.07539",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.5,
+    "quote": "MSE"
+  },
+  {
+    "paper": "2512.07539",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "iTrans."
+  },
+  {
+    "paper": "2512.07539",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.07539",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/yangqingyuan-byte/FRWKV"
+  },
+  {
+    "paper": "2512.07539",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we use input length $T = 96$ and horizons $\\{96, 192, 336, 720\\}$"
+  },
+  {
+    "paper": "2512.12602",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.12602",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.12602",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.12602",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.12602",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.12602",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.15038",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.15038",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.15038",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.15038",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.15038",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2512.15038",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.07832",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.07832",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.07832",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.07832",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.07832",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.07832",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.13683",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.13683",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.13683",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.13683",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.13683",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.13683",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.17042",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.17042",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.17042",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.17042",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.17042",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.17042",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.22379",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "SPLA: Block Sparse Plus Linear Attention for Long Context Modeling"
+  },
+  {
+    "paper": "2601.22379",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "RULER"
+  },
+  {
+    "paper": "2601.22379",
+    "field": "metric",
+    "status": "unproven",
+    "support": 0,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2601.22379",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "NSA"
+  },
+  {
+    "paper": "2601.22379",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2601.22379",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.01744",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.01744",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.01744",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.01744",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.01744",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.01744",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.02195",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "State Rank Dynamics in Linear Attention LLMs"
+  },
+  {
+    "paper": "2602.02195",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.13,
+    "quote": "Qwen3-Next"
+  },
+  {
+    "paper": "2602.02195",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "effective rank"
+  },
+  {
+    "paper": "2602.02195",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "Prune High-Rank"
+  },
+  {
+    "paper": "2602.02195",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.02195",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.02195",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we set the relative tolerance $\\epsilon = 10^{-4}$"
+  },
+  {
+    "paper": "2602.04346",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.04346",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.04346",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.04346",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.04346",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.04346",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.04852",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "On State Reduction in Linear Attention"
+  },
+  {
+    "paper": "2602.04852",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "DeltaNet"
+  },
+  {
+    "paper": "2602.04852",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2602.04852",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "S-Wanda"
+  },
+  {
+    "paper": "2602.04852",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.04852",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/camail-official/LinearAttentionPruning"
+  },
+  {
+    "paper": "2602.04852",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "We perform RFT using LoRA~\\citep{hu2021lora} with rank $r=32$ and $\\alpha=64$"
+  },
+  {
+    "paper": "2602.05230",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.05230",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.05230",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.05230",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.05230",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.05230",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.12128",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "HOLA: Hadamard Higher-Order Attention"
+  },
+  {
+    "paper": "2602.12128",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "MQAR"
+  },
+  {
+    "paper": "2602.12128",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2602.12128",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "BASED"
+  },
+  {
+    "paper": "2602.12128",
+    "field": "seeds",
+    "status": "unproven",
+    "support": 0,
+    "quote": "We run each configuration with five seeds."
+  },
+  {
+    "paper": "2602.12128",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.12675",
+    "field": "method",
+    "status": "proven",
+    "support": 1,
+    "quote": "SLA2: Sparse-Linear Attention with Learnable Routing and Quantization-aware Training"
+  },
+  {
+    "paper": "2602.12675",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "Wan2.1-T2V-1.3B-480P"
+  },
+  {
+    "paper": "2602.12675",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Quality"
+  },
+  {
+    "paper": "2602.12675",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "SLA"
+  },
+  {
+    "paper": "2602.12675",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.12675",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.12675",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "We set the block sizes to $b_q = 128$ and $b_{kv} = 64$."
+  },
+  {
+    "paper": "2602.13958",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Chemical Language Models for Natural Products: A State-Space Model Approach"
+  },
+  {
+    "paper": "2602.13958",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "1M NPs"
+  },
+  {
+    "paper": "2602.13958",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "MCC"
+  },
+  {
+    "paper": "2602.13958",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "GPT"
+  },
+  {
+    "paper": "2602.13958",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.13958",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/rozariwang/CLMs-for-NPs"
+  },
+  {
+    "paper": "2602.21204",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Test-Time Training with KV Binding Is Secretly Linear Attention"
+  },
+  {
+    "paper": "2602.21204",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "RealEstate10K"
+  },
+  {
+    "paper": "2602.21204",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2602.21204",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "LaCT"
+  },
+  {
+    "paper": "2602.21204",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2602.21204",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.00742",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters"
+  },
+  {
+    "paper": "2603.00742",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "MNIST"
+  },
+  {
+    "paper": "2603.00742",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "loss"
+  },
+  {
+    "paper": "2603.00742",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "Muon"
+  },
+  {
+    "paper": "2603.00742",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.00742",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.00742",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "Default pixel feature has intensity 1."
+  },
+  {
+    "paper": "2603.02727",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.02727",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.02727",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.02727",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.02727",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.02727",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.06228",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.06228",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.06228",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.06228",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.06228",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.06228",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.16063",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "ViT-AdaLA: Adapting Vision Transformers with Linear Attention"
+  },
+  {
+    "paper": "2603.16063",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "ImageNet-22K"
+  },
+  {
+    "paper": "2603.16063",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.5,
+    "quote": "mIoU"
+  },
+  {
+    "paper": "2603.16063",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.13,
+    "quote": "Hedgehog"
+  },
+  {
+    "paper": "2603.16063",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not repeated"
+  },
+  {
+    "paper": "2603.16063",
+    "field": "code",
+    "status": "absent",
+    "value": "not released"
+  },
+  {
+    "paper": "2603.16063",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "8 $\\times$ H100 GPUs"
+  },
+  {
+    "paper": "2603.19209",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "Do VLMs Need Vision Transformers? Evaluating State Space Models as Vision Encoders"
+  },
+  {
+    "paper": "2603.19209",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "LLaVA-v1.5 665K"
+  },
+  {
+    "paper": "2603.19209",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Weighted Overall"
+  },
+  {
+    "paper": "2603.19209",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.29,
+    "quote": "MaxViT"
+  },
+  {
+    "paper": "2603.19209",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not repeated"
+  },
+  {
+    "paper": "2603.19209",
+    "field": "code",
+    "status": "absent",
+    "value": "not released"
+  },
+  {
+    "paper": "2603.19209",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we apply letterbox resizing"
+  },
+  {
+    "paper": "2603.27666",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.27666",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.27666",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.27666",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.27666",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2603.27666",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2604.10064",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "On The Application of Linear Attention in Multimodal Transformers"
+  },
+  {
+    "paper": "2604.10064",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.5,
+    "quote": "LAION-400M"
+  },
+  {
+    "paper": "2604.10064",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "zero-shot accuracy"
+  },
+  {
+    "paper": "2604.10064",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "standard attention"
+  },
+  {
+    "paper": "2604.10064",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2604.10064",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2604.10064",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we normalize the query and key vectors"
+  },
+  {
+    "paper": "2604.20368",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2604.20368",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2604.20368",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2604.20368",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2604.20368",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2604.20368",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2604.22771",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "The Randomness Floor: Measuring Intrinsic Non-Randomness in Language Model Token Distributions"
+  },
+  {
+    "paper": "2604.22771",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "31,200 generations"
+  },
+  {
+    "paper": "2604.22771",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Entropic Deviation"
+  },
+  {
+    "paper": "2604.22771",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.5,
+    "quote": "uniform distribution"
+  },
+  {
+    "paper": "2604.22771",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2604.22771",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/JaroslawHryszko/entropic-deviation"
+  },
+  {
+    "paper": "2604.22771",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "Q4\\_K\\_M quantization"
+  },
+  {
+    "paper": "2605.06946",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.06946",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.06946",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.06946",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.06946",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.06946",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.07333",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.07333",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.07333",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.07333",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.07333",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.07333",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.08587",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.08587",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.08587",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.08587",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.08587",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.08587",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.11196",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.11196",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.11196",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.11196",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.11196",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.11196",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.18848",
+    "field": "method",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "ELA: Exact Linear Attention with Qualitative Memory and Hyper-Link"
+  },
+  {
+    "paper": "2605.18848",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "451,500 tokens"
+  },
+  {
+    "paper": "2605.18848",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "mAP"
+  },
+  {
+    "paper": "2605.18848",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "FA-GPT"
+  },
+  {
+    "paper": "2605.18848",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.18848",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/yauntyour/Exact-Linear-Attention"
+  },
+  {
+    "paper": "2605.18848",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "The model architecture consists of $L = 4$ Transformer layers"
+  },
+  {
+    "paper": "2605.19049",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "KVBuffer: IO-aware Serving for Linear Attention"
+  },
+  {
+    "paper": "2605.19049",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "Qwen3.5"
+  },
+  {
+    "paper": "2605.19049",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "throughput"
+  },
+  {
+    "paper": "2605.19049",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "recurrent decoding"
+  },
+  {
+    "paper": "2605.19049",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported; repeated runs used"
+  },
+  {
+    "paper": "2605.19049",
+    "field": "code",
+    "status": "absent",
+    "value": "not released at submission"
+  },
+  {
+    "paper": "2605.19049",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "The ideal speedup is maximized at $m^*=2\\sqrt{d}$"
+  },
+  {
+    "paper": "2605.29157",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.29157",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.29157",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.29157",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.29157",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2605.29157",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.01294",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.01294",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.01294",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.01294",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.01294",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.01294",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.01765",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "An Algebraic View of the Expressivity of Recurrent Language Models"
+  },
+  {
+    "paper": "2606.01765",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "diagonal state-space models"
+  },
+  {
+    "paper": "2606.01765",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "syntactic monoid"
+  },
+  {
+    "paper": "2606.01765",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "Krohn"
+  },
+  {
+    "paper": "2606.01765",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not applicable"
+  },
+  {
+    "paper": "2606.01765",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.01765",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "the same architecture cannot implement an even-modulus counter once floating-point recurrences are enforced"
+  },
+  {
+    "paper": "2606.07317",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.07317",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.07317",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.07317",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.07317",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.07317",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.10650",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Dynamic Linear Attention"
+  },
+  {
+    "paper": "2606.10650",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "Mamba-2-780M"
+  },
+  {
+    "paper": "2606.10650",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2606.10650",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "Log-Linear Attention"
+  },
+  {
+    "paper": "2606.10650",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.10650",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2606.10650",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "We set the capacity of the state cache in \\sysname to 30"
+  },
+  {
+    "paper": "2606.24650",
+    "field": "method",
+    "status": "unproven",
+    "support": 0,
+    "quote": "Harmonic: Hierarchical State Space Models for Efficient Long-Context Language Modeling"
+  },
+  {
+    "paper": "2606.24650",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "enwiki8"
+  },
+  {
+    "paper": "2606.24650",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "bpt"
+  },
+  {
+    "paper": "2606.24650",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "Mamba"
+  },
+  {
+    "paper": "2606.24650",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "5 independent seeds"
+  },
+  {
+    "paper": "2606.24650",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/Omibranch/harmonic-logs"
+  },
+  {
+    "paper": "2606.24650",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "$\\tau = [4, 32, 128]$"
+  },
+  {
+    "paper": "2607.02303",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.02303",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.02303",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.02303",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.02303",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.02303",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.07953",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Linear Attention Architectures: Mechanisms, Trade-offs, and Cross-Layer Routing"
+  },
+  {
+    "paper": "2607.07953",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "FineWeb-Edu"
+  },
+  {
+    "paper": "2607.07953",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "validation loss"
+  },
+  {
+    "paper": "2607.07953",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "Gated DeltaNet"
+  },
+  {
+    "paper": "2607.07953",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0.5,
+    "quote": "single runs"
+  },
+  {
+    "paper": "2607.07953",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/tommasocerruti/linear-attention-architectures"
+  },
+  {
+    "paper": "2607.07953",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "Because the routing projections are zero-initialized, each routing run starts from exactly its baseline"
+  },
+  {
+    "paper": "2607.17419",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.17419",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.17419",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.17419",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.17419",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.17419",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.18794",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.18794",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.18794",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.18794",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.18794",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.18794",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.21553",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.21553",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.21553",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.21553",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.21553",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2607.21553",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.06628",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.06628",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.06628",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.06628",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.06628",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.06628",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.07616",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "HSMLA (Hierarchical Softmax Multi-scale Linear Attention)"
+  },
+  {
+    "paper": "2608.07616",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.13,
+    "quote": "Cityscapes"
+  },
+  {
+    "paper": "2608.07616",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "mIoU"
+  },
+  {
+    "paper": "2608.07616",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "SegFormer"
+  },
+  {
+    "paper": "2608.07616",
+    "field": "seeds",
+    "status": "unproven",
+    "support": 0,
+    "quote": "five runs with different random seeds"
+  },
+  {
+    "paper": "2608.07616",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.07616",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "we choose $\\tau$ such that $\\alpha \\approx 0.3$"
+  },
+  {
+    "paper": "2608.12149",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.12149",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.12149",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.12149",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.12149",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.12149",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.28444",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Sliding-window beats linear attention"
+  },
+  {
+    "paper": "2608.28444",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.08,
+    "quote": "MMLU"
+  },
+  {
+    "paper": "2608.28444",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "Accuracy"
+  },
+  {
+    "paper": "2608.28444",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.13,
+    "quote": "LoLCATs"
+  },
+  {
+    "paper": "2608.28444",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.28444",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2608.28444",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "SWA(64, 4)"
+  },
+  {
+    "paper": "2609.12399",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.12399",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.12399",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.12399",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.12399",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.12399",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.12814",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "RunningTensor: Generalizing Linear Attention to Higher-Order Recurrent States"
+  },
+  {
+    "paper": "2609.12814",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "MQAR"
+  },
+  {
+    "paper": "2609.12814",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "F1"
+  },
+  {
+    "paper": "2609.12814",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.4,
+    "quote": "Gated DeltaNet"
+  },
+  {
+    "paper": "2609.12814",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "over 3 seeds"
+  },
+  {
+    "paper": "2609.12814",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.12814",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "0.6B parameters on FineWeb-Edu 100BT"
+  },
+  {
+    "paper": "2609.13899",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "URCHIN: A Horizontal Spiking Language Model for Data-Constrained Pretraining"
+  },
+  {
+    "paper": "2609.13899",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "BabyLM"
+  },
+  {
+    "paper": "2609.13899",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "Overall Average"
+  },
+  {
+    "paper": "2609.13899",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0,
+    "quote": "GPT-2 baseline"
+  },
+  {
+    "paper": "2609.13899",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "Random seed & 42"
+  },
+  {
+    "paper": "2609.13899",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://huggingface.co/phclab"
+  },
+  {
+    "paper": "2609.13899",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "training uses 13 transmission steps (a target of 12 plus one buffer step) and evaluation uses 24"
+  },
+  {
+    "paper": "2609.17888",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Long-Context Demonstration Selection Using State Space Models"
+  },
+  {
+    "paper": "2609.17888",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.1,
+    "quote": "SST-2"
+  },
+  {
+    "paper": "2609.17888",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2609.17888",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.11,
+    "quote": "StreamingLLM"
+  },
+  {
+    "paper": "2609.17888",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "three random seeds"
+  },
+  {
+    "paper": "2609.17888",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/VirtuosoResearch/Long-context-demonstration-selection"
+  },
+  {
+    "paper": "2609.22506",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.22506",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.22506",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.22506",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.22506",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.22506",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.33093",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.33093",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.33093",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.33093",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.33093",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.33093",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.35664",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.35664",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.35664",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.35664",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.35664",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.35664",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2609.36529",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Triadic Linear Attention: Three-Dimensional Recurrent States for Long-Context Sequence Modeling"
+  },
+  {
+    "paper": "2609.36529",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "Fineweb-Edu"
+  },
+  {
+    "paper": "2609.36529",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2609.36529",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.14,
+    "quote": "Gated DeltaNet"
+  },
+  {
+    "paper": "2609.36529",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "three seeds"
+  },
+  {
+    "paper": "2609.36529",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/OliverSieberling/TriadicLinearAttention"
+  },
+  {
+    "paper": "2609.36529",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "$E=8$ adds only 1.2\\% more parameters"
+  },
+  {
+    "paper": "2609.39034",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Switching Linear Attention"
+  },
+  {
+    "paper": "2609.39034",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "CDAR"
+  },
+  {
+    "paper": "2609.39034",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2609.39034",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "DeltaNet"
+  },
+  {
+    "paper": "2609.39034",
+    "field": "seeds",
+    "status": "unproven",
+    "support": 0,
+    "quote": "three seeds"
+  },
+  {
+    "paper": "2609.39034",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/lindermanlab/switching-linear-attention"
+  },
+  {
+    "paper": "2609.39034",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "the effective number of mixtures grows exponentially as $\\GI^D$"
+  },
+  {
+    "paper": "2610.02816",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.02816",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.02816",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.02816",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.02816",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.02816",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.05842",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.05842",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.05842",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.05842",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.05842",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.05842",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.10761",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.10761",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.10761",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.10761",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.10761",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.10761",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.11251",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.11251",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.11251",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.11251",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.11251",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.11251",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.14219",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Learnable Low-Rank Polynomial Sketch for Effective Linear Attention"
+  },
+  {
+    "paper": "2610.14219",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "Long Range Arena"
+  },
+  {
+    "paper": "2610.14219",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2610.14219",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "BASED"
+  },
+  {
+    "paper": "2610.14219",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.14219",
+    "field": "code",
+    "status": "absent",
+    "value": "not released"
+  },
+  {
+    "paper": "2610.15715",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.15715",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.15715",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.15715",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.15715",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.15715",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.26834",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Kronecker Delta Rule for Long Context Linear Attention"
+  },
+  {
+    "paper": "2610.26834",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "FineWeb-Edu"
+  },
+  {
+    "paper": "2610.26834",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.25,
+    "quote": "perplexity"
+  },
+  {
+    "paper": "2610.26834",
+    "field": "baseline_setup",
+    "status": "unproven",
+    "support": 0,
+    "quote": "Mamba-2"
+  },
+  {
+    "paper": "2610.26834",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.26834",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.26834",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "$c_t \\equiv 1$ is the basic Kronecker Delta Rule with target $1$"
+  },
+  {
+    "paper": "2610.28976",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "SSMCGM-Stream: A Streaming State-Space Model for Personalized Diabetes Management"
+  },
+  {
+    "paper": "2610.28976",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0,
+    "quote": "T1DEXI"
+  },
+  {
+    "paper": "2610.28976",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "MAE"
+  },
+  {
+    "paper": "2610.28976",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.17,
+    "quote": "TFT"
+  },
+  {
+    "paper": "2610.28976",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.28976",
+    "field": "code",
+    "status": "proven",
+    "support": 0,
+    "quote": "https://github.com/shakson-isaac/SSMCGM-Stream"
+  },
+  {
+    "paper": "2610.37645",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.37645",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.37645",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.37645",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.37645",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2610.37645",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.01909",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.01909",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.01909",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.01909",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.01909",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.01909",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.18974",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Bilateral Log-Linear Attention"
+  },
+  {
+    "paper": "2611.18974",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "MQAR"
+  },
+  {
+    "paper": "2611.18974",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2611.18974",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "Mamba-2"
+  },
+  {
+    "paper": "2611.18974",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "ten disjoint final training seeds"
+  },
+  {
+    "paper": "2611.18974",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.26637",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.26637",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.26637",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.26637",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.26637",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.26637",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32063",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32063",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32063",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32063",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32063",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32063",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32877",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32877",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32877",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32877",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32877",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32877",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.32969",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Eliciting the Recall Capacity of Linear Attention"
+  },
+  {
+    "paper": "2611.32969",
+    "field": "dataset",
+    "status": "proven",
+    "support": 0.11,
+    "quote": "FineWeb-Edu"
+  },
+  {
+    "paper": "2611.32969",
+    "field": "metric",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "accuracy"
+  },
+  {
+    "paper": "2611.32969",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.2,
+    "quote": "DeltaNet"
+  },
+  {
+    "paper": "2611.32969",
+    "field": "seeds",
+    "status": "proven",
+    "support": 0,
+    "quote": "three seeds"
+  },
+  {
+    "paper": "2611.32969",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.36424",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.36424",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.36424",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.36424",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.36424",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.36424",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.40678",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.40678",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.40678",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.40678",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.40678",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2611.40678",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2612.03155",
+    "field": "method",
+    "status": "proven",
+    "support": 0,
+    "quote": "Linear Attention Has Superlinear Capacity"
+  },
+  {
+    "paper": "2612.03155",
+    "field": "dataset",
+    "status": "unproven",
+    "support": 0,
+    "quote": "synthetic"
+  },
+  {
+    "paper": "2612.03155",
+    "field": "metric",
+    "status": "proven",
+    "support": 0,
+    "quote": "capacity"
+  },
+  {
+    "paper": "2612.03155",
+    "field": "baseline_setup",
+    "status": "proven",
+    "support": 0.33,
+    "quote": "least-squares memory"
+  },
+  {
+    "paper": "2612.03155",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not applicable"
+  },
+  {
+    "paper": "2612.03155",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2612.03155",
+    "field": "buried_0",
+    "status": "proven",
+    "quote": "$N\\le\\max\\{83,3d_kd_v\\}$"
+  },
+  {
+    "paper": "2612.04321",
+    "field": "method",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2612.04321",
+    "field": "dataset",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2612.04321",
+    "field": "metric",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2612.04321",
+    "field": "baseline_setup",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2612.04321",
+    "field": "seeds",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2612.04321",
+    "field": "code",
+    "status": "absent",
+    "value": "not reported"
+  },
+  {
+    "paper": "2406.07522",
+    "field": "conflict_0_baseline_drift_A",
+    "conflictIndex": 0,
+    "side": "A",
+    "status": "proven",
+    "quote": "Mamba has a slowly and stably increasing perplexity up to 1M sequence length"
+  },
+  {
+    "paper": "2406.02080",
+    "field": "conflict_0_baseline_drift_B",
+    "conflictIndex": 0,
+    "side": "B",
+    "status": "proven",
+    "quote": "has difficulty maintaining the small perplexity beyond length $T \\geq 4096$"
+  },
+  {
+    "paper": "2505.03005",
+    "field": "conflict_1_incompatible_baseline_A",
+    "conflictIndex": 1,
+    "side": "A",
+    "status": "proven",
+    "quote": "state-of-the-art downstream performance across a set of standard benchmarks for linear attention models of their size"
+  },
+  {
+    "paper": "2608.28444",
+    "field": "conflict_1_incompatible_baseline_B",
+    "conflictIndex": 1,
+    "side": "B",
+    "status": "proven",
+    "quote": "SWA with sinks performs as well or better than most retrofitted Linear Attention models"
+  },
+  {
+    "paper": "2111.00396",
+    "field": "conflict_2_baseline_drift_A",
+    "conflictIndex": 2,
+    "side": "A",
+    "status": "proven",
+    "quote": "\\methodabbrv{} achieves $98.3\\%$ accuracy, higher than all baselines that use the $100\\times$ shorter MFCC features"
+  },
+  {
+    "paper": "2212.14052",
+    "field": "conflict_2_baseline_drift_B",
+    "conflictIndex": 2,
+    "side": "B",
+    "status": "proven",
+    "quote": "97.04 & \\textbf{97.50} & 96.25 & x & 30.77 & 71.66"
+  },
+  {
+    "paper": "2006.16236",
+    "field": "conflict_3_buried_contradiction_A",
+    "conflictIndex": 3,
+    "side": "A",
+    "status": "proven",
+    "quote": "they are up to 4000x faster on autoregressive prediction of very long sequences"
+  },
+  {
+    "paper": "2506.09316",
+    "field": "conflict_3_buried_contradiction_B",
+    "conflictIndex": 3,
+    "side": "B",
+    "status": "unproven",
+    "quote": "the notable reduction in complexity from $\\mathcal{O}(L^2)$ to $\\mathcal{O}(L)$ in linear attention is only theoretical"
+  },
+  {
+    "paper": "2312.00752",
+    "field": "conflict_4_incompatible_baseline_A",
+    "conflictIndex": 4,
+    "side": "A",
+    "status": "proven",
+    "quote": "Mamba enjoys fast inference (5$\\times$ higher throughput than Transformers) and linear scaling in sequence length"
+  },
+  {
+    "paper": "2606.24650",
+    "field": "conflict_4_incompatible_baseline_B",
+    "conflictIndex": 4,
+    "side": "B",
+    "status": "proven",
+    "quote": "both Mamba and Transformer run out of memory on an 80GB H100"
+  },
+  {
+    "paper": "2312.00752",
+    "field": "conflict_5_baseline_drift_A",
+    "conflictIndex": 5,
+    "side": "A",
+    "status": "proven",
+    "quote": "Mamba learns the task perfectly and can even extrapolate to"
+  },
+  {
+    "paper": "2609.12817",
+    "field": "conflict_5_baseline_drift_B",
+    "conflictIndex": 5,
+    "side": "B",
+    "status": "unknown_paper",
+    "quote": "Matrix-state and second-order baselines (Gated $\\Delta$ Net, Mamba-2, GLA) degrade sharply as context grows"
+  },
+  {
+    "paper": "2605.29157",
+    "field": "conflict_6_split_mismatch_A",
+    "conflictIndex": 6,
+    "side": "A",
+    "status": "unproven",
+    "quote": "LongBench accuracy on 14 English tasks, grouped by task family, at the 1.3B scale."
+  },
+  {
+    "paper": "2610.10761",
+    "field": "conflict_6_split_mismatch_B",
+    "conflictIndex": 6,
+    "side": "B",
+    "status": "unproven",
+    "quote": "we run the eleven subtasks in \\cref{tab:eval-summary}, keeping only the samples of at most 16K tokens"
+  },
+  {
+    "paper": "2611.18974",
+    "field": "conflict_7_split_mismatch_A",
+    "conflictIndex": 7,
+    "side": "A",
+    "status": "proven",
+    "quote": "We evaluate six needle-in-a-haystack (NIAH) tasks from RULER~\\citep{hsieh2024ruler} at context lengths 2048, 4096, and 6144"
+  },
+  {
+    "paper": "2610.10761",
+    "field": "conflict_7_split_mismatch_B",
+    "conflictIndex": 7,
+    "side": "B",
+    "status": "unproven",
+    "quote": "we run the eight NIAH and QA tasks listed in \\cref{tab:eval-summary}"
+  },
+  {
+    "paper": "2605.07333",
+    "field": "conflict_8_citation_telephone_A",
+    "conflictIndex": 8,
+    "side": "A",
+    "status": "unproven",
+    "quote": "its memory decay parameter $\\lambda$ is fixed and independent of the input"
+  },
+  {
+    "paper": "2506.04761",
+    "field": "conflict_8_citation_telephone_B",
+    "conflictIndex": 8,
+    "side": "B",
+    "status": "proven",
+    "quote": "parameterized as a linear function of the current input $\\vx_t$"
+  },
+  {
+    "paper": "2401.13660",
+    "field": "conflict_9_metric_aliasing_A",
+    "conflictIndex": 9,
+    "side": "A",
+    "status": "proven",
+    "quote": "we report performance in $\\bpb$ when benchmarking against byte-level models and word-level $\\ppl$ when comparing to token-level models"
+  },
+  {
+    "paper": "2611.18974",
+    "field": "conflict_9_metric_aliasing_B",
+    "conflictIndex": 9,
+    "side": "B",
+    "status": "unproven",
+    "quote": "PPL is reported as the exponential of the token-weighted mean cross-entropy across windows"
+  },
+  {
+    "paper": "2609.12817",
+    "field": "conflict_10_metric_aliasing_A",
+    "conflictIndex": 10,
+    "side": "A",
+    "status": "unknown_paper",
+    "quote": "Each cell reports the best validation F1 (\\%) over 3 seeds and learning rates"
+  },
+  {
+    "paper": "2611.06294",
+    "field": "conflict_10_metric_aliasing_B",
+    "conflictIndex": 10,
+    "side": "B",
+    "status": "unknown_paper",
+    "quote": "selected by highest mean validation accuracy across the five training seeds"
+  }
+]

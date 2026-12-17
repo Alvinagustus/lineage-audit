@@ -1,0 +1,25 @@
+{
+  "draft": {
+    "id": "2612.25687",
+    "title": "Knowing the Questions before the Exam: Enabling Selective Memory in Linear Attention Layers"
+  },
+  "mode": "external-arxiv",
+  "ref_papers": 80,
+  "usage": {
+    "prompt_tokens": 1988182,
+    "completion_tokens": 9756,
+    "total_tokens": 1997938,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9748
+    }
+  },
+  "mechanical": {
+    "proven": 0,
+    "unproven": 0
+  },
+  "snap": null,
+  "conflicts": []
+}

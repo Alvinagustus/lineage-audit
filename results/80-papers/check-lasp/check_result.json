@@ -1,0 +1,55 @@
+{
+  "draft": {
+    "id": "2404.02882",
+    "title": "2404.02882"
+  },
+  "mode": "held-out",
+  "ref_papers": 79,
+  "usage": {
+    "prompt_tokens": 1904435,
+    "completion_tokens": 15640,
+    "total_tokens": 1920075,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 15464
+    }
+  },
+  "mechanical": {
+    "proven": 2,
+    "unproven": 0
+  },
+  "snap": {
+    "model": "subq-snap-1.3",
+    "threshold": 0.75,
+    "conflictsChecked": 1,
+    "conflictsHighConf": 1,
+    "avgConflictConf": 0.9989,
+    "fieldsChecked": 0,
+    "fieldsHighConf": 0,
+    "avgFieldConf": 0,
+    "usage": {
+      "input_tokens": 308,
+      "output_tokens": 0,
+      "requests": 1
+    }
+  },
+  "conflicts": [
+    {
+      "type": "citation_telephone",
+      "paperA": {
+        "id": "2312.06635",
+        "quote": "In this work, we consider a data-dependent gating mechanism for linear attention.",
+        "claim": "GLA introduces data-dependent (input-dependent) per-channel gating."
+      },
+      "paperB": {
+        "id": "2404.02882",
+        "quote": "GLA~\\citep{yang2023gated} introduces data-independent gating and a hardware-efficient training algorithm.",
+        "claim": "Attributes data-independent gating to GLA."
+      },
+      "why": "2404.02882 inverts GLA's central contribution: GLA is 'Gated Linear Attention' with gates computed from the input (data-dependent), not data-independent. The error also contradicts the candidate's own general-form table, which gives GLA a token-dependent oscillation state.",
+      "snap_confidence": 0.9989
+    }
+  ]
+}

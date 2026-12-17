@@ -137,7 +137,7 @@ if (ragFindings.conflicts.length) {
   snapSummary = summary;
 }
 
-const fullUsage = JSON.parse(fs.readFileSync('results/80-papers/conflicts_usage.json', 'utf8'));
+const fullUsage = JSON.parse(fs.readFileSync(path.join(path.dirname(findingsPath), 'conflicts_usage.json'), 'utf8'));
 const result = {
   date: new Date().toISOString().slice(0, 10),
   model: process.env.LINEAGE_MODEL_API || 'subq-savant-1.4',
@@ -148,6 +148,7 @@ const result = {
     total_chunks: allChunks.length,
     chunks_retrieved: retrieved.length,
     papers_touched: papersTouched,
+    papers_touched_ids: [...new Set(retrieved.map((r) => r.paper))].sort(),
     prompt_tokens: usage?.prompt_tokens || null,
     completion_tokens: usage?.completion_tokens || null,
     candidates_returned: candidates.length,
