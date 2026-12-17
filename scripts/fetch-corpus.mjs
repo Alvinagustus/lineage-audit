@@ -62,7 +62,8 @@ for (const q of queries) {
     for (const e of entries) {
       const id = (e.match(/<id>http:\/\/arxiv\.org\/abs\/([^<]+)<\/id>/) || [])[1];
       const title = ((e.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '').replace(/\s+/g, ' ').trim();
-      if (id && !ids.has(id)) ids.set(id.trim(), title);
+      const clean = id ? id.trim().replace(/v\d+$/, '') : '';
+      if (clean && !ids.has(clean)) ids.set(clean, title);
     }
     console.log('query ok:', q, '| collected:', ids.size);
   } catch (e) {

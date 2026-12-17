@@ -1,11 +1,11 @@
 # Lineage
 
-Whole-corpus methodology audit for a research field. Point it at the LaTeX sources of a corpus of arXiv papers and it reads **all of them in one SubQ Savant request** (1.92M tokens in the 80-paper demo, no chunking, no RAG), then reports:
+Whole-corpus methodology audit for a research field. Point it at the LaTeX sources of a corpus of arXiv papers and it reads **all of them in a single SubQ Savant context window** (~1.92M tokens per pass in the 80-paper demo, no chunking, no RAG), then reports:
 
 - **Conflict, baseline-drift & citation-telephone certificates**: pairs of papers that disagree methodologically — incompatible baselines, metric aliasing, split mismatches, buried appendix contradictions, baseline drift, and citation telephone — each backed by both verbatim quotes side by side.
 - **Tombstones**: per paper, the methodology record (`method`, `dataset`, `metric`, `baseline_setup`, `seeds`, `code`) with a verbatim quote for every field.
 - **Replication readiness index**: which papers omit verified seeds or code, scored strictly on quote-verified fields.
-- **Coverage heatmap**: modality-compatible dataset × metric combinations nobody in the corpus evaluated together.
+- **Benchmark coverage matrix**: paper-level verified seeds, code, speed/latency, and memory reporting across top benchmarks.
 - **Interactive HTML report (`LINEAGE.html`)**: self-contained single-file viewer with filterable conflict cards, searchable 80-paper readiness table, slide-over quote/provenance drawer, coverage heatmap, and demotion ledger.
 
 The honest part: **every claim is mechanically quote-verified against the source LaTeX**. Anything the model asserts without a findable verbatim quote is demoted to an `unproven` ledger row and excluded from readiness scores, coverage grids, and conflict certificates.
@@ -68,7 +68,8 @@ node bin/lineage.mjs conflicts corpus out/findings.json  # second whole-corpus p
 node bin/lineage.mjs snap      out/findings.json         # SubQ Snap 1.3 calibrated semantic entailment scoring
 node bin/lineage.mjs parse     corpus out/raw.txt        # re-parse a saved raw answer (repair-tolerant)
 node bin/lineage.mjs verify    corpus out/findings.json  # re-run quote verification
-node bin/lineage.mjs report    corpus out/findings.json  # recompute readiness/heatmap and render MD + HTML
+node bin/lineage.mjs report    corpus out/findings.json  # recompute readiness/coverage and render MD + HTML
+npm test                                                 # run verification, readiness, coverage, and CLI tests
 ```
 
 Backend selection: `--backend api` uses `SUBQ_API_KEY`; `--backend opencode` (default without a key) shells out to the OpenCode CLI. `LINEAGE_EFFORT=low|high|max`, `LINEAGE_MAX_TOKENS` and `--timeout` control the request.

@@ -45,10 +45,10 @@ export function buildConflictReminder() {
 Target 8 to 12 distinct pairs across the 6 categories. Every quote MUST be an exact contiguous substring copied verbatim from that paper's LaTeX (keep macros intact or pick a macro-free contiguous span). No prose, no code fences.`;
 }
 
-export function buildPrompt({ papers, chunkIndex, chunkCount }) {
+export function buildPrompt({ papers, chunkCount = 1 }) {
   const ids = papers.map((p) => p.id).join(', ');
   return `You are auditing a corpus of research papers for methodology problems.
-The full LaTeX source of ${papers.length} papers is attached${chunkCount > 1 ? ` in ${chunkCount} parts; this is part ${chunkIndex + 1}` : ''}: ${ids}.
+The full LaTeX source of ${papers.length} papers is attached${chunkCount > 1 ? ` across ${chunkCount} attached files` : ''}: ${ids}.
 
 Read EVERY paper carefully, including appendix and tables. Then return ONE JSON object, no prose, no code fences, with this exact shape:
 

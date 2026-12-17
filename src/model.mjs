@@ -1,5 +1,4 @@
 import { spawn } from 'node:child_process';
-import https from 'node:https';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -7,91 +6,58 @@ export function findCli() {
   const candidates = [process.env.LINEAGE_OPENCODE_BIN];
   if (process.env.LOCALAPPDATA)
     candidates.push(path.join(process.env.LOCALAPPDATA, 'Programs', 'ai.opencode.desktop', 'resources', 'opencode-cli.exe'));
-  candidates.push('opencode');
   for (const c of candidates) {
-    if (!c) continue;
-    if (c === 'opencode') return c;
-    if (fs.existsSync(c)) return c;
+    if (c && fs.existsSync(c)) return c;
   }
-  throw new Error('opencode CLI not found; set LINEAGE_OPENCODE_BIN to the executable path');
+  return 'opencode';
 }
 
-function postOnce({ key, body, stream, timeoutMs }) {
-  return new Promise((resolve, reject) => {
-    const req = https.request(
-      {
-        hostname: 'api.subq.ai',
-        path: '/v1/chat/completions',
-        method: 'POST',
-        headers: {
-          Authorization: 'Bearer ' + key,
-          'Content-Type': 'application/json',
-          'Content-Length': Buffer.byteLength(body),
-        },
-      },
-      (res) => {
-        const status = res.statusCode;
-        let raw = '';
-        let content = '';
-        let usage = null;
-        let buf = '';
-        res.on('data', (d) => {
-          const chunk = d.toString('utf8');
-          if (status < 200 || status >= 300 || !stream) {
-            raw += chunk;
-            return;
-          }
-          buf += chunk;
-          let idx;
-          while ((idx = buf.indexOf('\n')) >= 0) {
-            const line = buf.slice(0, idx).trim();
-            buf = buf.slice(idx + 1);
-            if (!line.startsWith('data:')) continue;
-            const payload = line.slice(5).trim();
-            if (payload === '[DONE]') continue;
-            try {
-              const ev = JSON.parse(payload);
-              const delta = ev.choices?.[0]?.delta?.content;
-              if (delta) content += delta;
-              if (ev.usage) usage = ev.usage;
-            } catch {}
-          }
-        });
-        res.on('end', () => {
-          clearTimeout(timer);
-          if (status < 200 || status >= 300) {
-            let msg = raw.slice(0, 400);
-            try { msg = JSON.parse(raw).error?.message || msg; } catch {}
-            return reject(new Error('SubQ API ' + status + ': ' + msg));
-          }
-          if (!stream) {
-            try {
-              const json = JSON.parse(raw);
-              return resolve({ text: json.choices?.[0]?.message?.content || '', usage: json.usage || null });
-            } catch {
-              return reject(new Error('bad JSON from API: ' + raw.slice(0, 300)));
-            }
-          }
-          resolve({ text: content, usage });
-        });
-        res.on('error', (e) => {
-          clearTimeout(timer);
-          reject(e);
-        });
-      }
-    );
-    req.setTimeout(0);
-    const timer = setTimeout(() => {
-      req.destroy();
-      reject(new Error('api call timed out after ' + timeoutMs + 'ms'));
-    }, timeoutMs);
-    req.on('error', (e) => {
-      clearTimeout(timer);
-      reject(e);
-    });
-    req.write(body);
-    req.end();
+async function postOnce({ key, body, stream, timeoutMs }) {
+  const res = await fetch('https://api.subq.ai/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + key,
+      'Content-Type': 'application/json',
+    },
+    body,
+    signal: AbortSignal.timeout(timeoutMs),
   });
+  if (!res.ok) {
+    const raw = await res.text();
+    let msg = raw.slice(0, 400);
+    try { msg = JSON.parse(raw).error?.message || msg; } catch {}
+    throw new Error(`SubQ API ${res.status}: ${msg}`);
+  }
+  if (!stream) {
+    const json = await res.json();
+    return { text: json.choices?.[0]?.message?.content || '', usage: json.usage || null };
+  }
+  let content = '';
+  let usage = null;
+  let buf = '';
+  const processLine = (line) => {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('data:')) return;
+    const payload = trimmed.slice(5).trim();
+    if (!payload || payload === '[DONE]') return;
+    const ev = JSON.parse(payload);
+    if (ev.error) throw new Error('SubQ API stream error: ' + (ev.error.message || JSON.stringify(ev.error)));
+    const delta = ev.choices?.[0]?.delta?.content;
+    if (delta) content += delta;
+    if (ev.usage) usage = ev.usage;
+  };
+  const decoder = new TextDecoder();
+  for await (const chunk of res.body) {
+    buf += decoder.decode(chunk, { stream: true });
+    let idx;
+    while ((idx = buf.indexOf('\n')) >= 0) {
+      processLine(buf.slice(0, idx));
+      buf = buf.slice(idx + 1);
+    }
+  }
+  buf += decoder.decode();
+  if (buf.trim()) processLine(buf);
+  return { text: content, usage };
 }
 
 export async function runModelApi({ prompt, files = [], reminder = '', timeoutMs = 20 * 60 * 1000 }) {
@@ -117,14 +83,14 @@ export async function runModelApi({ prompt, files = [], reminder = '', timeoutMs
     max_tokens: Number(process.env.LINEAGE_MAX_TOKENS || 32000),
     stream,
   });
-  const attempts = Number(process.env.LINEAGE_RETRIES || 2);
+  const attempts = Math.max(1, Number(process.env.LINEAGE_RETRIES || 1));
   let lastErr;
   for (let i = 0; i < attempts; i++) {
     try {
       return await postOnce({ key, body, stream, timeoutMs });
     } catch (e) {
       lastErr = e;
-      const transient = /ECONNRESET|socket hang up|ETIMEDOUT|EPIPE|timeout/i.test(String(e.code || '') + ' ' + e.message);
+      const transient = /ECONNRESET|ETIMEDOUT|EPIPE|fetch failed/i.test(String(e.code || '') + ' ' + e.message);
       if (!transient || i === attempts - 1) throw e;
       console.error('retrying after:', e.message);
       await new Promise((r) => setTimeout(r, 15000));
@@ -140,6 +106,7 @@ export function runModel({ prompt, files = [], cwd = process.cwd(), timeoutMs = 
   for (const f of files) args.push('--file', f);
   if (process.env.LINEAGE_MODEL) args.push('--model', process.env.LINEAGE_MODEL);
   args.push(prompt);
+  if (logPath) fs.writeFileSync(logPath, '');
   return new Promise((resolve, reject) => {
     const child = spawn(cli, args, { cwd, shell: false });
     let out = '';
@@ -148,6 +115,10 @@ export function runModel({ prompt, files = [], cwd = process.cwd(), timeoutMs = 
       child.kill();
       reject(new Error('model call timed out after ' + timeoutMs + 'ms (partial events kept)'));
     }, timeoutMs);
+    child.on('error', (e) => {
+      clearTimeout(timer);
+      reject(new Error(`opencode CLI (${cli}) failed to start: ${e.message}. Set LINEAGE_OPENCODE_BIN or use --backend api.`));
+    });
     child.stdout.on('data', (d) => {
       out += d;
       if (logPath) fs.appendFileSync(logPath, d);

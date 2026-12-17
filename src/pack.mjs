@@ -50,7 +50,7 @@ export function packPapers(papers, { budget = 3_000_000, maxBytesPerFile = 9 * 1
   let curPapers = [];
   for (const e of entries) {
     const block = `\n\n===== PAPER ${e.id} | ${e.title} =====\n${e.text}`;
-    if (cur.length + block.length > maxBytesPerFile && cur) {
+    if (Buffer.byteLength(cur) + Buffer.byteLength(block) > maxBytesPerFile && cur) {
       files.push({ text: cur, tokens: curTok, papers: curPapers });
       cur = '';
       curTok = 0;

@@ -1,52 +1,28 @@
-import https from 'node:https';
-
-export function runSnap({ state, questions, model = process.env.LINEAGE_SNAP_MODEL || 'subq-snap-1.3', timeoutMs = 120000 }) {
+export async function runSnap({ state, questions, model = process.env.LINEAGE_SNAP_MODEL || 'subq-snap-1.3', timeoutMs = 120000 }) {
   const key = process.env.SUBQ_API_KEY;
   if (!key) throw new Error('SUBQ_API_KEY not set (needed for SubQ Snap 1.3 semantic verification)');
-  const body = JSON.stringify({ model, state, questions });
-  return new Promise((resolve, reject) => {
-    const req = https.request(
-      {
-        hostname: 'api.subq.ai',
-        path: '/v1/systemone',
-        method: 'POST',
-        headers: {
-          Authorization: 'Bearer ' + key,
-          'Content-Type': 'application/json',
-          'Content-Length': Buffer.byteLength(body),
-        },
-      },
-      (res) => {
-        let raw = '';
-        res.on('data', (d) => (raw += d.toString('utf8')));
-        res.on('end', () => {
-          clearTimeout(timer);
-          if (res.statusCode < 200 || res.statusCode >= 300) {
-            return reject(new Error(`SubQ Snap API ${res.statusCode}: ${raw.slice(0, 400)}`));
-          }
-          try {
-            resolve(JSON.parse(raw));
-          } catch {
-            reject(new Error('bad JSON from Snap API: ' + raw.slice(0, 300)));
-          }
-        });
-        res.on('error', (e) => {
-          clearTimeout(timer);
-          reject(e);
-        });
-      }
-    );
-    const timer = setTimeout(() => {
-      req.destroy();
-      reject(new Error('Snap API timed out after ' + timeoutMs + 'ms'));
-    }, timeoutMs);
-    req.on('error', (e) => {
-      clearTimeout(timer);
-      reject(e);
-    });
-    req.write(body);
-    req.end();
+  const res = await fetch('https://api.subq.ai/v1/systemone', {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + key,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ model, state, questions }),
+    signal: AbortSignal.timeout(timeoutMs),
   });
+  if (!res.ok) {
+    const raw = await res.text();
+    throw new Error(`SubQ Snap API ${res.status}: ${raw.slice(0, 400)}`);
+  }
+  return res.json();
+}
+
+function requireNoul(answers, key) {
+  const val = answers?.[key]?.noul;
+  if (typeof val !== 'number' || !Number.isFinite(val)) {
+    throw new Error(`SubQ Snap API missing numeric noul answer for key "${key}"`);
+  }
+  return Number(val.toFixed(4));
 }
 
 export async function verifySemanticWithSnap(findings, { threshold = 0.75, batchSize = 180 } = {}) {
@@ -58,7 +34,6 @@ export async function verifySemanticWithSnap(findings, { threshold = 0.75, batch
     totalUsage.requests += 1;
   };
 
-  // 1. Evaluate all verified conflict/drift/citation-telephone certificates in ONE Snap 1.3 call
   const conflicts = findings.conflicts || [];
   const conflictScores = [];
   if (conflicts.length) {
@@ -82,13 +57,12 @@ export async function verifySemanticWithSnap(findings, { threshold = 0.75, batch
     const res = await runSnap({ state: stateLines.join('\n\n'), questions });
     addUsage(res.usage);
     for (let i = 0; i < conflicts.length; i++) {
-      const p = Number((res.answers?.[`c_${i}`]?.noul ?? 0).toFixed(4));
+      const p = requireNoul(res.answers, `c_${i}`);
       conflicts[i].snap_confidence = p;
       conflictScores.push({ index: i, type: conflicts[i].type, paperA: conflicts[i].paperA?.id, paperB: conflicts[i].paperB?.id, confidence: p });
     }
   }
 
-  // 2. Evaluate all quote-verified tombstone fields in batched Snap 1.3 calls (<= 256 questions/call)
   const items = [];
   for (const t of findings.tombstones || []) {
     for (const [field, v] of Object.entries(t.fields || {})) {
@@ -117,7 +91,7 @@ export async function verifySemanticWithSnap(findings, { threshold = 0.75, batch
     const res = await runSnap({ state: stateLines.join('\n'), questions });
     addUsage(res.usage);
     for (let idx = 0; idx < slice.length; idx++) {
-      const p = Number((res.answers?.[`f_${idx}`]?.noul ?? 0).toFixed(4));
+      const p = requireNoul(res.answers, `f_${idx}`);
       slice[idx].ref.snap_confidence = p;
       fieldScores.push({ paper: slice[idx].paper, field: slice[idx].field, confidence: p });
     }

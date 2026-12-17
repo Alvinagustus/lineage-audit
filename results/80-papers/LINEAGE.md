@@ -1,6 +1,6 @@
 # Lineage: whole-corpus methodology audit
 
-Corpus: **80 papers** · **1,917,734 input tokens** in one Savant request · 2026-12-17
+Corpus: **80 papers** · **1,917,734 input tokens per Savant pass** · 2026-12-17
 
 Every claim below carries a verbatim quote that was mechanically checked against the paper source. Unverifiable rows are demoted, not shown.
 
@@ -60,7 +60,7 @@ The later paper mischaracterizes the earlier mechanism: A is not selective in Ma
 | A (2312.00752) | `The main difference is simply making several parameters $\dt, \B, \C$ functions of the input` |
 | B (2402.01771) | `The fundamental innovation of the Mamba architecture is to make the $A$, $B$, and $C$ matrices of the SSM linearly input-dependent.` |
 
-### baseline_drift · 2111.00396 ↔ 2212.14052 · Snap 1.3: 53.4%
+### baseline_drift · 2111.00396 ↔ 2212.14052 · Snap 1.3: 53.4% [LOW CONFIDENCE]
 
 The S4 entry used by H3 is 0.82 points below S4's published result on the same SC10 raw-audio task. The source of the S4 number (re-run versus published) is not stated, so later comparisons against 'S4' inherit an ambiguous baseline.
 
@@ -107,7 +107,7 @@ LASP presents the ring P2P exchange as maximizing right-product kernel utilizati
 
 ## Replication Readiness Index
 
-Across **80 papers**: **67** omit seeds, **42** omit a code link, and only **5** score 5/5.
+Across **80 papers**: **67** omit verified seeds, **42** omit a verified code link, and only **5** score 5/5.
 
 | Paper | Method | Score | Missing |
 |---|---|---|---|
@@ -127,26 +127,26 @@ Across **80 papers**: **67** omit seeds, **42** omit a code link, and only **5**
 | 2404.02882 | LASP sequence parallelism with P2P ring communication for linear attention | 3/5 | dataset, seeds |
 | 2502.01578 | Refined gated linear attention with bounded exp feature, stable norm, refining gate | 3/5 | seeds, code |
 
-_Fields checked: dataset, metric, baseline setup, seeds, code. Lower is worse._
+_Fields checked: dataset, metric, baseline setup, seeds, code. Unverified quotes are excluded. Lower is worse._
 
-## Coverage gaps (language/sequence benchmarks: dataset × metric)
+## Benchmark coverage (benchmark reproducibility & efficiency coverage)
 
-| Dataset | accuracy | perplexity | loss | throughput/latency | memory | bpb/bpd |
-|---|---|---|---|---|---|---|
-| wikitext | 6 | 6 | **0** | 4 | 3 | 2 |
-| fineweb-edu | 8 | 5 | 3 | 4 | 1 | **0** |
-| mqar | 8 | 5 | 2 | 6 | 4 | **0** |
-| ruler | 7 | 3 | 1 | 4 | 3 | **0** |
-| lra | 6 | 5 | **0** | 2 | **0** | 4 |
-| pg-19 | 5 | 5 | **0** | 4 | 2 | 2 |
-| pile | 6 | 5 | 1 | 2 | **0** | 2 |
-| slimpajama | 4 | 3 | 1 | 5 | 3 | **0** |
+| Benchmark | papers | verified seeds | verified code | speed/latency | memory |
+|---|---|---|---|---|---|
+| wikitext | 9 | 3 | 4 | 4 | 3 |
+| fineweb-edu | 9 | 5 | 5 | 4 | 1 |
+| mqar | 8 | 4 | 3 | 6 | 4 |
+| ruler | 8 | 2 | 3 | 4 | 3 |
+| lra | 7 | 2 | 3 | 2 | **0** |
+| pg-19 | 6 | 1 | 5 | 4 | 2 |
+| pile | 6 | **0** | 6 | 2 | **0** |
+| slimpajama | 5 | **0** | 4 | 5 | 3 |
 
-Empty combinations in this corpus: wikitext × loss, fineweb-edu × bpb/bpd, mqar × bpb/bpd, ruler × bpb/bpd, lra × loss, lra × memory, pg-19 × loss, pile × memory, slimpajama × bpb/bpd
+Zero-coverage combinations in this corpus: lra × memory, pile × verified seeds, pile × memory, slimpajama × verified seeds
 
-## Citation lineage (intra-corpus)
+## Citation lineage (intra-corpus body mentions)
 
-8 citation edges among 80 papers.
+8 intra-corpus body citation edges among 80 papers (bibliographies stripped during packing).
 - 2506.04761: cited by 3 corpus papers
 - 2312.06635: cited by 1 corpus papers
 - 2406.07522: cited by 1 corpus papers
@@ -162,7 +162,7 @@ Empty combinations in this corpus: wikitext × loss, fineweb-edu × bpb/bpd, mqa
 
 ## Known limitations
 
-- Token counts in the packer are estimated at ~4 chars/token; exact API token counts are recorded in `usage.json`.
+- Token counts in the packer are estimated at ~4 chars/token; exact API token counts are recorded in `usage.json` and `conflicts_usage.json`.
 - "Not reported" means not found in the extracted LaTeX source, not that it does not exist.
-- Gaps are scoped to compatible benchmarks and metrics in this corpus; absence here is not absence in the world.
-- Extraction is a single Savant pass; the hand-checked precision sample is in the README.
+- Verbatim string verification checks quote existence; SubQ Snap 1.3 (`lineage snap`) adds calibrated semantic entailment probabilities and flags weak matches.
+- Benchmark coverage reflects paper-level reporting across this corpus; absence here is not absence in the world.

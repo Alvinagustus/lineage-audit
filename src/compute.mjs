@@ -1,7 +1,7 @@
 import { normalize } from './verify.mjs';
 
 const KEY_FIELDS = ['dataset', 'metric', 'baseline_setup', 'seeds', 'code'];
-const isReported = (f) => f && f.verified !== false && f.quote && !/^not reported/i.test(String(f.value || ''));
+const isReported = (f) => Boolean(f && f.verified !== false && f.quote && !/^not reported/i.test(String(f.value || '')));
 
 export function readiness(findings) {
   return (findings.tombstones || [])
@@ -13,87 +13,89 @@ export function readiness(findings) {
     .sort((a, b) => a.score - b.score || a.paper.localeCompare(b.paper));
 }
 
-const LM_DATASETS = [
+const BENCHMARKS = [
   ['wikitext', /\bwikitext(?:[-\s]?103)?\b/i],
   ['fineweb-edu', /\bfineweb(?:[-\s]?edu)?\b/i],
-  ['ruler', /\bruler\b/i],
-  ['pile', /\b(?:the\s+)?pile\b/i],
   ['mqar', /\bmqar\b/i],
+  ['ruler', /\bruler\b/i],
   ['lra', /\b(?:lra|long range arena)\b/i],
   ['pg-19', /\bpg[-\s]?19\b/i],
+  ['pile', /\b(?:the\s+)?pile\b/i],
   ['slimpajama', /\bslimpajama\b/i],
   ['longbench', /\blongbench\b/i],
   ['mmlu', /\bmmlu\b/i],
 ];
 
-const LM_METRICS = [
-  ['accuracy', /\b(?:acc(?:uracy)?|zero-shot|recall)\b/i],
-  ['perplexity', /\b(?:perplexity|ppl)\b/i],
-  ['loss', /\b(?:loss|nll)\b/i],
-  ['throughput/latency', /\b(?:throughput|latency|speed|tokens\/s|ttft|tpot|flops|time)\b/i],
-  ['memory', /\b(?:memory|vram|cache size)\b/i],
-  ['bpb/bpd', /\b(?:bits?[-\s]per[-\s](?:byte|dim(?:ension)?)|bpb|bpd)\b/i],
+const AUDIT_COLS = [
+  ['papers', () => true],
+  ['verified seeds', (f) => isReported(f.seeds)],
+  ['verified code', (f) => isReported(f.code)],
+  ['speed/latency', (f) => isReported(f.metric) && /\b(?:throughput|latency|speed|tokens\/s|ttft|tpot|flops|time)\b/i.test(f.metric.value)],
+  ['memory', (f) => isReported(f.metric) && /\b(?:memory|vram|cache size)\b/i.test(f.metric.value)],
 ];
 
-const METRIC_RE = /(perplexity|accuracy|bpb|bits per byte|fid|bleu|nll|loss|exact match|wer)/i;
-const metricName = (v) => (METRIC_RE.exec(v || '') || [null])[0]?.toLowerCase() || null;
-const firstDataset = (v) => (String(v || '').split(/[;,(]/)[0] || '').replace(/[^a-zA-Z0-9 ]/g, '').trim().toLowerCase();
+const firstDataset = (v) => (String(v || '').split(/[;,(]/)[0] || '').replace(/[^a-zA-Z0-9 -]/g, '').trim().toLowerCase();
 
 export function grid(findings) {
   const ds = new Map();
-  const ms = new Map();
   const cells = new Map();
   for (const t of findings.tombstones || []) {
     const f = t.fields || {};
-    const dText = isReported(f.dataset) ? String(f.dataset.value) : '';
-    const mText = isReported(f.metric) ? String(f.metric.value) : '';
-    const matchedDs = LM_DATASETS.filter(([, re]) => re.test(dText)).map(([k]) => k);
-    const matchedMs = LM_METRICS.filter(([, re]) => re.test(mText)).map(([k]) => k);
+    if (!isReported(f.dataset)) continue;
+    const dText = String(f.dataset.value);
+    const matchedDs = BENCHMARKS.filter(([, re]) => re.test(dText)).map(([k]) => k);
     for (const d of matchedDs) {
       ds.set(d, (ds.get(d) || 0) + 1);
-      for (const m of matchedMs) {
-        ms.set(m, (ms.get(m) || 0) + 1);
-        cells.set(d + '|' + m, (cells.get(d + '|' + m) || 0) + 1);
+      for (const [col, pred] of AUDIT_COLS) {
+        if (pred(f)) cells.set(d + '|' + col, (cells.get(d + '|' + col) || 0) + 1);
       }
     }
   }
-  const topLmDs = [...ds.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  if (topLmDs.length >= 2) {
-    const topMs = LM_METRICS.map(([m]) => [m, ms.get(m) || 0]);
+  const topDs = [...ds.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  if (topDs.length >= 2) {
+    const cols = AUDIT_COLS.map(([c]) => [c, topDs.reduce((acc, [d]) => acc + (cells.get(d + '|' + c) || 0), 0)]);
     const gaps = [];
-    for (const [d] of topLmDs) for (const [m] of topMs) if (!cells.has(d + '|' + m)) gaps.push({ dataset: d, metric: m });
+    for (const [d] of topDs) {
+      for (const [c] of cols) {
+        if (c !== 'papers' && !(cells.get(d + '|' + c) || 0)) gaps.push({ dataset: d, metric: c });
+      }
+    }
     return {
-      scope: 'language/sequence benchmarks',
-      datasets: topLmDs,
-      metrics: topMs,
+      scope: 'benchmark reproducibility & efficiency coverage',
+      datasets: topDs,
+      metrics: cols,
       gaps,
-      cells: topLmDs.map(([d]) => ({ dataset: d, counts: Object.fromEntries(topMs.map(([m]) => [m, cells.get(d + '|' + m) || 0])) })),
+      cells: topDs.map(([d]) => ({ dataset: d, counts: Object.fromEntries(cols.map(([c]) => [c, cells.get(d + '|' + c) || 0])) })),
     };
   }
 
-  // Fallback for non-LM corpora
+  // Fallback for non-LM corpora: first dataset x reproducibility/efficiency columns
   const fbDs = new Map();
-  const fbMs = new Map();
   const fbCells = new Map();
   for (const t of findings.tombstones || []) {
     const f = t.fields || {};
-    const d = isReported(f.dataset) ? firstDataset(f.dataset.value) : '';
-    const m = isReported(f.metric) ? metricName(f.metric.value) : null;
-    if (!d || !m) continue;
+    if (!isReported(f.dataset)) continue;
+    const d = firstDataset(f.dataset.value);
+    if (!d) continue;
     fbDs.set(d, (fbDs.get(d) || 0) + 1);
-    fbMs.set(m, (fbMs.get(m) || 0) + 1);
-    fbCells.set(d + '|' + m, (fbCells.get(d + '|' + m) || 0) + 1);
+    for (const [col, pred] of AUDIT_COLS) {
+      if (pred(f)) fbCells.set(d + '|' + col, (fbCells.get(d + '|' + col) || 0) + 1);
+    }
   }
-  const topDs = [...fbDs.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  const topMs = [...fbMs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const topFb = [...fbDs.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const cols = AUDIT_COLS.map(([c]) => [c, topFb.reduce((acc, [d]) => acc + (fbCells.get(d + '|' + c) || 0), 0)]);
   const gaps = [];
-  for (const [d] of topDs) for (const [m] of topMs) if (!fbCells.has(d + '|' + m)) gaps.push({ dataset: d, metric: m });
+  for (const [d] of topFb) {
+    for (const [c] of cols) {
+      if (c !== 'papers' && !(fbCells.get(d + '|' + c) || 0)) gaps.push({ dataset: d, metric: c });
+    }
+  }
   return {
-    scope: 'corpus',
-    datasets: topDs,
-    metrics: topMs,
+    scope: 'reproducibility & efficiency coverage',
+    datasets: topFb,
+    metrics: cols,
     gaps,
-    cells: topDs.map(([d]) => ({ dataset: d, counts: Object.fromEntries(topMs.map(([m]) => [m, fbCells.get(d + '|' + m) || 0])) })),
+    cells: topFb.map(([d]) => ({ dataset: d, counts: Object.fromEntries(cols.map(([c]) => [c, fbCells.get(d + '|' + c) || 0])) })),
   };
 }
 

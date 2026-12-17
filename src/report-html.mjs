@@ -110,7 +110,7 @@ export function renderHtmlReport({ papers, findings, ledger = [], computed, stat
   tr.clickable { cursor: pointer; }
   tr.clickable:hover td { background: rgba(88,166,255,0.07); }
   .score { font-family: var(--mono); font-weight: 700; padding: 2px 7px; border-radius: 5px; display: inline-block; }
-  .s-2 { background: var(--red-soft); color: var(--red); }
+  .s-0, .s-1, .s-2 { background: var(--red-soft); color: var(--red); }
   .s-3 { background: var(--amber-soft); color: var(--amber); }
   .s-4 { background: rgba(88,166,255,0.16); color: var(--blue); }
   .s-5 { background: var(--accent-soft); color: var(--accent); }
@@ -144,7 +144,7 @@ export function renderHtmlReport({ papers, findings, ledger = [], computed, stat
 <div class="wrap">
   <header>
     <div class="eyebrow">Lineage · Whole-Corpus Methodology Audit · SubQ Savant 1.4 + SubQ Snap 1.3</div>
-    <h1>${papers.length} Research Papers Audited in One Request</h1>
+    <h1>${papers.length} Research Papers Audited in Whole-Corpus Context</h1>
     <p class="sub">Every methodological claim and cross-paper conflict certificate below is mechanically quote-verified against the raw arXiv LaTeX source. Unverified quotes are demoted to the provenance ledger and excluded from scores and findings.</p>
     <div class="kpis" id="kpis"></div>
   </header>
@@ -183,7 +183,7 @@ export function renderHtmlReport({ papers, findings, ledger = [], computed, stat
 
   <section id="heatmap">
     <h2 id="heatmap-title">Coverage Heatmap</h2>
-    <p class="sec-note">Number of verified papers reporting each metric on each compatible benchmark. Highlighted zeros mark untested combinations in this corpus.</p>
+    <p class="sec-note">Paper-level reproducibility and efficiency reporting across top benchmarks. Highlighted zeros mark missing verified seeds, code, speed/latency, or memory reporting.</p>
     <div class="table-wrap"><table class="hm" id="heatmap-table"></table></div>
   </section>
 
@@ -230,7 +230,7 @@ const tokText = DATA.meta.promptTokens ? DATA.meta.promptTokens.toLocaleString('
 const perfect = DATA.readiness.filter((r) => r.score === r.max).length;
 document.getElementById('meta-date').textContent = DATA.meta.date;
 document.getElementById('kpis').innerHTML = [
-  [tokText, 'Input tokens (1 request)', 'good'],
+  [tokText, 'Input tokens (per Savant pass)', 'good'],
   [DATA.conflicts.length, 'Verified conflict/drift certs', 'good'],
   [DATA.meta.proven, 'Quotes proven verbatim', 'good'],
   [DATA.meta.unproven, 'Quotes demoted (unproven)', 'warn'],
@@ -257,7 +257,7 @@ function renderConflicts() {
         '<span class="badge b-' + esc(c.type) + '">' + esc(c.type.replace(/_/g, ' ')) + '</span>' +
         '<a href="https://arxiv.org/abs/' + esc(a.id) + '" target="_blank" rel="noopener">' + esc(a.id) + '</a> ↔ ' +
         '<a href="https://arxiv.org/abs/' + esc(b.id) + '" target="_blank" rel="noopener">' + esc(b.id) + '</a>' +
-      '</div><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="verified-chip">✓ VERBATIM VERIFIED</span>' + (typeof c.snap_confidence === 'number' ? '<span class="verified-chip" style="color:var(--blue);background:rgba(88,166,255,0.14)">SNAP 1.3: ' + (c.snap_confidence * 100).toFixed(1) + '%</span>' : '') + '</span></div>' +
+      '</div><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="verified-chip">✓ VERBATIM VERIFIED</span>' + (typeof c.snap_confidence === 'number' ? '<span class="verified-chip" style="' + (c.snap_confidence < (DATA.snap?.threshold ?? 0.75) ? 'color:var(--amber);background:var(--amber-soft)' : 'color:var(--blue);background:rgba(88,166,255,0.14)') + '">SNAP 1.3: ' + (c.snap_confidence * 100).toFixed(1) + '%' + (c.snap_confidence < (DATA.snap?.threshold ?? 0.75) ? ' · LOW CONF' : '') + '</span>' : '') + '</span></div>' +
       '<p class="card-why">' + esc(c.why) + '</p>' +
       '<div class="quotes">' +
         '<div class="qbox"><div class="qmeta"><span>Side A · ' + esc(a.id) + '</span></div>' +
@@ -323,12 +323,12 @@ if (DATA.grid.scope && DATA.grid.scope !== 'corpus') {
 }
 const hm = document.getElementById('heatmap-table');
 if (DATA.grid.metrics.length && DATA.grid.cells.length) {
-  let html = '<thead><tr><th>Dataset</th>' + DATA.grid.metrics.map(([m]) => '<th style="text-align:center">' + esc(m) + '</th>').join('') + '</tr></thead><tbody>';
+  let html = '<thead><tr><th>Benchmark</th>' + DATA.grid.metrics.map(([m]) => '<th style="text-align:center">' + esc(m) + '</th>').join('') + '</tr></thead><tbody>';
   for (const row of DATA.grid.cells) {
     html += '<tr><td class="mono"><strong>' + esc(row.dataset) + '</strong></td>';
     for (const [m] of DATA.grid.metrics) {
       const v = row.counts[m] || 0;
-      const cls = v === 0 ? 'zero' : v <= 2 ? 'low' : v <= 5 ? 'mid' : 'high';
+      const cls = m === 'papers' ? '' : v === 0 ? 'zero' : v <= 2 ? 'low' : v <= 5 ? 'mid' : 'high';
       html += '<td class="cell ' + cls + '">' + v + '</td>';
     }
     html += '</tr>';
@@ -352,11 +352,12 @@ function renderLedger() {
   document.querySelectorAll('#ledger-tabs .pill').forEach((b) => b.onclick = () => { ledgerTab = b.dataset.k; renderLedger(); });
 
   const q = ledgerQuery.trim().toLowerCase();
-  const rows = DATA.ledger.filter((l) => {
+  const allRows = DATA.ledger.filter((l) => {
     if (l.status !== ledgerTab) return false;
     if (!q) return true;
     return (l.paper + ' ' + l.field + ' ' + (l.quote || l.value || '')).toLowerCase().includes(q);
-  }).slice(0, 200);
+  });
+  const rows = allRows.slice(0, 200);
 
   document.getElementById('ledger-body').innerHTML = rows.map((l) =>
     '<tr><td class="mono">' + esc(l.paper) + '</td><td class="mono muted">' + esc(l.field) + '</td>' +
