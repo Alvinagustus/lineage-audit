@@ -13,7 +13,8 @@ The honest part: **every claim is mechanically quote-verified against the source
 ## How it uses Savant
 
 - The whole corpus is packed into one prompt (budgeted against SubQ Savant's 4M-token window, per-paper allocation, bibliographies and comments stripped).
-- Requests go to the SubQ API (`api.subq.ai/v1`, model `subq-savant-1.4`) or through OpenCode (`/lineage` command + `lineage-extract` agent).
+- Extraction & cross-paper conflict/drift hunting run on **SubQ Savant 1.4** (`api.subq.ai/v1/chat/completions`, 4M-token context) or through OpenCode (`/lineage` command + `lineage-extract` agent).
+- Calibrated semantic entailment verification runs on **SubQ Snap 1.3** (`api.subq.ai/v1/systemone`, Decisions API, up to 256 structured `noul` checks per call with 0 output tokens), scoring whether each verbatim quote genuinely entails its extracted field or conflict claim.
 - Savant's long context is load-bearing: baseline drift (e.g., a 28.3M-param baseline mislabeled as 88M Swin-B, or S4's updated LRA row pasted into a DSS table) and citation telephone (e.g., citing GLA as *"data-independent gating"* when GLA's own paper states *"data-dependent gating"*) live in tables, footnotes, and prose across distant papers that RAG/chunking never holds in view simultaneously.
 
 ## Results on the demo corpus (80 efficient/linear-attention papers)
@@ -32,6 +33,7 @@ Full sample output from the 80-paper run is included in [`results/80-papers/`](r
 | Quotes proven verbatim | **434** |
 | Quotes demoted (not found verbatim) | 29 (excluded from findings and scores) |
 | Fields confirmed absent ("not reported") | 105 |
+| SubQ Snap 1.3 calibrated entailment | **10/11** conflicts ≥ 75% (avg **92.3%**) · **342/348** fields ≥ 75% (avg **96.7%**) in 3 calls ([`snap_usage.json`](results/80-papers/snap_usage.json)) |
 
 ### Highlight verified certificates
 
@@ -63,6 +65,7 @@ node scripts/fetch-corpus.mjs [--query "<topic>"] [--limit N] [--out dir]
 node bin/lineage.mjs pack      corpus --budget 3000000   # build the request payload only
 node bin/lineage.mjs audit     corpus                    # full pipeline (emits LINEAGE.md + LINEAGE.html)
 node bin/lineage.mjs conflicts corpus out/findings.json  # second whole-corpus pass: conflict/drift/telephone hunting
+node bin/lineage.mjs snap      out/findings.json         # SubQ Snap 1.3 calibrated semantic entailment scoring
 node bin/lineage.mjs parse     corpus out/raw.txt        # re-parse a saved raw answer (repair-tolerant)
 node bin/lineage.mjs verify    corpus out/findings.json  # re-run quote verification
 node bin/lineage.mjs report    corpus out/findings.json  # recompute readiness/heatmap and render MD + HTML
@@ -82,7 +85,7 @@ corpus/*/all.tex ──pack──> out/pack/context_N.md ──one Savant reques
 
 - Token counts in the packer are estimated at ~4 chars/token (exact API counts are saved in `usage.json` and `conflicts_usage.json`).
 - "Not reported" means not found in the extracted LaTeX, not that it does not exist.
-- Quote verification proves the quote exists verbatim in the source; it does not prove semantic entailment beyond the quoted span.
+- Verbatim quote verification proves the quote exists in the source; running `lineage snap` adds SubQ Snap 1.3 calibrated semantic entailment probabilities (`0–100%`) to flag weakly supported quotes (e.g., 1 of 11 conflict quotes scored 53.4%).
 - Gaps are scoped to compatible benchmarks and metrics in the audited corpus; absence here is not absence in the world.
 - The corpus is fetched, not committed (papers stay with their authors under their own licenses).
 

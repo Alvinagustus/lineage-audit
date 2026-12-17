@@ -22,6 +22,7 @@ export function renderHtmlReport({ papers, findings, ledger = [], computed, stat
     readiness: computed.readiness || [],
     grid: computed.grid || { scope: 'corpus', datasets: [], metrics: [], gaps: [], cells: [] },
     dag: computed.dag || { edges: [], inDeg: {}, outDeg: {} },
+    snap: findings.snap || null,
     ledger,
   };
 
@@ -142,7 +143,7 @@ export function renderHtmlReport({ papers, findings, ledger = [], computed, stat
 <body>
 <div class="wrap">
   <header>
-    <div class="eyebrow">Lineage · Whole-Corpus Methodology Audit · SubQ Savant 1.4</div>
+    <div class="eyebrow">Lineage · Whole-Corpus Methodology Audit · SubQ Savant 1.4 + SubQ Snap 1.3</div>
     <h1>${papers.length} Research Papers Audited in One Request</h1>
     <p class="sub">Every methodological claim and cross-paper conflict certificate below is mechanically quote-verified against the raw arXiv LaTeX source. Unverified quotes are demoted to the provenance ledger and excluded from scores and findings.</p>
     <div class="kpis" id="kpis"></div>
@@ -235,6 +236,7 @@ document.getElementById('kpis').innerHTML = [
   [DATA.meta.unproven, 'Quotes demoted (unproven)', 'warn'],
   [DATA.meta.absent, 'Fields confirmed absent', ''],
   [perfect + '/' + DATA.meta.paperCount, 'Papers scoring 5/5', ''],
+  ...(DATA.snap ? [[(DATA.snap.avgConflictConf * 100).toFixed(1) + '%', 'Snap 1.3 conflict entailment', 'good']] : []),
 ].map(([v, l, cls]) => '<div class="kpi"><div class="val ' + cls + '">' + esc(v) + '</div><div class="lbl">' + esc(l) + '</div></div>').join('');
 
 // Conflicts
@@ -255,7 +257,7 @@ function renderConflicts() {
         '<span class="badge b-' + esc(c.type) + '">' + esc(c.type.replace(/_/g, ' ')) + '</span>' +
         '<a href="https://arxiv.org/abs/' + esc(a.id) + '" target="_blank" rel="noopener">' + esc(a.id) + '</a> ↔ ' +
         '<a href="https://arxiv.org/abs/' + esc(b.id) + '" target="_blank" rel="noopener">' + esc(b.id) + '</a>' +
-      '</div><span class="verified-chip">✓ BOTH QUOTES VERIFIED</span></div>' +
+      '</div><span style="display:flex;gap:6px;flex-wrap:wrap"><span class="verified-chip">✓ VERBATIM VERIFIED</span>' + (typeof c.snap_confidence === 'number' ? '<span class="verified-chip" style="color:var(--blue);background:rgba(88,166,255,0.14)">SNAP 1.3: ' + (c.snap_confidence * 100).toFixed(1) + '%</span>' : '') + '</span></div>' +
       '<p class="card-why">' + esc(c.why) + '</p>' +
       '<div class="quotes">' +
         '<div class="qbox"><div class="qmeta"><span>Side A · ' + esc(a.id) + '</span></div>' +
@@ -375,7 +377,8 @@ function openDrawer(paperId) {
   document.getElementById('d-method').textContent = t.fields?.method?.value || paperId;
   let html = '';
   for (const [k, v] of Object.entries(t.fields || {})) {
-    const st = v.verified === false ? 'DEMOTED (unverified)' : v.quote ? 'VERIFIED' : 'ABSENT';
+    const snapTag = typeof v.snap_confidence === 'number' ? ' · SNAP ' + (v.snap_confidence * 100).toFixed(0) + '%' : '';
+    const st = v.verified === false ? 'DEMOTED (unverified)' : v.quote ? 'VERIFIED' + snapTag : 'ABSENT';
     const cls = v.verified === false ? 'st-unproven' : v.quote ? 'st-proven' : 'st-absent';
     html += '<div class="field-row"><div class="fk"><span>' + esc(k) + (v.section ? ' · ' + esc(v.section) : '') + '</span><span class="' + cls + '">' + st + '</span></div>' +
       '<div class="fv">' + esc(v.value || 'not reported') + '</div>' +

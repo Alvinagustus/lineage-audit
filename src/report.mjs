@@ -17,7 +17,8 @@ export function renderReport({ papers, findings, computed, stats, meta = {} }) {
   const conflicts = findings.conflicts || [];
   if (!conflicts.length) push('_No conflicts survived verification._');
   for (const c of conflicts) {
-    push(`### ${c.type} · ${c.paperA?.id} ↔ ${c.paperB?.id}`, '', c.why || '', '');
+    const conf = typeof c.snap_confidence === 'number' ? ` · Snap 1.3: ${(c.snap_confidence * 100).toFixed(1)}%` : '';
+    push(`### ${c.type} · ${c.paperA?.id} ↔ ${c.paperB?.id}${conf}`, '', c.why || '', '');
     push('| Side | Quote |', '|---|---|');
     push(`| A (${c.paperA?.id}) | \`${escapePipe(c.paperA?.quote)}\` |`);
     push(`| B (${c.paperB?.id}) | \`${escapePipe(c.paperB?.quote)}\` |`);
@@ -56,6 +57,7 @@ export function renderReport({ papers, findings, computed, stats, meta = {} }) {
   push(`- proven quotes: **${stats.proven}**`);
   push(`- unproven (demoted): **${stats.unproven}**`);
   push(`- fields confirmed absent: **${stats.absent}**`);
+  if (findings.snap) push(`- SubQ Snap 1.3 calibrated semantic entailment: **${findings.snap.conflictsHighConf}/${findings.snap.conflictsChecked}** conflicts ≥${Math.round(findings.snap.threshold * 100)}% (avg **${(findings.snap.avgConflictConf * 100).toFixed(1)}%**), **${findings.snap.fieldsHighConf}/${findings.snap.fieldsChecked}** fields ≥${Math.round(findings.snap.threshold * 100)}% (avg **${(findings.snap.avgFieldConf * 100).toFixed(1)}%**)`);
 
   push('', '## Known limitations', '');
   push('- Token counts in the packer are estimated at ~4 chars/token; exact API token counts are recorded in `usage.json`.');

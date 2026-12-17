@@ -10,6 +10,7 @@ import { readiness, grid, citationDag } from '../src/compute.mjs';
 import { renderReport } from '../src/report.mjs';
 import { renderHtmlReport } from '../src/report-html.mjs';
 import { runModel, runModelApi } from '../src/model.mjs';
+import { verifySemanticWithSnap } from '../src/snap.mjs';
 
 const args = process.argv.slice(2);
 const cmd = args[0] || 'help';
@@ -233,9 +234,26 @@ async function conflicts() {
   console.log('conflicts kept:', merged.conflicts.length, '| proven', proven, '| unproven', unproven);
 }
 
-const run = { pack: packOnly, audit, verify, report, parse: parseRaw, conflicts }[cmd];
+
+async function snap() {
+  const findingsPath = args[1] && !args[1].startsWith("--") ? args[1] : path.join(outDir, "findings.json");
+  const findings = JSON.parse(fs.readFileSync(findingsPath, "utf8"));
+  const { summary } = await verifySemanticWithSnap(findings);
+  findings.snap = summary;
+  fs.writeFileSync(findingsPath, JSON.stringify(findings, null, 2));
+  fs.writeFileSync(path.join(outDir, "snap_usage.json"), JSON.stringify(summary, null, 2));
+  console.log(
+    "Snap 1.3 verified:",
+    summary.conflictsHighConf + "/" + summary.conflictsChecked, "conflicts >=" + Math.round(summary.threshold * 100) + "% (avg " + (summary.avgConflictConf * 100).toFixed(1) + "%)",
+    "|",
+    summary.fieldsHighConf + "/" + summary.fieldsChecked, "fields >=" + Math.round(summary.threshold * 100) + "% (avg " + (summary.avgFieldConf * 100).toFixed(1) + "%)",
+    "| requests:", summary.usage.requests, "| input_tokens:", summary.usage.input_tokens
+  );
+}
+
+const run = { pack: packOnly, snap, audit, verify, report, parse: parseRaw, conflicts }[cmd];
 if (!run) {
-  console.log('usage: lineage <pack|audit|parse|verify|report> [corpusDir] [--budget N] [--out dir]');
+  console.log('usage: lineage <pack|audit|conflicts|snap|parse|verify|report> [corpusDir] [--budget N] [--out dir]');
   process.exit(1);
 }
 await run();
