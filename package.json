@@ -1,0 +1,14 @@
+{
+  "name": "lineage",
+  "version": "0.1.0",
+  "description": "Whole-corpus methodology audit for research fields: tombstones, conflict certificates, empty-cell gaps, replication readiness. Runs on SubQ Savant's 4M-token context through OpenCode.",
+  "type": "module",
+  "bin": { "lineage": "bin/lineage.mjs" },
+  "scripts": {
+    "fetch": "node scripts/fetch-corpus.mjs",
+    "audit": "node bin/lineage.mjs audit corpus"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "jsonrepair": "^3.11.2" },
+  "license": "MIT"
+}

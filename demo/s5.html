@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><title>Lineage 5</title></head>
+<body><div class="slide">
+  <div class="kicker">Coverage gaps · language &amp; sequence benchmarks</div>
+  <h2>Efficiency metrics nobody reported on key benchmarks.</h2>
+  <table>
+    <tr><th>dataset</th><th>acc</th><th>ppl</th><th>loss</th><th>speed</th><th>memory</th><th>bpb</th></tr>
+    <tr><td>wikitext</td><td>6</td><td>6</td><td class="bad">0</td><td>4</td><td>3</td><td>2</td></tr>
+    <tr><td>fineweb-edu</td><td>8</td><td>5</td><td>3</td><td>4</td><td>1</td><td class="bad">0</td></tr>
+    <tr><td>mqar</td><td>8</td><td>5</td><td>2</td><td>6</td><td>4</td><td class="bad">0</td></tr>
+    <tr><td>lra</td><td>6</td><td>5</td><td class="bad">0</td><td>2</td><td class="bad">0</td><td>4</td></tr>
+    <tr><td>pile</td><td>6</td><td>5</td><td>1</td><td>2</td><td class="bad">0</td><td>2</td></tr>
+  </table>
+  <div class="muted small">0 = no verified finding in this corpus reports that metric on that benchmark (e.g., LRA &amp; Pile: 0 report memory).</div>
+</div></body></html>

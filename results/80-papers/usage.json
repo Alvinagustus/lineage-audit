@@ -1,0 +1,11 @@
+{
+  "prompt_tokens": 1911703,
+  "completion_tokens": 41926,
+  "total_tokens": 1953629,
+  "prompt_tokens_details": {
+    "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+    "reasoning_tokens": 17621
+  }
+}

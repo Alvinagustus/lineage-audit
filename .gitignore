@@ -1,0 +1,9 @@
+node_modules/
+out/
+out-*/
+corpus/
+corpus-*/
+*.log
+.env
+.env.*
+.DS_Store
