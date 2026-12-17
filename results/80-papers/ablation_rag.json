@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-17",
+  "model": "subq-savant-1.4",
+  "reasoning_effort": "high",
+  "corpus_papers": 80,
+  "rag_arm": {
+    "method": "BM25 Okapi (k1=1.5, b=0.75), 2000-char chunks, top-60 across 6 audit queries",
+    "total_chunks": 4049,
+    "chunks_retrieved": 60,
+    "papers_touched": 24,
+    "prompt_tokens": 40686,
+    "completion_tokens": 21870,
+    "candidates_returned": 9,
+    "verified_conflicts": 9,
+    "quotes_proven": 18,
+    "quotes_demoted": 0,
+    "snap_high_conf": 6,
+    "snap_avg_conf": 0.7943,
+    "conflicts": [
+      {
+        "type": "split_mismatch",
+        "paperA": {
+          "id": "2610.14219",
+          "quote": "Instead of the original train-from-scratch protocol, we adopt the pretraining-and-finetuning protocol of \\citet{amos2023never}",
+          "claim": "LLoPS evaluates LRA after pretraining and fine-tuning rather than training from scratch."
+        },
+        "paperB": {
+          "id": "2406.08128",
+          "quote": "For all tasks, we closely follow \\citet{tay2020long} for details such as data preprocessing, data split, etc.",
+          "claim": "CHELA follows the original LRA preprocessing and splits for all tasks."
+        },
+        "why": "The two LRA scores are produced under different training protocols, so they are not directly comparable even though both are called LRA accuracy.",
+        "snap_confidence": 0.9655
+      },
+      {
+        "type": "metric_aliasing",
+        "paperA": {
+          "id": "2009.14794",
+          "quote": "do not include it on the average (Avg.) score as it has no impact on relative performance",
+          "claim": "Performer's LRA Avg excludes Path-X."
+        },
+        "paperB": {
+          "id": "2111.00396",
+          "quote": "Notably, \\methodabbrv{} solves the Path-X task, an extremely challenging task",
+          "claim": "S4 reports and solves Path-X as part of its LRA evaluation."
+        },
+        "why": "The same LRA Avg label is computed over different task sets: one excludes Path-X, the other includes it.",
+        "snap_confidence": 0.7481
+      },
+      {
+        "type": "buried_contradiction",
+        "paperA": {
+          "id": "2009.14794",
+          "quote": "we empirically found that the Linear Transformer possessed numerical instability during training via unstable training curves",
+          "claim": "Performer's appendix reports that the Linear Transformer diverged to NaNs under matched hyperparameters."
+        },
+        "paperB": {
+          "id": "2312.06635",
+          "quote": "And even with the decay factor, linear attention Transformers underperform the strongest Transformer architectures when pretrained from scratch.",
+          "claim": "The GLA paper attributes linear attention's gap mainly to underperformance."
+        },
+        "why": "A buried appendix result shows the Linear Transformer baseline can be numerically unstable, which complicates the later paper's framing of linear attention as merely weaker.",
+        "snap_confidence": 0.9668
+      },
+      {
+        "type": "incompatible_baseline",
+        "paperA": {
+          "id": "2212.14052",
+          "quote": "We use the same hyperparameters as S4D, and make the layer bidirectional by making two copies and running them in opposite directions.",
+          "claim": "H3 compares against S4D using S4D's hyperparameters in a bidirectional setup."
+        },
+        "paperB": {
+          "id": "2111.00396",
+          "quote": "The updated results have only minor hyperparameter changes compared to the original results.",
+          "claim": "The S4 paper notes that its LRA results were updated with hyperparameter changes."
+        },
+        "why": "The S4D baseline configuration used by H3 may not match the updated S4/S4D evaluation that the S4 paper itself warns readers about.",
+        "snap_confidence": 0.7772
+      },
+      {
+        "type": "baseline_drift",
+        "paperA": {
+          "id": "2312.06635",
+          "quote": "For training speed,  the GLA Transformer has significantly  higher throughput than a similarly sized Mamba model.",
+          "claim": "GLA treats Mamba as a fixed throughput baseline."
+        },
+        "paperB": {
+          "id": "2405.16605",
+          "quote": "we integrate the useful designs into linear attention Transformer to create our \\textbf{Mamba-Inspired Linear Attention (MILA)} model",
+          "claim": "MILA decomposes Mamba into design choices and folds them back into linear attention."
+        },
+        "why": "Mamba is a monolithic baseline in one paper but a decomposable set of components in another, so comparisons against Mamba are not against a stable object.",
+        "snap_confidence": 0.6416
+      },
+      {
+        "type": "citation_telephone",
+        "paperA": {
+          "id": "2502.01578",
+          "quote": "show surprisingly good performance on a benchmark for comparing Transformers over long sequence data",
+          "claim": "Refined GLA cites S4D's strong LRA performance."
+        },
+        "paperB": {
+          "id": "2111.00396",
+          "quote": "Please read \\cref{sec:reproduction} before citing this table.",
+          "claim": "The S4 paper explicitly asks readers to check its reproduction caveats before citing LRA results."
+        },
+        "why": "The later citation uses S4D's LRA reputation without carrying forward the earlier paper's caveat that those numbers were updated and protocol-sensitive.",
+        "snap_confidence": 0.9564
+      },
+      {
+        "type": "metric_aliasing",
+        "paperA": {
+          "id": "2406.07522",
+          "quote": "\\makecell{ARC-C \\\\ \\footnotesize (10-shot)} & \\bf 87.8",
+          "claim": "Samba reports ARC-C under a 10-shot protocol."
+        },
+        "paperB": {
+          "id": "2507.06457",
+          "quote": "\\textbf{ARC-c} $\\uparrow$ & \\textbf{ARC-e} $\\uparrow$ & \\textbf{Hella} $\\uparrow$",
+          "claim": "The hybrid-ratio study reports ARC-c without a shot annotation."
+        },
+        "why": "Both tables say ARC-c accuracy, but one is explicitly 10-shot while the other is a bare metric, so the numbers cannot be aligned without knowing the evaluation protocol.",
+        "snap_confidence": 0.99
+      },
+      {
+        "type": "baseline_drift",
+        "paperA": {
+          "id": "2312.06635",
+          "quote": "This paper adopts a middle ground between the scalar and the fully low-rank parameterization by using $\\rmG_{t} = \\balpha_t ^\\top \\mathbf{1}$.",
+          "claim": "Original GLA defines its gate as a rank-1 compromise between scalar and low-rank gating."
+        },
+        "paperB": {
+          "id": "2504.04308",
+          "quote": "Our analysis and experiments reveal insightful distinctions between linear attention, GLA with scalar gating, and GLA with vector-valued gating.",
+          "claim": "The theoretical GLA analysis treats GLA as having scalar and vector-valued gating variants."
+        },
+        "why": "The GLA baseline drifts from a specific rank-1 parameterization into a family of scalar and vector gating models, changing what is being analyzed under the same name.",
+        "snap_confidence": 0.972
+      },
+      {
+        "type": "buried_contradiction",
+        "paperA": {
+          "id": "2111.00396",
+          "quote": "averaging $80.48\\%$ compared to less than \\( 60\\% \\) for every baseline",
+          "claim": "S4's main text describes its LRA average as 80.48 percent."
+        },
+        "paperB": {
+          "id": "2311.14495",
+          "quote": "Comparison of parameterizations on long range arena.",
+          "claim": "The stable-reparameterization paper re-evaluates S4 Exp parameterization on LRA."
+        },
+        "why": "S4's own LRA table and later re-evaluations place S4 near 86, not 80.48, so the main-text average conflicts with the table-level baseline that later papers reuse.",
+        "snap_confidence": 0.1313
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 40686,
+      "completion_tokens": 21870,
+      "total_tokens": 62556,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 20462
+      }
+    },
+    "snap_summary": {
+      "model": "subq-snap-1.3",
+      "threshold": 0.75,
+      "conflictsChecked": 9,
+      "conflictsHighConf": 6,
+      "avgConflictConf": 0.7943,
+      "fieldsChecked": 0,
+      "fieldsHighConf": 0,
+      "avgFieldConf": 0,
+      "usage": {
+        "input_tokens": 2100,
+        "output_tokens": 0,
+        "requests": 1
+      }
+    }
+  },
+  "whole_corpus_arm": {
+    "method": "SubQ Savant 1.4 whole-corpus (no chunking, no RAG)",
+    "prompt_tokens": 1917734,
+    "completion_tokens": 70385,
+    "verified_conflicts": 11,
+    "snap_high_conf": 10,
+    "snap_avg_conf": 0.9234
+  }
+}

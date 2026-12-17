@@ -20,7 +20,8 @@ The honest part: **every claim is mechanically quote-verified against the source
 ## Results on the demo corpus (80 efficient/linear-attention papers)
 
 Full sample output from the 80-paper run is included in [`results/80-papers/`](results/80-papers/):
-- Interactive viewer: [`results/80-papers/LINEAGE.html`](results/80-papers/LINEAGE.html)
+- Interactive GitHub Pages proof site: [`docs/index.html`](docs/index.html) (`https://alvinagustus.github.io/lineage-audit/` once public)
+- Standalone report viewer: [`results/80-papers/LINEAGE.html`](results/80-papers/LINEAGE.html)
 - Markdown report: [`results/80-papers/LINEAGE.md`](results/80-papers/LINEAGE.md)
 - Verified data & exact API usage: [`findings.json`](results/80-papers/findings.json), [`ledger.json`](results/80-papers/ledger.json), [`usage.json`](results/80-papers/usage.json), [`conflicts_usage.json`](results/80-papers/conflicts_usage.json)
 
@@ -34,6 +35,17 @@ Full sample output from the 80-paper run is included in [`results/80-papers/`](r
 | Quotes demoted (not found verbatim) | 29 (excluded from findings and scores) |
 | Fields confirmed absent ("not reported") | 105 |
 | SubQ Snap 1.3 calibrated entailment | **10/11** conflicts ≥ 75% (avg **92.3%**) · **342/348** fields ≥ 75% (avg **96.7%**) in 3 calls ([`snap_usage.json`](results/80-papers/snap_usage.json)) |
+
+## Controlled ablation: whole-corpus vs. BM25 chunk RAG
+
+Same `subq-savant-1.4` model, same 80 real arXiv LaTeX papers, same conflict prompt, and same verbatim + SubQ Snap 1.3 verifier ([reproducible script](scripts/ablation-rag.mjs), [raw results](results/80-papers/ablation_rag.json)):
+
+| Arm | Input tokens | Papers visible | Verbatim conflicts | High-conf (Snap 1.3 ≥ 75%) | Avg Snap 1.3 entailment | Flagship findings recalled |
+|---|---:|---:|---:|---:|---:|---:|
+| **Whole-Corpus Savant 1.4** | **1,917,734** | **80 / 80 (100%)** | **11** | **10** | **92.3%** | **10 / 10** |
+| BM25 Top-60 Chunk RAG | 40,686 | 24 / 80 (30%) | 9 | 6 | 79.4% | **0 / 10** (missed all 10) |
+
+BM25 top-60 retrieval across 4,049 chunks leaves **70% of the corpus invisible** and misses all 10 high-confidence whole-corpus catches (including Swin-B 28.3M vs 88M, GLA data-dependent vs data-independent, Mamba $\Delta,B,C$ vs $A,B,C$, and CHELA DSS/S4 table contamination).
 
 ### Highlight verified certificates
 
