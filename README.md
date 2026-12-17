@@ -1,107 +1,152 @@
 # Lineage
 
-Whole-corpus methodology audit for a research field. Point it at the LaTeX sources of a corpus of arXiv papers and it reads **all of them in a single SubQ Savant context window** (~1.92M tokens per pass in the 80-paper demo, no chunking, no RAG), then reports:
+**Whole-corpus methodology audit for arXiv research fields — powered by SubQ Savant 1.4 (4M context) & SubQ Snap 1.3 (calibrated entailment).**
 
-- **Conflict, baseline-drift & citation-telephone certificates**: pairs of papers that disagree methodologically — incompatible baselines, metric aliasing, split mismatches, buried appendix contradictions, baseline drift, and citation telephone — each backed by both verbatim quotes side by side.
-- **Tombstones**: per paper, the methodology record (`method`, `dataset`, `metric`, `baseline_setup`, `seeds`, `code`) with a verbatim quote for every field.
-- **Replication readiness index**: which papers omit verified seeds or code, scored strictly on quote-verified fields.
-- **Benchmark coverage matrix**: paper-level verified seeds, code, speed/latency, and memory reporting across top benchmarks.
-- **Interactive HTML report (`LINEAGE.html`)**: self-contained single-file viewer with filterable conflict cards, searchable 80-paper readiness table, slide-over quote/provenance drawer, coverage heatmap, and demotion ledger.
+[![SubQ Savant 1.4](https://img.shields.io/badge/SubQ_Savant_1.4-1.92M_tokens%2Fpass-0f5c43?style=flat-square)](https://subq.ai)
+[![SubQ Snap 1.3](https://img.shields.io/badge/SubQ_Snap_1.3-359_calibrated_checks-1d4ed8?style=flat-square)](https://subq.ai)
+[![Verified Papers](https://img.shields.io/badge/Corpus-80_real_arXiv_LaTeX_papers-334155?style=flat-square)](results/80-papers/LINEAGE.md)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520-3c873a?style=flat-square)](package.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE)
 
-The honest part: **every claim is mechanically quote-verified against the source LaTeX**. Anything the model asserts without a findable verbatim quote is demoted to an `unproven` ledger row and excluded from readiness scores, coverage grids, and conflict certificates.
+> **Interactive Proof Site:** [`docs/index.html`](docs/index.html) (`https://alvinagustus.github.io/lineage-audit/`) · **Full 80-Paper Report:** [`results/80-papers/LINEAGE.md`](results/80-papers/LINEAGE.md) · **Standalone HTML Viewer:** [`results/80-papers/LINEAGE.html`](results/80-papers/LINEAGE.html)
 
-## How it uses Savant
+Lineage downloads the raw LaTeX sources of an entire arXiv subfield, packs all **80 papers (7.31M chars)** into a single **SubQ Savant 1.4** context window (**~1.92M tokens per pass, no chunking, no RAG**), mechanically string-checks every quote verbatim against disk, and scores semantic entailment with **SubQ Snap 1.3** (`0` output tokens).
 
-- The whole corpus is packed into one prompt (budgeted against SubQ Savant's 4M-token window, per-paper allocation, bibliographies and comments stripped).
-- Extraction & cross-paper conflict/drift hunting run on **SubQ Savant 1.4** (`api.subq.ai/v1/chat/completions`, 4M-token context) or through OpenCode (`/lineage` command + `lineage-extract` agent).
-- Calibrated semantic entailment verification runs on **SubQ Snap 1.3** (`api.subq.ai/v1/systemone`, Decisions API, up to 256 structured `noul` checks per call with 0 output tokens), scoring whether each verbatim quote genuinely entails its extracted field or conflict claim.
-- Savant's long context is load-bearing: baseline drift (e.g., a 28.3M-param baseline mislabeled as 88M Swin-B, or S4's updated LRA row pasted into a DSS table) and citation telephone (e.g., citing GLA as *"data-independent gating"* when GLA's own paper states *"data-dependent gating"*) live in tables, footnotes, and prose across distant papers that RAG/chunking never holds in view simultaneously.
+---
 
-## Results on the demo corpus (80 efficient/linear-attention papers)
+## Controlled Ablation: Whole-Corpus vs. BM25 Chunk RAG
 
-Full sample output from the 80-paper run is included in [`results/80-papers/`](results/80-papers/):
-- Interactive GitHub Pages proof site: [`docs/index.html`](docs/index.html) (`https://alvinagustus.github.io/lineage-audit/` once public)
-- Standalone report viewer: [`results/80-papers/LINEAGE.html`](results/80-papers/LINEAGE.html)
-- Markdown report: [`results/80-papers/LINEAGE.md`](results/80-papers/LINEAGE.md)
-- Verified data & exact API usage: [`findings.json`](results/80-papers/findings.json), [`ledger.json`](results/80-papers/ledger.json), [`usage.json`](results/80-papers/usage.json), [`conflicts_usage.json`](results/80-papers/conflicts_usage.json)
+<p align="center">
+  <img src="assets/ablation-chart.svg" alt="Whole-Corpus Savant 1.4 vs BM25 Top-60 Chunk RAG Ablation Chart" width="100%">
+</p>
 
-| Metric | Value |
-|---|---|
-| Corpus | 80 papers, 7,308,711 chars of LaTeX |
-| Request size (single pass) | **1,911,703** tokens (tombstone pass, [`usage.json`](results/80-papers/usage.json)) · **1,917,734** tokens (conflict/drift pass, [`conflicts_usage.json`](results/80-papers/conflicts_usage.json)) |
-| Tombstones produced | 80 / 80 papers (only 5/80 score 5/5; 67/80 omit verified seeds; 42/80 omit verified code) |
-| Cross-paper certificates verified | **11** (`citation_telephone`: 4, `baseline_drift`: 3, `buried_contradiction`: 2, `metric_aliasing`: 1, `incompatible_baseline`: 1) |
-| Quotes proven verbatim | **434** |
-| Quotes demoted (not found verbatim) | 29 (excluded from findings and scores) |
-| Fields confirmed absent ("not reported") | 105 |
-| SubQ Snap 1.3 calibrated entailment | **10/11** conflicts ≥ 75% (avg **92.3%**) · **342/348** fields ≥ 75% (avg **96.7%**) in 3 calls ([`snap_usage.json`](results/80-papers/snap_usage.json)) |
+Same `subq-savant-1.4` model, same 80 real arXiv LaTeX papers, same conflict/drift prompt, and same verbatim + SubQ Snap 1.3 verifier ([`scripts/ablation-rag.mjs`](scripts/ablation-rag.mjs), [`results/80-papers/ablation_rag.json`](results/80-papers/ablation_rag.json)):
 
-## Controlled ablation: whole-corpus vs. BM25 chunk RAG
-
-Same `subq-savant-1.4` model, same 80 real arXiv LaTeX papers, same conflict prompt, and same verbatim + SubQ Snap 1.3 verifier ([reproducible script](scripts/ablation-rag.mjs), [raw results](results/80-papers/ablation_rag.json)):
-
-| Arm | Input tokens | Papers visible | Verbatim conflicts | High-conf (Snap 1.3 ≥ 75%) | Avg Snap 1.3 entailment | Flagship findings recalled |
+| Arm | Input tokens | Papers visible | Verbatim conflicts | High-conf (Snap 1.3 ≥ 75%) | Avg Snap 1.3 entailment | Flagship catches recalled |
 |---|---:|---:|---:|---:|---:|---:|
-| **Whole-Corpus Savant 1.4** | **1,917,734** | **80 / 80 (100%)** | **11** | **10** | **92.3%** | **10 / 10** |
+| **Whole-Corpus Savant 1.4** | **1,917,734** | **80 / 80 (100%)** | **11** | **10** | **92.3%** | **10 / 10 (100%)** |
 | BM25 Top-60 Chunk RAG | 40,686 | 24 / 80 (30%) | 9 | 6 | 79.4% | **0 / 10** (missed all 10) |
 
-BM25 top-60 retrieval across 4,049 chunks leaves **70% of the corpus invisible** and misses all 10 high-confidence whole-corpus catches (including Swin-B 28.3M vs 88M, GLA data-dependent vs data-independent, Mamba $\Delta,B,C$ vs $A,B,C$, and CHELA DSS/S4 table contamination).
+BM25 top-60 retrieval across 4,049 chunks leaves **70% of the corpus invisible** and misses all 10 high-confidence whole-corpus catches.
 
-### Highlight verified certificates
+---
 
-- **Citation telephone (`2312.06635 ↔ 2404.02882`):** LASP states *"GLA introduces data-independent gating"*, while GLA's own text states *"we consider a data-dependent gating mechanism for linear attention."*
-- **Citation telephone (`2312.00752 ↔ 2402.01771`):** A later paper claims Mamba makes *$A, B, C$* input-dependent, while Mamba's own text explicitly makes *$\Delta, B, C$* (not $A$) input-dependent.
-- **Incompatible baseline (`2608.07616 ↔ 2501.16182`):** HSMLA lists `Swin Transformer-B` as `28.3M` params (`82.0%`), matching Swin-T rather than Swin-B (`88M`, `83.5%`).
-- **Baseline drift (`2111.00396 ↔ 2406.08128`):** CHELA's DSS row in the LRA table contains S4's updated numbers (`59.60, 86.82, 90.90, 88.65, 94.20, 86.09`) pasted right after DSS's first entry.
-- **Buried contradiction (`2006.16236 ↔ 2009.14794`):** Linear Transformer reports smooth convergence matching softmax, while Performer reports all 3 seeds produced exploding gradients early in training.
+## Highlight Verified Certificates ("Caught in 4K")
+
+Every certificate below was surfaced in a single whole-corpus Savant 1.4 pass, verified verbatim in raw arXiv LaTeX, and calibrated by SubQ Snap 1.3:
+
+| Category | Paper Pair | Verified Discrepancy | Snap 1.3 |
+|---|---|---|---:|
+| `metric_aliasing` | [`2608.28444`](https://arxiv.org/abs/2608.28444) ↔ [`2510.05901`](https://arxiv.org/abs/2510.05901) | Both report "MMLU" recovery/accuracy, but one evaluates **5-shot** and the other **zero-shot** | **99.9%** |
+| `citation_telephone` | [`2312.06635`](https://arxiv.org/abs/2312.06635) ↔ [`2404.02882`](https://arxiv.org/abs/2404.02882) | GLA states **data-dependent gating**; LASP cites GLA as **data-independent gating** | **99.8%** |
+| `buried_contradiction` | [`2006.16236`](https://arxiv.org/abs/2006.16236) ↔ [`2009.14794`](https://arxiv.org/abs/2009.14794) | Linear Transformer reports smooth convergence; Performer reports **all 3 seeds exploded** | **99.8%** |
+| `incompatible_baseline` | [`2608.07616`](https://arxiv.org/abs/2608.07616) ↔ [`2501.16182`](https://arxiv.org/abs/2501.16182) | HSMLA labels a **28.3M-param** row (`82.0%`, Swin-T) as **Swin-B** (`88M`, `83.5%`) | **99.4%** |
+| `citation_telephone` | [`2312.00752`](https://arxiv.org/abs/2312.00752) ↔ [`2402.01771`](https://arxiv.org/abs/2402.01771) | Mamba makes **$\Delta, B, C$** selective; later paper claims **$A, B, C$** are selective | **99.1%** |
+| `baseline_drift` | [`2111.00396`](https://arxiv.org/abs/2111.00396) ↔ [`2406.08128`](https://arxiv.org/abs/2406.08128) | CHELA's **DSS** row in LRA contains **S4's updated scores** (`59.60, 86.82, 90.90...`) pasted across columns | **98.0%** |
+| `citation_telephone` | [`2404.02882`](https://arxiv.org/abs/2404.02882) ↔ [`2502.07563`](https://arxiv.org/abs/2502.07563) | LASP-1 claims ring P2P maximizes kernel utilization; LASP-2 describes it as slow small `send`/`recv` ops | **97.8%** |
+| `baseline_drift` | [`2505.03005`](https://arxiv.org/abs/2505.03005) ↔ [`2608.28444`](https://arxiv.org/abs/2608.28444) | Same **LoLCATs (40M)** label reported as **-28.8** vs **97.5** under incompatible recovery definitions | **96.1%** |
+
+*(All 11 verified certificates — including 1 honestly flagged `[LOW CONFIDENCE]` at `53.4%` — are inspectable in [`results/80-papers/LINEAGE.md`](results/80-papers/LINEAGE.md) and [`docs/index.html`](docs/index.html).)*
+
+---
+
+## 80-Paper Telemetry & Benchmark Coverage
+
+<p align="center">
+  <img src="assets/readiness-chart.svg" alt="80-Paper Replication Readiness and Verification Ledger Breakdown" width="100%">
+</p>
+
+| Benchmark | Papers | Verified seeds | Verified code | Speed / latency | Memory |
+|---|---:|---:|---:|---:|---:|
+| `wikitext` | 9 | 3 | 4 | 4 | 3 |
+| `fineweb-edu` | 9 | 5 | 5 | 4 | 1 |
+| `mqar` | 8 | 4 | 3 | 6 | 4 |
+| `ruler` | 8 | 2 | 3 | 4 | 3 |
+| `lra` | 7 | 2 | 3 | 2 | **0** |
+| `pg-19` | 6 | 1 | 5 | 4 | 2 |
+| `pile` | 6 | **0** | 6 | 2 | **0** |
+| `slimpajama` | 5 | **0** | 4 | 5 | 3 |
+
+Raw unmodified API artifacts: [`usage.json`](results/80-papers/usage.json) (`1,911,703` tokens) · [`conflicts_usage.json`](results/80-papers/conflicts_usage.json) (`1,917,734` tokens) · [`snap_usage.json`](results/80-papers/snap_usage.json) (`3` calls, `42,399` tokens, `0` output tokens) · [`ledger.json`](results/80-papers/ledger.json) (`568` rows).
+
+---
+
+## Architecture (Dual-Model SubQ Stack)
+
+```mermaid
+flowchart LR
+  A["arXiv LaTeX Corpus<br/>80 papers · 7.31M chars"] --> B["Packer (src/pack.mjs)<br/>Strip comments &amp; bibs"]
+  B --> C["SubQ Savant 1.4<br/>4M context · 1.92M tok/pass<br/>Tombstones + Conflict/Drift Pass"]
+  C --> D["Mechanical Verifier<br/>Verbatim LaTeX substring check<br/>Demote unproven &amp; unknown_paper"]
+  D --> E["SubQ Snap 1.3 (Decisions API)<br/>3 batched noul calls · 0 out tok<br/>Calibrated entailment (0–100%)"]
+  E --> F["Outputs<br/>LINEAGE.md · LINEAGE.html<br/>docs/index.html · ledger.json"]
+```
+
+- **SubQ Savant 1.4** (`api.subq.ai/v1/chat/completions`, or OpenCode via `/lineage` + `.opencode/agents/lineage-extract.md`): holds the full corpus in a single context window so cross-paper contradictions in distant tables, footnotes, and appendices are visible simultaneously.
+- **SubQ Snap 1.3** (`api.subq.ai/v1/systemone`): evaluates up to 180 structured `noul` entailment questions per call with calibrated probabilities (`0` output tokens), catching weakly supported quotes automatically.
+
+---
 
 ## Quickstart
 
 ```sh
 npm install
-# Fetch the default 80-paper efficient-attention corpus:
+
+# 1. Fetch the default 80-paper efficient-attention corpus (or any arXiv subfield):
 node scripts/fetch-corpus.mjs
-# Or fetch any arXiv subfield:
-node scripts/fetch-corpus.mjs --query "speculative decoding" --limit 40 --out corpus-specdec
+node scripts/fetch-corpus.mjs --query "speculative decoding" --limit 40 --out corpus-sd
 
+# 2. Run the full audit (Savant 1.4 -> verbatim verify -> LINEAGE.md + LINEAGE.html):
 export SUBQ_API_KEY=...              # or run inside OpenCode with /lineage audit corpus
-node bin/lineage.mjs audit corpus    # pack -> Savant request -> verify -> LINEAGE.md + LINEAGE.html
+node bin/lineage.mjs audit corpus --out out
+
+# 3. Run whole-corpus conflict/drift/citation-telephone pass + Snap 1.3 calibration:
+node bin/lineage.mjs conflicts corpus out/findings.json --out out
+node bin/lineage.mjs snap out/findings.json --out out
+
+# 4. Run unit tests (offline, <1s):
+npm test
 ```
 
-Outputs land in `out/`: `pack/`, `usage.json`, `findings.json`, `ledger.json`, `computed.json`, `LINEAGE.md`, and `LINEAGE.html`.
+## CLI Reference
 
-## Commands
+| Command | Description |
+|---|---|
+| `node scripts/fetch-corpus.mjs [--query "<topic>"] [--limit N] [--out dir]` | Download and unpack raw arXiv LaTeX sources for any subfield |
+| `node bin/lineage.mjs pack <corpusDir> [--budget 3000000] [--out out]` | Pack corpus into budgeted Savant payload + `manifest.json` |
+| `node bin/lineage.mjs audit <corpusDir> [--backend api\|opencode] [--out out]` | Full pipeline: pack → Savant 1.4 → verify → `LINEAGE.md` + `LINEAGE.html` |
+| `node bin/lineage.mjs conflicts <corpusDir> <findings.json> [--out out]` | Second whole-corpus pass for conflict, baseline-drift, and citation-telephone certificates |
+| `node bin/lineage.mjs snap <findings.json> [--out out]` | Run SubQ Snap 1.3 calibrated semantic entailment scoring and refresh reports |
+| `node bin/lineage.mjs verify <corpusDir> <findings.json> [--out out]` | Re-run mechanical verbatim LaTeX quote verification |
+| `node bin/lineage.mjs report <corpusDir> <findings.json> [--out out]` | Recompute readiness/coverage matrix and regenerate `LINEAGE.md` + `LINEAGE.html` |
+| `node scripts/ablation-rag.mjs <corpusDir> <findings.json> <out.json>` | Run the controlled BM25 Top-60 chunk RAG ablation |
+| `node scripts/build-site.mjs` | Rebuild `docs/index.html` from `results/80-papers/*.json` |
+| `npm test` | Run `node --test` unit suite (`tests/lineage.test.mjs`) |
 
-```sh
-node scripts/fetch-corpus.mjs [--query "<topic>"] [--limit N] [--out dir]
-node bin/lineage.mjs pack      corpus --budget 3000000   # build the request payload only
-node bin/lineage.mjs audit     corpus                    # full pipeline (emits LINEAGE.md + LINEAGE.html)
-node bin/lineage.mjs conflicts corpus out/findings.json  # second whole-corpus pass: conflict/drift/telephone hunting
-node bin/lineage.mjs snap      out/findings.json         # SubQ Snap 1.3 calibrated semantic entailment scoring
-node bin/lineage.mjs parse     corpus out/raw.txt        # re-parse a saved raw answer (repair-tolerant)
-node bin/lineage.mjs verify    corpus out/findings.json  # re-run quote verification
-node bin/lineage.mjs report    corpus out/findings.json  # recompute readiness/coverage and render MD + HTML
-npm test                                                 # run verification, readiness, coverage, and CLI tests
+Environment variables: `SUBQ_API_KEY`, `LINEAGE_EFFORT=low|high|max`, `LINEAGE_MAX_TOKENS`, `LINEAGE_MODEL_API`, `LINEAGE_SNAP_MODEL`, `LINEAGE_RETRIES` (default `1`).
+
+## Repository Layout
+
+```text
+lineage-audit/
+├── .opencode/           # OpenCode /lineage command & sandboxed lineage-extract agent
+├── assets/              # Publication-grade SVG charts for README
+├── bin/lineage.mjs      # CLI entrypoint (pack, audit, conflicts, snap, verify, report)
+├── docs/index.html      # Self-contained GitHub Pages interactive proof site
+├── results/80-papers/   # Verified 80-paper outputs, raw API usage, ablation & ledger
+├── scripts/             # arXiv corpus fetcher, BM25 RAG ablation, GitHub Pages builder
+├── src/                 # Core modules: corpus, pack, prompt, model, snap, verify, compute, report
+└── tests/               # Node built-in unit test suite (npm test)
 ```
 
-Backend selection: `--backend api` uses `SUBQ_API_KEY`; `--backend opencode` (default without a key) shells out to the OpenCode CLI. `LINEAGE_EFFORT=low|high|max`, `LINEAGE_MAX_TOKENS` and `--timeout` control the request.
+## Known Limitations
 
-## Pipeline
-
-```
-corpus/*/all.tex ──pack──> out/pack/context_N.md ──one Savant request──> raw JSON
-                                                                            │
-  LINEAGE.md + LINEAGE.html <──report── readiness/heatmap/DAG <── demote <── verify (quote check)
-```
-
-## Known limitations
-
-- Token counts in the packer are estimated at ~4 chars/token (exact API counts are saved in `usage.json` and `conflicts_usage.json`).
-- "Not reported" means not found in the extracted LaTeX, not that it does not exist.
-- Verbatim quote verification proves the quote exists in the source; running `lineage snap` adds SubQ Snap 1.3 calibrated semantic entailment probabilities (`0–100%`) to flag weakly supported quotes (e.g., 1 of 11 conflict quotes scored 53.4%).
-- Gaps are scoped to compatible benchmarks and metrics in the audited corpus; absence here is not absence in the world.
-- The corpus is fetched, not committed (papers stay with their authors under their own licenses).
+- Token counts in the packer are estimated at ~4 chars/token; exact API token counts are recorded in `usage.json` and `conflicts_usage.json`.
+- `"not reported"` means not found in the extracted LaTeX source, not that it does not exist elsewhere.
+- Verbatim quote verification proves quote existence; `lineage snap` adds calibrated SubQ Snap 1.3 semantic entailment probabilities and flags weak matches (e.g., `53.4% [LOW CONFIDENCE]` on 1 of 11 conflicts).
+- Benchmark coverage reflects paper-level reporting in this corpus; absence here is not absence in the world.
+- The arXiv paper corpus is fetched on demand, not committed (papers remain under their authors' licenses).
 
 ## License
 
-MIT for the code.
+[MIT](LICENSE)
