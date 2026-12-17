@@ -132,6 +132,14 @@ const html = `<!doctype html>
   .bar-fill.rag { background: var(--amber); }
   .callout-proof { background: var(--bg-ink); color: #e6edf3; border-radius: 10px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
   .callout-proof strong { color: #7ee787; font-family: var(--mono); }
+  .caught4k-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .c4k { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 18px 20px; }
+  .c4k-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-family: var(--mono); font-size: 12px; }
+  .c4k h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; }
+  .c4k-diff { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; margin: 10px 0 8px; }
+  .c4k-a { background: var(--accent-soft); color: var(--accent); padding: 3px 8px; border-radius: 4px; }
+  .c4k-b { background: var(--crimson-soft); color: var(--crimson); padding: 3px 8px; border-radius: 4px; }
+  .c4k p { margin: 0; font-size: 13.5px; color: var(--ink-secondary); }
 
   .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .tab { font-family: var(--mono); font-size: 12.5px; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--ink-secondary); cursor: pointer; transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease); }
@@ -203,7 +211,7 @@ const html = `<!doctype html>
 
   footer { padding: 32px 0; font-size: 13px; color: var(--ink-muted); }
   @media (max-width: 860px) {
-    .hero-grid, .ablation-grid, .qpair, .byok-grid { grid-template-columns: 1fr; }
+    .hero-grid, .ablation-grid, .caught4k-grid, .qpair, .byok-grid { grid-template-columns: 1fr; }
     nav.top-nav a:not(.nav-btn) { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -280,6 +288,32 @@ const html = `<!doctype html>
           <button class="btn btn-outline" id="toggle-rag-btn" style="padding:8px 14px;font-size:13px">Inspect RAG arm findings</button>
         </div>
         <div id="rag-arm-list" style="display:none;margin-top:16px"></div>
+        <div class="caught4k-grid" aria-label="Top four verified cross-paper catches">
+          <div class="c4k">
+            <div class="c4k-top"><a href="https://arxiv.org/abs/2312.06635" target="_blank" rel="noopener">2312.06635</a> ↔ <a href="https://arxiv.org/abs/2404.02882" target="_blank" rel="noopener">2404.02882</a><span class="chip-snap">Snap 1.3: 99.8%</span></div>
+            <h3>GLA gating inverted in citation telephone</h3>
+            <div class="c4k-diff"><span class="c4k-a">GLA: data-dependent gating</span><span>→</span><span class="c4k-b">LASP: data-independent gating</span></div>
+            <p>Missed by BM25 RAG. Caught verbatim across both papers in one Savant pass.</p>
+          </div>
+          <div class="c4k">
+            <div class="c4k-top"><a href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener">2312.00752</a> ↔ <a href="https://arxiv.org/abs/2402.01771" target="_blank" rel="noopener">2402.01771</a><span class="chip-snap">Snap 1.3: 99.1%</span></div>
+            <h3>Mamba selective parameters misquoted</h3>
+            <div class="c4k-diff"><span class="c4k-a">Mamba: Δ, B, C selective</span><span>→</span><span class="c4k-b">Later paper: A, B, C selective</span></div>
+            <p>Missed by BM25 RAG. Mamba explicitly keeps A non-selective; selectivity enters via Δ.</p>
+          </div>
+          <div class="c4k">
+            <div class="c4k-top"><a href="https://arxiv.org/abs/2608.07616" target="_blank" rel="noopener">2608.07616</a> ↔ <a href="https://arxiv.org/abs/2501.16182" target="_blank" rel="noopener">2501.16182</a><span class="chip-snap">Snap 1.3: 99.4%</span></div>
+            <h3>28.3M Swin-T mislabeled as 88M Swin-B</h3>
+            <div class="c4k-diff"><span class="c4k-a">Standard Swin-B: 88M · 83.5%</span><span>→</span><span class="c4k-b">HSMLA table: 28.3M · 82.0%</span></div>
+            <p>Missed by BM25 RAG. Claimed parity with Swin-B rests on a weakened 28.3M-param row.</p>
+          </div>
+          <div class="c4k">
+            <div class="c4k-top"><a href="https://arxiv.org/abs/2111.00396" target="_blank" rel="noopener">2111.00396</a> ↔ <a href="https://arxiv.org/abs/2406.08128" target="_blank" rel="noopener">2406.08128</a><span class="chip-snap">Snap 1.3: 98.0%</span></div>
+            <h3>S4 updated LRA row pasted into DSS</h3>
+            <div class="c4k-diff"><span class="c4k-a">S4 updated: 59.60, 86.82, 90.90...</span><span>→</span><span class="c4k-b">CHELA DSS row: exact S4 copy</span></div>
+            <p>Missed by BM25 RAG. Cross-table numeric copy-paste spanning two distant LRA tables.</p>
+          </div>
+        </div>
       </div>
     </section>
 
