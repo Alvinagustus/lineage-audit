@@ -1,7 +1,7 @@
 {
   "name": "lineage",
   "version": "0.1.0",
-  "description": "Whole-corpus methodology audit for research fields: tombstones, conflict certificates, empty-cell gaps, replication readiness. Runs on SubQ Savant's 4M-token context through OpenCode.",
+  "description": "Whole-corpus arXiv LaTeX methodology forensics and pre-submission linter powered by SubQ Savant 1.4 and Snap 1.3.",
   "type": "module",
   "bin": {
     "lineage": "bin/lineage.mjs"
