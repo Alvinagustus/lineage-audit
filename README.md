@@ -1,6 +1,6 @@
 # Lineage
 
-**Whole-corpus arXiv LaTeX methodology forensics & pre-submission linter — powered by SubQ Savant 1.4 (4M context + prompt caching) & SubQ Snap 1.3 (calibrated entailment).**
+**Whole-corpus arXiv LaTeX methodology forensics & pre-submission linter, powered by SubQ Savant 1.4 (4M context + prompt caching) & SubQ Snap 1.3 (calibrated entailment).**
 
 [![SubQ Savant 1.4](https://img.shields.io/badge/SubQ_Savant_1.4-up_to_3.72M_tokens%2Fpass-1b365d?style=flat-square)](https://subq.ai)
 [![SubQ Snap 1.3](https://img.shields.io/badge/SubQ_Snap_1.3-calibrated_noul_entailment-135d3b?style=flat-square)](https://subq.ai)
@@ -13,7 +13,7 @@
 Lineage ingests the raw LaTeX sources of **80 to 160 real arXiv papers** (`1.92M–3.72M` tokens, up to **94.9%** of SubQ Savant 1.4's 4M context window) in a single prompt-cached pass, mechanically verifies every quote character-for-character against disk, runs closed-loop cached verbatim repair on any quote mismatch, and calibrates semantic entailment with **SubQ Snap 1.3** (`0` output tokens).
 
 <p align="center">
-  <img src="assets/fault-graph-savant.png" alt="Lineage Interactive 3-Way Fault-Line Graph — Whole-Corpus Savant 1.4" width="100%">
+  <img src="assets/fault-graph-savant.png" alt="Lineage Interactive 3-Way Fault-Line Graph: Whole-Corpus Savant 1.4" width="100%">
 </p>
 
 ---
@@ -22,7 +22,7 @@ Lineage ingests the raw LaTeX sources of **80 to 160 real arXiv papers** (`1.92M
 
 Cross-paper errors in ML research rarely live in two abstracts. They hide across **incompatible tables, appendix footnotes, and citation chains** separated by years:
 
-1. **Citation Telephone:** A 2024 paper (`LASP`, `2404.02882`) characterizes `GLA` (`2312.06635`) as *"data-independent gating"* — directly inverting GLA's own *"data-dependent gating"* mechanism.
+1. **Citation Telephone:** A 2024 paper (`LASP`, `2404.02882`) characterizes `GLA` (`2312.06635`) as *"data-independent gating"*, directly inverting GLA's own *"data-dependent gating"* mechanism.
 2. **Mislabeled Baselines:** A 2026 vision paper (`HSMLA`, `2608.07616`) labels a `28.3M`-parameter `82.0%` row (Swin-T) as `Swin-B` (`88M`, `83.5%` in `2501.16182`).
 3. **Row-Swapped Tables:** A 2024 LRA table (`CHELA`, `2406.08128`) pastes `S4`'s updated scores (`59.60, 86.82, 90.90...` from `2111.00396`) into its `DSS` row.
 4. **Metric Aliasing:** Two papers compare headline "MMLU" scores computed under incompatible **5-shot** vs. **zero-shot** protocols (`2608.28444` ↔ `2510.05901`).
@@ -30,7 +30,7 @@ Cross-paper errors in ML research rarely live in two abstracts. They hide across
 Chunked RAG (and even **Agentic Multi-Query RAG**) cannot reliably hold both distant sides of an unknown contradiction at once.
 
 <p align="center">
-  <img src="assets/fault-graph-rag.png" alt="BM25 Top-60 RAG Blind Spot — 56 of 80 papers invisible and 0/10 flagship catches" width="100%">
+  <img src="assets/fault-graph-rag.png" alt="BM25 Top-60 RAG Blind Spot: 56 of 80 papers invisible and 0/10 flagship catches" width="100%">
 </p>
 
 ---
@@ -44,32 +44,32 @@ All three arms run the exact same `subq-savant-1.4` model, the exact same 80 rea
 | Retrieval Arm | Prompt Tokens | Papers Visible | Verbatim Conflicts | Snap 1.3 ≥ 75% | Avg Snap 1.3 | Flagship Catches Recalled |
 |---|---:|---:|---:|---:|---:|---:|
 | **Whole-Corpus Savant 1.4 (No RAG)** | **1,917,734** | **80 / 80 (100%)** | **11** | **10 / 11** | **92.3%** | **10 / 10 (100%)** |
-| Agentic 6-Query RAG (+1 cached repair) | 49,357 | 24 / 80 (30%) | 10 | 7 / 10 | 78.7% | **2 / 10 (20%)** — missed 80% |
-| BM25 Top-60 Chunked RAG (6 queries) | 40,686 | 24 / 80 (30%) | 9 | 6 / 9 | 79.4% | **0 / 10 (0%)** — missed 100% |
+| Agentic 6-Query RAG (+1 cached repair) | 49,357 | 24 / 80 (30%) | 10 | 7 / 10 | 78.7% | **2 / 10 (20%)**; missed 80% |
+| BM25 Top-60 Chunked RAG (6 queries) | 40,686 | 24 / 80 (30%) | 9 | 6 / 9 | 79.4% | **0 / 10 (0%)**; missed 100% |
 
 > **Why RAG misses 80–100% of flagship catches (the discovery problem):**
-> Flagship catches are defined as hard factual/numeric errors (mislabeled baselines, row-swapped tables, inverted gating definitions, and incompatible evaluation protocols) rather than general framing differences. While Agentic 6-Query RAG surfaced 7 findings with Snap ≥ 75%, **6** were general setup/terminology differences (hybrid naming, tokenizer perplexity, MQAR state size, LongBench/RULER subsets, LoRA conversion details) and only **1** high-confidence finding (2/10 pairs total, with the second scoring 12.5% Snap) matched a flagship error—because you cannot write a search query for a table row-swap or citation inversion you do not know exists.
+> Flagship catches are defined as hard factual/numeric errors (mislabeled baselines, row-swapped tables, inverted gating definitions, and incompatible evaluation protocols) rather than general framing differences. While Agentic 6-Query RAG surfaced 7 findings with Snap ≥ 75%, **6** were general setup/terminology differences (hybrid naming, tokenizer perplexity, MQAR state size, LongBench/RULER subsets, LoRA conversion details) and only **1** high-confidence finding (2/10 pairs total, with the second scoring 12.5% Snap) matched a flagship error; you cannot write a search query for a table row-swap or citation inversion you do not know exists.
 
 Even when **Savant 1.4 itself** reads the 80-paper digest and plans 6 targeted search queries, top-60 chunk retrieval still leaves **70% of the corpus invisible** and misses **8 of 10** flagship catches.
 
 ### Track 2: 2026 arXiv Preprints & Pre-Submission Validation (`lineage check`)
 
-Every single finding is backed by real unmodified arXiv LaTeX — including **August–December 2026 preprints** and live pre-submission linting:
+Every single finding is backed by real unmodified arXiv LaTeX, including **August–December 2026 preprints** and live pre-submission linting:
 
 - **Aug 2026 catches:** `2608.28444 ↔ 2510.05901` (MMLU 5-shot vs. zero-shot aliasing, **99.9%** Snap 1.3) and `2608.07616 ↔ 2501.16182` (28.3M Swin-T mislabeled as 88M Swin-B, **99.4%** Snap 1.3).
 - **Held-out pre-submission catch:** `lineage check 2404.02882` against 79 reference papers (`1,904,435` prompt tok) caught LASP's GLA gating inversion at **99.9%** Snap 1.3.
 - **Unseen Dec 16, 2026 preprint:** `lineage check 2612.25687` against all 80 papers (`1,988,182` prompt tok) returned a clean pass with **0 false positives** and **0 demoted quotes**.
 
-### Track 3: 4M-Context Stress Track (160 Real arXiv Papers — `3.72M` Prompt Tokens)
+### Track 3: 4M-Context Stress Track (160 Real arXiv Papers, `3.72M` Prompt Tokens)
 
 Scaling the exact same pipeline to **160 real arXiv LaTeX papers** (`14.1M` chars, **12,720 all-pairs**) in a single HTTP 200 SSE stream ([`results/160-papers/conflicts_usage.json`](results/160-papers/conflicts_usage.json)):
 
-- **Prompt tokens:** `3,715,577` | **Completion tokens:** `79,876` (`78,120` reasoning) | **Total:** **`3,795,453` tokens (94.9% of Savant 1.4's 4M window)** — strictly impossible on 1M/2M models.
+- **Prompt tokens:** `3,715,577` | **Completion tokens:** `79,876` (`78,120` reasoning) | **Total:** **`3,795,453` tokens (94.9% of Savant 1.4's 4M window)**, strictly impossible on 1M/2M models.
 - Surfaced new `99.7%–99.8%` Snap-verified catches including **Mamba length-extrapolation drift** (`2406.07522` ↔ `2406.02080`: 1M tokens vs. failing past 4K under incompatible regimes) and **SWA baseline omission** (`2505.03005` ↔ `2608.28444`).
 
 ### Track 4: Level 3 ("Count the Hay") Empirical Census (1.91M vs. 3.71M Tokens)
 
-To map Savant 1.4's sparse-attention boundary beyond Level 1 (needle extraction) and Level 2 (cross-paper synthesis), we ran an identical deterministic-ground-truth counting census (`LINEAGE_EFFORT=high`) across our real 80-paper (`1.91M` tok) and 160-paper (`3.71M` tok) LaTeX corpora — scoring per-paper Precision/Recall/F1 and raw occurrence counts against exact regex ground truth on the exact packed text ([80p JSON](results/80-papers/count-hay.json), [160p JSON](results/160-papers/count-hay.json)):
+To map Savant 1.4's sparse-attention boundary beyond Level 1 (needle extraction) and Level 2 (cross-paper synthesis), we ran an identical deterministic-ground-truth counting census (`LINEAGE_EFFORT=high`) across our real 80-paper (`1.91M` tok) and 160-paper (`3.71M` tok) LaTeX corpora, scoring per-paper Precision/Recall/F1 and raw occurrence counts against exact regex ground truth on the exact packed text ([80p JSON](results/80-papers/count-hay.json), [160p JSON](results/160-papers/count-hay.json)):
 
 | Counting Task (Exact Disk Ground Truth) | 80 Papers (`1,910,064` tok · `30,269` reasoning tok) | 160 Papers (`3,705,933` tok · `2,220` reasoning tok) |
 |---|---|---|
@@ -80,22 +80,22 @@ To map Savant 1.4's sparse-attention boundary beyond Level 1 (needle extraction)
 | **Macro Doc-Level Average (4 tasks)** | **`74.5%` P · `73.3%` R · `68.9%` F1** | **`32.3%` P · `19.8%` R · `7.7%` F1** (`-61.2 pts` cliff) |
 | **`SwiGLU` Total Occurrences** (term freq) | GT `48` · Model `50` (**`95.8%`** count acc; per-paper F1 **`55.6%`**) | GT `73` · Model `0` (**`0.0%`** count acc; missed all `21` papers) |
 
-- **Empirical takeaway:** At **3.71M–3.72M tokens (93–95% of 4M)**, Savant 1.4 excels at **Level 1 & Level 2** (`341/350` readiness fields at `96.6%` Snap 1.3; `4/4` cross-paper conflicts at `97.9%` Snap 1.3), whereas **Level 3** raw counting drops sharply from `68.9%` F1 (1.91M) to `7.7%` F1 (3.71M) — and even at 1.91M, `SwiGLU`'s seemingly strong aggregate count (`50` vs `48` = `95.8%`) masks `14` phantom false-positive papers (`41.7%` precision). This directly motivates `lineage-audit`'s architecture: use Savant 1.4 for whole-corpus cross-paper synthesis (Level 2) and lock every claim behind deterministic disk verification + Snap 1.3.
+- **Empirical takeaway:** At **3.71M–3.72M tokens (93–95% of 4M)**, Savant 1.4 excels at **Level 1 & Level 2** (`341/350` readiness fields at `96.6%` Snap 1.3; `4/4` cross-paper conflicts at `97.9%` Snap 1.3), whereas **Level 3** raw counting drops sharply from `68.9%` F1 (1.91M) to `7.7%` F1 (3.71M), and even at 1.91M, `SwiGLU`'s seemingly strong aggregate count (`50` vs `48` = `95.8%`) masks `14` phantom false-positive papers (`41.7%` precision). This directly motivates `lineage-audit`'s architecture: use Savant 1.4 for whole-corpus cross-paper synthesis (Level 2) and lock every claim behind deterministic disk verification + Snap 1.3.
 
 ---
 
 ## Pre-Submission Draft Linter (`lineage check`)
 
-Researchers run `lineage check <draft.tex|arxiv-id> <corpusDir>` before NeurIPS/ICML submission to lint citations, baseline tables, and metric definitions against an entire subfield over a **prompt-cached** reference corpus — exporting ready-to-paste **arXiv Errata** and **OpenReview comments** (`src/erratum.mjs`).
+Researchers run `lineage check <draft.tex|arxiv-id> <corpusDir>` before NeurIPS/ICML submission to lint citations, baseline tables, and metric definitions against an entire subfield over a **prompt-cached** reference corpus, exporting ready-to-paste **arXiv Errata** and **OpenReview comments** (`src/erratum.mjs`).
 
 <p align="center">
-  <img src="assets/pre-submit-linter.png" alt="Lineage Pre-Submission Draft Linter — Held-out LASP catch vs Unseen Dec 16 preprint clean pass" width="100%">
+  <img src="assets/pre-submit-linter.png" alt="Lineage Pre-Submission Draft Linter: Held-out LASP catch vs Unseen Dec 16 preprint clean pass" width="100%">
 </p>
 
 | Live Validation Run | Mode | Prompt Tokens | Verified Findings | Snap 1.3 | Outcome |
 |---|---|---:|---:|---:|---|
 | **LASP (`2404.02882`)** vs. 79 refs | `held-out` | `1,904,435` | **1** (`2312.06635 ↔ 2404.02882`) | **99.9%** | **Caught GLA gating inversion pre-submission** ([`CHECK.md`](results/80-papers/check-lasp/CHECK.md)) |
-| **Unseen Dec 16, 2026 (`2612.25687`)** vs. 80 refs | `external-arxiv` | `1,988,182` | **0** (`0` demoted) | — | **Clean pass, 0 false positives** ([`CHECK.md`](results/80-papers/check-2612.25687/CHECK.md)) |
+| **Unseen Dec 16, 2026 (`2612.25687`)** vs. 80 refs | `external-arxiv` | `1,988,182` | **0** (`0` demoted) | N/A | **Clean pass, 0 false positives** ([`CHECK.md`](results/80-papers/check-2612.25687/CHECK.md)) |
 
 ---
 
@@ -111,7 +111,7 @@ Researchers run `lineage check <draft.tex|arxiv-id> <corpusDir>` before NeurIPS/
 | `baseline_drift` | [`2111.00396`](https://arxiv.org/abs/2111.00396) ↔ [`2406.08128`](https://arxiv.org/abs/2406.08128) | CHELA's **DSS** row in LRA contains **S4's updated scores** (`59.60, 86.82, 90.90...`) | **98.0%** |
 | `baseline_drift` | [`2505.03005`](https://arxiv.org/abs/2505.03005) ↔ [`2608.28444`](https://arxiv.org/abs/2608.28444) | Same **LoLCATs (40M)** label reported as **-28.8** vs **97.5** under incompatible recovery definitions | **96.1%** |
 
-*(All 11 verified certificates — including 1 honestly flagged `[LOW CONFIDENCE]` at `53.4%` — are inspectable in [`results/80-papers/LINEAGE.md`](results/80-papers/LINEAGE.md) and [`docs/index.html`](docs/index.html).)*
+*(All 11 verified certificates, including 1 honestly flagged `[LOW CONFIDENCE]` at `53.4%`, are inspectable in [`results/80-papers/LINEAGE.md`](results/80-papers/LINEAGE.md) and [`docs/index.html`](docs/index.html).)*
 
 ---
 

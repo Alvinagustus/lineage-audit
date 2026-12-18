@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lineage &mdash; Whole-Corpus arXiv LaTeX Forensics &amp; Pre-Submission Linter</title>
+<title>Lineage: Whole-Corpus arXiv LaTeX Forensics &amp; Pre-Submission Linter</title>
 <meta name="description" content="Interactive scientific forensics monograph: whole-corpus arXiv LaTeX auditing up to 3.72M tokens on SubQ Savant 1.4, calibrated with SubQ Snap 1.3, verified via 3-way RAG ablation and anti-memorization proofs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -372,7 +372,7 @@
 
     <div id="fault-graph" class="graph-stage">
       <div class="graph-head">
-        <div class="graph-title">Interactive Fault-Line Graph &mdash; Toggle Retrieval Arm to See RAG Blind Spots</div>
+        <div class="graph-title">Interactive Fault-Line Graph: Toggle Retrieval Arm to See RAG Blind Spots</div>
         <div class="arm-toggle" role="tablist" aria-label="Retrieval mode">
           <button class="arm-btn active" data-arm="whole">Whole-Corpus Savant 1.4 (1.92M)</button>
           <button class="arm-btn" data-arm="agentic">Agentic 6-Query RAG</button>
@@ -401,7 +401,7 @@
     <section id="three-tracks">
       <h2><span class="sec-num">01</span>Three-Track Empirical Proof</h2>
       <p class="lead">
-        To prove that whole-corpus context is strictly necessary&mdash;and not a lucky artifact of BM25 chunking or pretraining memorization&mdash;we evaluate Lineage across three independent tracks on real arXiv LaTeX sources.
+        To prove that whole-corpus context is strictly necessary, not a lucky artifact of BM25 chunking or pretraining memorization, we evaluate Lineage across three independent tracks on real arXiv LaTeX sources.
       </p>
 
       <div class="track-grid" id="track-cards"></div>
@@ -426,11 +426,11 @@
 
       <h3>Track 2: 2026 arXiv Preprints &amp; Pre-Submission Validation (<code>lineage check</code>)</h3>
       <p class="lead" style="margin-bottom:12px;">
-        Verified on real 2026 arXiv preprints and live pre-submission linting&mdash;combining high recall on real errors with zero false positives on unseen clean manuscripts.
+        Verified on real 2026 arXiv preprints and live pre-submission linting, combining high recall on real errors with zero false positives on unseen clean manuscripts.
       </p>
       <div id="perturb-panel"></div>
 
-      <h3>Track 3: 4M-Context Stress Track (160 Real Papers &mdash; 3.72M Prompt Tokens)</h3>
+      <h3>Track 3: 4M-Context Stress Track (160 Real Papers, 3.72M Prompt Tokens)</h3>
       <div id="scale160-panel"></div>
     </section>
 
@@ -551,7 +551,7 @@
 </div>
 
 <footer>
-  <span>Lineage &mdash; Built with SubQ Savant 1.4 &amp; SubQ Snap 1.3 for The Contextmaxxing Competition (Dec 2026)</span>
+  <span>Lineage: Built with SubQ Savant 1.4 &amp; SubQ Snap 1.3 for The Contextmaxxing Competition (Dec 2026)</span>
   <span>All figures generated directly from verified JSON artifacts in results/</span>
 </footer>
 
@@ -906,7 +906,7 @@ if (s160) {
         <span class="pill high">${fmtNum(s160.prompt_tokens)} prompt + ${fmtNum(s160.completion_tokens)} completion = ${fmtNum(s160.total_tokens)} total (94.9% of 4M)</span>
       </div>
       <p style="margin:0 0 12px;color:var(--ink-2);font-size:13.5px;">
-        Scales all-pairs coverage from 3,160 pairs (80 papers) to <strong>12,720 pairs (160 real arXiv papers)</strong> in one HTTP 200 SSE stream&mdash;strictly impossible on 1M/2M models. Surfaced ${s160.conflicts.length} verified conflicts including two brand-new 99.7%&ndash;99.8% Snap-verified catches:
+        Scales all-pairs coverage from 3,160 pairs (80 papers) to <strong>12,720 pairs (160 real arXiv papers)</strong> in one HTTP 200 SSE stream, strictly impossible on 1M/2M models. Surfaced ${s160.conflicts.length} verified conflicts including two brand-new 99.7%&ndash;99.8% Snap-verified catches:
       </p>
       <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--ink);">
         ${s160.conflicts.slice(0, 4).map((c) => `<li style="margin-bottom:6px;"><code>${esc(c.type)}</code> (<b>${esc(c.paperA?.id)} &harr; ${esc(c.paperB?.id)}</b>): ${esc(c.why)}</li>`).join('')}
