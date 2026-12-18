@@ -101,15 +101,15 @@ Researchers run `lineage check <draft.tex|arxiv-id> <corpusDir>` before NeurIPS/
 
 ## Highlight Verified Certificates ("Caught in 4K")
 
-| Category | Paper Pair | Verified Discrepancy | Snap 1.3 |
-|---|---|---|---:|
-| `metric_aliasing` | [`2608.28444`](https://arxiv.org/abs/2608.28444) ↔ [`2510.05901`](https://arxiv.org/abs/2510.05901) | Both report "MMLU" recovery/accuracy, but one evaluates **5-shot** and the other **zero-shot** | **99.9%** |
-| `citation_telephone` | [`2312.06635`](https://arxiv.org/abs/2312.06635) ↔ [`2404.02882`](https://arxiv.org/abs/2404.02882) | GLA states **data-dependent gating**; LASP cites GLA as **data-independent gating** | **99.8%** |
-| `buried_contradiction` | [`2006.16236`](https://arxiv.org/abs/2006.16236) ↔ [`2009.14794`](https://arxiv.org/abs/2009.14794) | Linear Transformer reports smooth convergence; Performer reports **all 3 seeds exploded** | **99.8%** |
-| `incompatible_baseline` | [`2608.07616`](https://arxiv.org/abs/2608.07616) ↔ [`2501.16182`](https://arxiv.org/abs/2501.16182) | HSMLA labels a **28.3M-param** row (`82.0%`, Swin-T) as **Swin-B** (`88M`, `83.5%`) | **99.4%** |
-| `citation_telephone` | [`2312.00752`](https://arxiv.org/abs/2312.00752) ↔ [`2402.01771`](https://arxiv.org/abs/2402.01771) | Mamba makes **$\Delta, B, C$** selective; later paper claims **$A, B, C$** are selective | **99.1%** |
-| `baseline_drift` | [`2111.00396`](https://arxiv.org/abs/2111.00396) ↔ [`2406.08128`](https://arxiv.org/abs/2406.08128) | CHELA's **DSS** row in LRA contains **S4's updated scores** (`59.60, 86.82, 90.90...`) | **98.0%** |
-| `baseline_drift` | [`2505.03005`](https://arxiv.org/abs/2505.03005) ↔ [`2608.28444`](https://arxiv.org/abs/2608.28444) | Same **LoLCATs (40M)** label reported as **-28.8** vs **97.5** under incompatible recovery definitions | **96.1%** |
+| Category | Class | Paper Pair | Verified Discrepancy | Snap 1.3 |
+|---|---|---|---|---:|
+| `metric_aliasing` | Comparability | [`2608.28444`](https://arxiv.org/abs/2608.28444) ↔ [`2510.05901`](https://arxiv.org/abs/2510.05901) | Both report "MMLU" recovery/accuracy, but one evaluates **5-shot** and the other **zero-shot** | **99.9%** |
+| `citation_telephone` | Factual Error | [`2312.06635`](https://arxiv.org/abs/2312.06635) ↔ [`2404.02882`](https://arxiv.org/abs/2404.02882) | GLA states **data-dependent gating**; LASP cites GLA as **data-independent gating** | **99.8%** |
+| `buried_contradiction` | Comparability | [`2006.16236`](https://arxiv.org/abs/2006.16236) ↔ [`2009.14794`](https://arxiv.org/abs/2009.14794) | Linear Transformer reports smooth convergence; Performer reports **all 3 seeds exploded** | **99.8%** |
+| `incompatible_baseline` | Factual Error | [`2608.07616`](https://arxiv.org/abs/2608.07616) ↔ [`2501.16182`](https://arxiv.org/abs/2501.16182) | HSMLA labels a **28.3M-param** row (`82.0%`, Swin-T) as **Swin-B** (`88M`, `83.5%`) | **99.4%** |
+| `citation_telephone` | Factual Error | [`2312.00752`](https://arxiv.org/abs/2312.00752) ↔ [`2402.01771`](https://arxiv.org/abs/2402.01771) | Mamba makes **$\Delta, B, C$** selective; later paper claims **$A, B, C$** are linearly input-dependent | **99.1%** |
+| `baseline_drift` | Factual Error | [`2111.00396`](https://arxiv.org/abs/2111.00396) ↔ [`2406.08128`](https://arxiv.org/abs/2406.08128) | CHELA's **DSS** row in LRA contains **S4's updated scores** (`59.60, 86.82, 90.90...`) | **98.0%** |
+| `baseline_drift` | Comparability | [`2505.03005`](https://arxiv.org/abs/2505.03005) ↔ [`2608.28444`](https://arxiv.org/abs/2608.28444) | Same **LoLCATs (40M)** label reported as **-28.8** vs **97.5** under incompatible recovery definitions | **96.1%** |
 
 *(All 11 verified certificates, including 1 honestly flagged `[LOW CONFIDENCE]` at `53.4%`, are inspectable in [`results/80-papers/LINEAGE.md`](results/80-papers/LINEAGE.md) and [`docs/index.html`](docs/index.html).)*
 
