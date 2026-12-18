@@ -2,7 +2,7 @@
 /**
  * Builds docs/index.html (academic monograph / peer-review proof site)
  * with Interactive 3-Way Lineage Fault-Line Graph, Side-by-Side LaTeX Diffs,
- * 3-Track Evidence (3-Way Ablation, Anti-Memorization Proof, 4M-Context Scale),
+ * 4-Track Evidence (3-Way Ablation, 2026 Preprints & Linter, 4M-Context Scale, Whole-Corpus Empirical Census),
  * Live Pre-Submission Linter (lineage check), and 1-Click Erratum/OpenReview Export.
  */
 import fs from 'node:fs';
@@ -36,6 +36,26 @@ const checkUnseen = readJsonOpt(path.join(dir80, 'check-2612.25687', 'check_resu
 const findings160 = readJsonOpt('results/160-papers/findings.json');
 const usage160 = readJsonOpt('results/160-papers/conflicts_usage.json');
 const snap160 = readJsonOpt('results/160-papers/snap_usage.json');
+const countHay80 = readJsonOpt(path.join(dir80, 'count-hay.json'));
+const countHay160 = readJsonOpt('results/160-papers/count-hay.json');
+
+const leanCount = (j) => (j ? { meta: j.meta, usage: j.usage, scores: j.scores } : null);
+const cacheHitPctOf = (u) => {
+  if (!u || !u.prompt_tokens) return 'n/a';
+  const cached = u.prompt_tokens_details?.cached_tokens || 0;
+  return cached > 0 ? ((cached / u.prompt_tokens) * 100).toFixed(2) + '%' : '0.0%';
+};
+const cacheHit80 = cacheHitPctOf(countHay80?.usage);
+const tok80M = countHay80 ? (countHay80.usage.prompt_tokens / 1e6).toFixed(2) : '1.91';
+const tok160M = countHay160 ? (countHay160.usage.prompt_tokens / 1e6).toFixed(2) : '3.71';
+const ledgerProven = ledger.filter((l) => l.status === 'proven').length;
+const ledgerDemoted = ledger.filter((l) => l.status === 'unproven').length;
+const ledgerAbsent = ledger.filter((l) => l.status === 'absent').length;
+const primaryTokM = ((conflictsUsage.prompt_tokens || 0) / 1e6).toFixed(2) + 'M tok';
+const snapAvgPct = ((snapUsage.avgConflictConf || 0) * 100).toFixed(1) + '%';
+const conflictCount = (findings.conflicts || []).length;
+const flagshipTotal = ablationAgentic?.flagship_total || 10;
+const flagshipLine = ((snapUsage.conflictsHighConf ?? 0) + '/' + flagshipTotal) + ' vs ' + (ablationAgentic ? (ablationAgentic.flagship_recalled + '/' + ablationAgentic.flagship_total) : '2/10') + ' / 0/' + flagshipTotal;
 
 const payload = {
   findings,
@@ -48,12 +68,15 @@ const payload = {
   ablation,
   ablationAgentic,
   checks: { lasp: checkLasp, unseen: checkUnseen },
+  countHay: { p80: leanCount(countHay80), p160: leanCount(countHay160) },
   scale160: findings160 && usage160 ? {
     papers: (findings160.tombstones || []).length || 160,
+    populated_papers: (findings160.tombstones || []).filter((t) => Object.values(t.fields || {}).some((v) => v && v.verified === true)).length,
     prompt_tokens: usage160.prompt_tokens,
     completion_tokens: usage160.completion_tokens,
     total_tokens: usage160.total_tokens,
     reasoning_tokens: usage160.completion_tokens_details?.reasoning_tokens || 0,
+    cached_tokens: usage160.prompt_tokens_details?.cached_tokens || 0,
     conflicts: findings160.conflicts || [],
     snap: snap160,
   } : null,
@@ -65,7 +88,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lineage: Whole-Corpus arXiv LaTeX Forensics &amp; Pre-Submission Linter</title>
-<meta name="description" content="Interactive scientific forensics monograph: whole-corpus arXiv LaTeX auditing up to 3.72M tokens on SubQ Savant 1.4, calibrated with SubQ Snap 1.3, verified via 3-way RAG ablation and anti-memorization proofs.">
+<meta name="description" content="Interactive scientific forensics monograph: whole-corpus arXiv LaTeX auditing up to 3.72M tokens on SubQ Savant 1.4, calibrated with SubQ Snap 1.3, verified via a 4-track empirical proof (3-way RAG ablation, 2026 preprints and pre-submission linter, 4M-context scale, and whole-corpus empirical census).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
@@ -198,13 +221,16 @@ const html = `<!doctype html>
   tbody tr.clickable:hover { background: var(--indigo-soft); }
   .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
-  .track-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0 22px; }
+  .track-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 22px; }
   .track-card { background: var(--surface); border: 1px solid var(--rule-strong); border-top: 3px solid var(--indigo); padding: 16px 18px; }
   .track-card.t2 { border-top-color: var(--vermilion); }
   .track-card.t3 { border-top-color: var(--emerald); }
+  .track-card.t4 { border-top-color: var(--ochre); }
   .track-tag { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; }
   .track-big { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--ink); margin: 4px 0 6px; line-height: 1.15; }
   .track-desc { font-size: 13px; color: var(--ink-2); margin: 0; }
+  .callout { background: var(--surface-tint); border: 1px solid var(--rule); border-left: 3px solid var(--indigo); padding: 12px 15px; margin: 0 0 22px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+  .callout strong { color: var(--ink); }
 
   .check-shell { background: var(--surface); border: 1px solid var(--rule-strong); }
   .check-tabs { display: flex; border-bottom: 1px solid var(--rule); background: var(--surface-tint); }
@@ -271,7 +297,7 @@ const html = `<!doctype html>
     .rail .rail-block:nth-child(2) .rail-label { grid-column: 1 / -1; }
     .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
     .toc a { padding: 5px 0 5px 8px; font-size: 12px; line-height: 1.35; }
-    .rail-stat { font-size: 11px; padding: 2px 0; }
+    .rail-stat { flex-direction: column; align-items: flex-start; gap: 1px; font-size: 11px; padding: 3px 0; }
     .rail-stat b { white-space: nowrap; }
     .article, .drawer, footer { overflow-wrap: anywhere; }
     .article { max-width: 100%; }
@@ -320,6 +346,7 @@ const html = `<!doctype html>
     .track-grid { grid-template-columns: 1fr; gap: 12px; }
     .track-card { padding: 14px 15px; }
     .track-big { font-size: 22px; }
+    .callout { padding: 11px 12px; font-size: 13px; overflow-wrap: anywhere; }
     .figure { padding: 14px; }
     .tbl-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .tbl-wrap table { min-width: 640px; }
@@ -380,7 +407,7 @@ const html = `<!doctype html>
     <div class="journal-title">Lineage &middot; Scientific Forensics Monograph</div>
     <div class="journal-meta">
       <span>SubQ Savant 1.4 (4M Context + Prompt Cache) &amp; Snap 1.3</span>
-      <span>Tracks I&ndash;III Verified &middot; 80 &amp; 160-Paper Real arXiv Corpora</span>
+      <span>Tracks I&ndash;IV Verified &middot; 80 &amp; 160-Paper Real arXiv Corpora</span>
       <a class="repo-link" href="https://github.com/Alvinagustus/lineage-audit" target="_blank" rel="noopener">github.com/Alvinagustus/lineage-audit</a>
     </div>
   </div>
@@ -392,9 +419,9 @@ const html = `<!doctype html>
       <div class="rail-label">CONTENTS</div>
       <ul class="toc">
         <li><a href="#fault-graph" class="active">Fault-Line Graph &amp; Diffs</a></li>
-        <li><a href="#three-tracks">1. Three-Track Proof</a></li>
+        <li><a href="#four-tracks">1. Four-Track Proof</a></li>
         <li><a href="#pre-submit">2. Pre-Submission Linter</a></li>
-        <li><a href="#certificates">3. 11 Conflict Certificates</a></li>
+        <li><a href="#certificates">3. ${conflictCount} Conflict Certificates</a></li>
         <li><a href="#readiness">4. 80-Paper Readiness</a></li>
         <li><a href="#coverage">5. Benchmark Coverage</a></li>
         <li><a href="#telemetry">6. Raw Proof &amp; Live Snap</a></li>
@@ -402,11 +429,12 @@ const html = `<!doctype html>
     </div>
     <div class="rail-block">
       <div class="rail-label">CORPUS TELEMETRY</div>
-      <div class="rail-stat"><span>Primary Pass</span><b>1.92M tok</b></div>
+      <div class="rail-stat"><span>Primary Pass</span><b>${primaryTokM}</b></div>
       <div class="rail-stat"><span>4M Scale Track</span><b class="green" id="rail-scale">3.72M tok</b></div>
-      <div class="rail-stat"><span>Verbatim Quotes</span><b>434 proven</b></div>
-      <div class="rail-stat"><span>Snap 1.3 Avg</span><b class="green">92.3%</b></div>
-      <div class="rail-stat"><span>Flagship vs RAG</span><b class="crimson">10/10 vs 2/10 / 0/10</b></div>
+      <div class="rail-stat"><span>Warm Cache Hit</span><b class="green" id="rail-cache">${cacheHit80}</b></div>
+      <div class="rail-stat"><span>Verbatim Quotes</span><b>${ledgerProven} proven</b></div>
+      <div class="rail-stat"><span>Snap 1.3 Avg</span><b class="green">${snapAvgPct}</b></div>
+      <div class="rail-stat"><span>Flagship vs RAG</span><b class="crimson">${flagshipLine}</b></div>
     </div>
     <div class="rail-block">
       <div class="rail-label">CLI QUICKSTART</div>
@@ -459,16 +487,16 @@ const html = `<!doctype html>
       <div class="inspector" id="diff-inspector"></div>
     </div>
 
-    <section id="three-tracks">
-      <h2><span class="sec-num">01</span>Three-Track Empirical Proof</h2>
+    <section id="four-tracks">
+      <h2><span class="sec-num">01</span>Four-Track Empirical Proof</h2>
       <p class="lead">
-        To prove that whole-corpus context is strictly necessary, not a lucky artifact of BM25 chunking or pretraining memorization, we evaluate Lineage across three independent tracks on real arXiv LaTeX sources.
+        To prove that whole-corpus context is strictly necessary, not a lucky artifact of BM25 chunking or pretraining memorization, we evaluate Lineage across four independent tracks on real arXiv LaTeX sources.
       </p>
 
       <div class="track-grid" id="track-cards"></div>
 
       <h3>Track 1: Controlled 3-Way Ablation (Same 80 Papers, Same Savant 1.4 Model)</h3>
-      <div class="tbl-wrap" style="margin-bottom:22px;">
+      <div class="tbl-wrap" style="margin-bottom:14px;">
         <table>
           <thead>
             <tr>
@@ -484,15 +512,22 @@ const html = `<!doctype html>
           <tbody id="ablation-3way-body"></tbody>
         </table>
       </div>
+      <div class="callout" id="track1-discovery-callout"></div>
 
       <h3>Track 2: 2026 arXiv Preprints &amp; Pre-Submission Validation (<code>lineage check</code>)</h3>
       <p class="lead" style="margin-bottom:12px;">
-        Verified on real 2026 arXiv preprints and live pre-submission linting, combining high recall on real errors with 0 false positives on the unseen Dec 16, 2026 preprint (2612.25687, n=2 live checks).
+        Verified on real 2026 arXiv preprints and live pre-submission linting, combining high recall on real errors with 0 false positives on the unseen Dec 16, 2026 preprint (2612.25687; n=2 total live check runs).
       </p>
       <div id="perturb-panel"></div>
 
       <h3>Track 3: 4M-Context Stress Track (160 Real Papers, 3.72M Prompt Tokens)</h3>
       <div id="scale160-panel"></div>
+
+      <h3>Track 4: Whole-Corpus Empirical Census (${tok80M}M vs. ${tok160M}M Tokens)</h3>
+      <p class="lead" style="margin-bottom:12px;">
+        Mapping Savant 1.4's sparse-attention boundary beyond per-paper extraction and cross-paper synthesis, we ran an identical deterministic-ground-truth counting census (<code>LINEAGE_EFFORT=high</code>) across our real 80-paper and 160-paper LaTeX corpora, scoring per-paper Precision/Recall/F1 and raw occurrence counts against exact regex ground truth on the exact packed text.
+      </p>
+      <div id="census-panel"></div>
     </section>
 
     <section id="pre-submit">
@@ -516,9 +551,9 @@ const html = `<!doctype html>
     </section>
 
     <section id="certificates">
-      <h2><span class="sec-num">03</span>Verified Conflict Certificates (11 Whole-Corpus Findings)</h2>
+      <h2><span class="sec-num">03</span>Verified Conflict Certificates (${conflictCount} Whole-Corpus Findings)</h2>
       <p class="lead">
-        Every certificate below passed exact substring verification on both raw <code>.tex</code> files and was scored by SubQ Snap 1.3. Use the one-click buttons to export a formatted arXiv Erratum or OpenReview comment.
+        Every certificate below passed exact substring verification on both raw <code>.tex</code> files and was scored by SubQ Snap 1.3. The <span id="cert-class-summary"></span>. Use the one-click buttons to export a formatted arXiv Erratum or OpenReview comment.
       </p>
       <div class="toolbar" id="cat-filters"></div>
       <div class="cert-list" id="cert-list"></div>
@@ -567,9 +602,27 @@ const html = `<!doctype html>
     </section>
 
     <section id="telemetry">
-      <h2><span class="sec-num">06</span>Raw Telemetry, 568-Row Ledger &amp; Live BYOK Snap 1.3</h2>
+      <h2><span class="sec-num">06</span>Raw Telemetry, Prompt-Cache Economics &amp; Live BYOK Snap 1.3</h2>
       <p class="lead">
         Inspect the raw API usage files from our live SubQ runs, or enter your own <code>SUBQ_API_KEY</code> in the browser (never stored or sent anywhere except <code>api.subq.ai</code>) to re-score any certificate live on SubQ Snap 1.3.
+      </p>
+      <h3>Empirical Cost &amp; Prompt-Cache Economics</h3>
+      <div class="tbl-wrap" style="margin-bottom:8px;">
+        <table>
+          <thead>
+            <tr>
+              <th style="white-space:normal;">Run (Source JSON)</th>
+              <th class="num" style="white-space:normal;">Prompt Tokens</th>
+              <th class="num" style="white-space:normal;">Cache Hit %</th>
+              <th class="num" style="white-space:normal;">Output Tokens (Reasoning)</th>
+              <th class="num" style="white-space:normal;">Est. Cost (USD)*</th>
+            </tr>
+          </thead>
+          <tbody id="cost-cache-body"></tbody>
+        </table>
+      </div>
+      <p style="font-family:var(--mono);font-size:11.5px;color:var(--ink-muted);line-height:1.5;margin:0 0 18px;">
+        *Estimated from published SubQ Savant 1.4 rates: $0.10/1M cold input, $0.01/1M cached input, $0.50/1M output (reasoning bills as output). Wall-clock duration is omitted because it is not recorded in the committed <code>*_usage.json</code> artifacts.
       </p>
       <div class="byok-box" style="margin-bottom:18px;">
         <div style="font-family:var(--mono);font-size:12px;font-weight:600;margin-bottom:10px;color:var(--indigo);">LIVE BYOK VERIFICATION &middot; POST https://api.subq.ai/v1/systemone (subq-snap-1.3)</div>
@@ -582,11 +635,11 @@ const html = `<!doctype html>
       </div>
 
       <details>
-        <summary>Raw SubQ Usage JSON (80-Paper Pass + 160-Paper 3.72M Pass + Snap 1.3)</summary>
+        <summary>Raw SubQ Usage JSON (80-Paper Pass + 80p Warm-Cached Census (${cacheHit80} Cache Hit) + 160-Paper 3.72M Pass + Snap 1.3)</summary>
         <pre class="json" id="raw-usage-json"></pre>
       </details>
       <details>
-        <summary>Full 568-Row Mechanical Verification Ledger (434 proven, 29 demoted, 105 absent)</summary>
+        <summary>Full ${ledger.length}-Row Mechanical Verification Ledger (${ledgerProven} proven, ${ledgerDemoted} demoted, ${ledgerAbsent} absent)</summary>
         <div class="tbl-wrap" style="margin-top:10px;max-height:380px;overflow:auto;">
           <table>
             <thead><tr><th>Paper</th><th>Field</th><th>Status</th><th>Quote / Reason</th></tr></thead>
@@ -619,9 +672,39 @@ const html = `<!doctype html>
 <script>
 const DATA = ${safeJson(payload)};
 
-const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const pct = (n) => typeof n === 'number' ? (n * 100).toFixed(1) + '%' : 'n/a';
 const fmtNum = (n) => typeof n === 'number' ? n.toLocaleString('en-US') : 'n/a';
+const cachePct = (u) => {
+  if (!u || !u.prompt_tokens) return 'n/a';
+  const cached = (u.prompt_tokens_details && u.prompt_tokens_details.cached_tokens) || 0;
+  return cached > 0 ? ((cached / u.prompt_tokens) * 100).toFixed(2) + '%' : '0.0%';
+};
+const costOf = (u) => {
+  if (!u) return null;
+  const cached = (u.prompt_tokens_details && u.prompt_tokens_details.cached_tokens) || 0;
+  const uncached = Math.max(0, u.prompt_tokens - cached);
+  return (uncached * 0.10 / 1e6) + (cached * 0.01 / 1e6) + ((u.completion_tokens || 0) * 0.50 / 1e6);
+};
+const fmtCost = (v) => v == null ? 'n/a' : '$' + (v < 0.1 ? v.toFixed(3) : v.toFixed(2));
+const CERT_CLASSES = {
+  '2312.06635|2404.02882': 'Factual Error',
+  '2501.16182|2608.07616': 'Factual Error',
+  '2312.00752|2402.01771': 'Factual Error',
+  '2111.00396|2406.08128': 'Factual Error',
+  '2510.05901|2608.28444': 'Comparability',
+  '2006.16236|2009.14794': 'Comparability',
+  '2505.03005|2608.28444': 'Comparability',
+};
+function certClass(c) {
+  const key = [c.paperA?.id, c.paperB?.id].filter(Boolean).sort().join('|');
+  return CERT_CLASSES[key] || null;
+}
+function certClassPill(c) {
+  const cc = certClass(c);
+  if (!cc) return '';
+  return '<span class="pill ' + (cc === 'Factual Error' ? 'low' : 'indigo') + '">' + esc(cc) + '</span>';
+}
 const arxivLink = (id) => \`https://arxiv.org/abs/\${encodeURIComponent(id)}\`;
 
 const DIFF_HIGHLIGHTS = [
@@ -837,6 +920,7 @@ function renderInspector() {
       <div class="insp-tabs">\${tabsHtml}</div>
       <div class="btn-row">
         <span class="pill crimson">\${esc(c.type)}</span>
+        \${certClassPill(c)}
         <span class="pill \${high ? 'high' : 'low'}">Snap 1.3: \${pct(c.snap_confidence)}</span>
       </div>
     </div>
@@ -891,29 +975,93 @@ document.querySelectorAll('.arm-btn').forEach((btn) => {
 renderGraph();
 renderInspector();
 
+const railCacheEl = document.getElementById('rail-cache');
+if (railCacheEl && DATA.countHay?.p80?.usage) railCacheEl.textContent = cachePct(DATA.countHay.p80.usage);
+
 const s160 = DATA.scale160;
 if (s160) document.getElementById('rail-scale').textContent = (s160.prompt_tokens / 1e6).toFixed(2) + 'M tok';
 
-document.getElementById('track-cards').innerHTML = \`
-  <div class="track-card">
-    <div class="track-tag">Track 1 &middot; 3-Way Ablation</div>
-    <div class="track-big">10/10 vs 2/10 vs 0/10</div>
-    <p class="track-desc">80 real arXiv papers (1.92M tok). Whole-corpus Savant 1.4 finds 11 verified conflicts (10 high-conf, avg 92.3% Snap); Agentic RAG recalls 2/10, BM25 RAG 0/10.</p>
-  </div>
-  <div class="track-card t2">
-    <div class="track-tag">Track 2 &middot; 2026 Preprints &amp; Linter</div>
-    <div class="track-big">99.9% Catch &middot; 0 FP</div>
-    <p class="track-desc">Held-out LASP (2404.02882) caught pre-submission at 99.9% Snap; unseen Dec 16, 2026 preprint (2612.25687) passed with 0 false positives; Aug 2026 catches verified at 99.4%&ndash;99.9%.</p>
-  </div>
-  <div class="track-card t3">
-    <div class="track-tag">Track 3 &middot; 4M-Context Scale</div>
-    <div class="track-big">\${s160 ? (s160.prompt_tokens / 1e6).toFixed(2) + 'M tok' : '3.72M tok'}</div>
-    <p class="track-desc">\${s160 ? \`\${s160.papers} real arXiv papers (\${fmtNum(s160.total_tokens)} total tokens = 94.9% of Savant 1.4's 4M window, 12,720 pairs) in one single pass.\` : '160 real arXiv papers packed to 94.9% of Savant 1.4 4M window.'}</p>
-  </div>
-\`;
+(function renderTrackCards() {
+  const ag = DATA.ablationAgentic;
+  const highConf = (DATA.snapUsage && DATA.snapUsage.conflictsHighConf) || 0;
+  const avgConflict = pct(DATA.snapUsage && DATA.snapUsage.avgConflictConf);
+  const papers80 = (DATA.findings.tombstones || []).length || 80;
+  const tok80Ab = DATA.conflictsUsage ? (DATA.conflictsUsage.prompt_tokens / 1e6).toFixed(2) : '1.92';
+  const agRec = ag ? (ag.flagship_recalled + '/' + ag.flagship_total) : '2/10';
+  const laspPct = pct(DATA.checks && DATA.checks.lasp && DATA.checks.lasp.snap && DATA.checks.lasp.snap.avgConflictConf);
+  const unseenFp = DATA.checks && DATA.checks.unseen ? (DATA.checks.unseen.conflicts || []).length : 'n/a';
+  const augKeys = ['2510.05901|2608.28444', '2501.16182|2608.07616'];
+  const augSnaps = conflicts.filter(function (c) {
+    const key = [c.paperA && c.paperA.id, c.paperB && c.paperB.id].filter(Boolean).sort().join('|');
+    return augKeys.indexOf(key) !== -1;
+  }).map(function (c) { return c.snap_confidence; }).filter(function (v) { return typeof v === 'number'; });
+  const augRange = augSnaps.length ? pct(Math.min.apply(null, augSnaps)) + '&ndash;' + pct(Math.max.apply(null, augSnaps)) : '99.4%&ndash;99.9%';
+  const pop = s160 ? s160.populated_papers : 0;
+  const papers160 = s160 ? s160.papers : 160;
+  const popPct = papers160 ? Math.round((pop / papers160) * 100) : 50;
+  const totalPct4 = s160 ? ((s160.total_tokens / 4e6) * 100).toFixed(1) : '94.9';
+  const pairs160 = papers160 ? (papers160 * (papers160 - 1) / 2).toLocaleString('en-US') : '12,720';
+  const ch80 = DATA.countHay && DATA.countHay.p80;
+  const ch160 = DATA.countHay && DATA.countHay.p160;
+  const f1a = ch80 && ch80.scores && ch80.scores.summary ? ch80.scores.summary.macro_doc_f1 : null;
+  const f1b = ch160 && ch160.scores && ch160.scores.summary ? ch160.scores.summary.macro_doc_f1 : null;
+  const big4 = (typeof f1a === 'number' && typeof f1b === 'number') ? (f1a * 100).toFixed(1) + '% &rarr; ' + (f1b * 100).toFixed(1) + '% F1' : '68.9% &rarr; 7.7% F1';
+  const sw = ch80 && ch80.scores && ch80.scores.tasks ? ch80.scores.tasks.swiglu_occurrences : null;
+  const tok80c = ch80 ? (ch80.usage.prompt_tokens / 1e6).toFixed(2) : '1.91';
+  const tok160c = ch160 ? (ch160.usage.prompt_tokens / 1e6).toFixed(2) : '3.71';
+  const effort = (ch80 && ch80.meta && ch80.meta.reasoning_effort) || 'high';
+  const swDesc = sw ? 'SwiGLU aggregate count looks close (' + sw.model_total_occurrences + ' vs ' + sw.gt_total_occurrences + ', ' + pct(sw.occurrence_accuracy) + ') yet masks ' + (sw.false_positives || []).length + ' phantom papers (' + pct(sw.precision) + ' P).' : '';
+  const track3Desc = s160
+    ? papers160 + " real arXiv papers (" + fmtNum(s160.total_tokens) + " total tokens = " + totalPct4 + "% of Savant 1.4's 4M window, " + pairs160 + " pairs) in one single pass; " + pop + '/' + papers160 + ' populated tombstones (' + popPct + '% paper-level recall).'
+    : '160 real arXiv papers packed to 94.9% of Savant 1.4 4M window.';
+  document.getElementById('track-cards').innerHTML = [
+    '<div class="track-card">',
+      '<div class="track-tag">Track 1 &middot; 3-Way Ablation</div>',
+      '<div class="track-big">' + highConf + '/10 vs ' + agRec + ' vs 0/10</div>',
+      '<p class="track-desc">' + papers80 + ' real arXiv papers (' + tok80Ab + 'M tok). Whole-corpus Savant 1.4 finds ' + conflicts.length + ' verified conflicts (' + highConf + ' high-conf, avg ' + avgConflict + ' Snap); Agentic RAG recalls ' + agRec + ', BM25 RAG 0/10.</p>',
+    '</div>',
+    '<div class="track-card t2">',
+      '<div class="track-tag">Track 2 &middot; 2026 Preprints &amp; Linter</div>',
+      '<div class="track-big">' + laspPct + ' Catch &middot; ' + unseenFp + ' FP</div>',
+      '<p class="track-desc">Held-out LASP (2404.02882) caught pre-submission at ' + laspPct + ' Snap; unseen Dec 16, 2026 preprint (2612.25687) passed with ' + unseenFp + ' false positives; Aug 2026 catches verified at ' + augRange + '.</p>',
+    '</div>',
+    '<div class="track-card t3">',
+      '<div class="track-tag">Track 3 &middot; 4M-Context Scale</div>',
+      '<div class="track-big">' + (s160 ? (s160.prompt_tokens / 1e6).toFixed(2) + 'M tok' : '3.72M tok') + '</div>',
+      '<p class="track-desc">' + track3Desc + '</p>',
+    '</div>',
+    '<div class="track-card t4">',
+      '<div class="track-tag">Track 4 &middot; Whole-Corpus Census</div>',
+      '<div class="track-big">' + big4 + '</div>',
+      '<p class="track-desc">Real arXiv LaTeX exact regex ground truth at ' + tok80c + 'M vs ' + tok160c + 'M tok (' + esc(effort) + ' effort). ' + swDesc + '</p>',
+    '</div>',
+  ].join('');
+})();
 
 const ag = DATA.ablationAgentic;
 const bm = DATA.ablation?.rag_arm;
+const papers80 = (DATA.findings.tombstones || []).length || 80;
+(function renderTrack1Callout() {
+  const a = DATA.ablationAgentic;
+  const agConflicts = (a && a.conflicts) || [];
+  const pairKey = (c) => [c.paperA?.id, c.paperB?.id].filter(Boolean).sort().join('|');
+  const flagshipSet = new Set(conflicts.filter((c) => (c.snap_confidence ?? 0) >= 0.75).map(pairKey));
+  const agMatches = agConflicts.filter((c) => flagshipSet.has(pairKey(c)));
+  const highConf = (a && a.snap_high_conf) || 0;
+  const agTotal = (a && a.flagship_total) || 0;
+  const agFlagshipHigh = agMatches.filter((c) => (c.snap_confidence ?? 0) >= 0.75).length;
+  const general = Math.max(0, highConf - agFlagshipHigh);
+  const agFlagshipLow = agMatches.filter((c) => (c.snap_confidence ?? 0) < 0.75);
+  const lowSnapText = agFlagshipLow.length ? pct(Math.min.apply(null, agFlagshipLow.map((c) => c.snap_confidence))) : 'n/a';
+  const refHigh = (DATA.snapUsage && DATA.snapUsage.conflictsHighConf) || 0;
+  const el = document.getElementById('track1-discovery-callout');
+  if (!el) return;
+  el.innerHTML = '<strong>Why RAG misses 80&ndash;100% of flagship catches (the discovery problem):</strong> '
+    + 'Flagship catches are defined as hard factual, numeric, or protocol discrepancies (mislabeled baselines, row-swapped tables, inverted gating definitions, and incompatible evaluation protocols) rather than general framing differences. '
+    + 'While Agentic 6-Query RAG surfaced ' + highConf + ' findings with Snap &ge; 75%, <strong>' + general + '</strong> were general setup/terminology differences (hybrid naming, tokenizer perplexity, MQAR state size, LongBench/RULER subsets, LoRA conversion details) and only <strong>' + agFlagshipHigh + '</strong> high-confidence finding ('
+    + agMatches.length + '/' + agTotal + ' pairs total, with the low-confidence match scoring ' + lowSnapText + ' Snap) matched a flagship error; you cannot write a search query for a table row-swap or citation inversion you do not know exists. '
+    + "The " + agTotal + "-pair reference set is the whole-corpus pass's " + refHigh + ' high-confidence (Snap &ge; 75%) verbatim-verified findings, measuring whether RAG recovers what whole-corpus sees; Track 4 provides an independent external deterministic ground-truth benchmark.';
+})();
 document.getElementById('ablation-3way-body').innerHTML = \`
   <tr>
     <td><strong>Whole-Corpus Savant 1.4</strong> (No Chunking, No RAG)</td>
@@ -936,7 +1084,7 @@ document.getElementById('ablation-3way-body').innerHTML = \`
   <tr>
     <td>BM25 Top-60 Chunked RAG (6 audit queries)</td>
     <td class="num">\${fmtNum(bm?.prompt_tokens)}</td>
-    <td class="num">\${bm?.papers_touched} / 80 (30%)</td>
+    <td class="num">\${bm?.papers_touched} / \${papers80} (\${Math.round((bm?.papers_touched || 0) / papers80 * 100)}%)</td>
     <td class="num">\${bm?.verified_conflicts}</td>
     <td class="num">\${bm?.snap_high_conf} / \${bm?.verified_conflicts}</td>
     <td class="num">\${pct(bm?.snap_avg_conf)}</td>
@@ -960,23 +1108,159 @@ document.getElementById('perturb-panel').innerHTML = \`
 
 const scaleEl = document.getElementById('scale160-panel');
 if (s160) {
-  scaleEl.innerHTML = \`
-    <div class="figure">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-        <strong>Single-Pass 160-Paper Whole-Corpus Stress Run</strong>
-        <span class="pill high">\${fmtNum(s160.prompt_tokens)} prompt + \${fmtNum(s160.completion_tokens)} completion = \${fmtNum(s160.total_tokens)} total (94.9% of 4M)</span>
-      </div>
-      <p style="margin:0 0 12px;color:var(--ink-2);font-size:13.5px;">
-        Scales all-pairs coverage from 3,160 pairs (80 papers) to <strong>12,720 pairs (160 real arXiv papers)</strong> in one HTTP 200 SSE stream, strictly impossible on 1M/2M models. Surfaced \${s160.conflicts.length} verified conflicts including two brand-new 99.7%&ndash;99.8% Snap-verified catches:
-      </p>
-      <ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--ink);">
-        \${s160.conflicts.slice(0, 4).map((c) => \`<li style="margin-bottom:6px;"><code>\${esc(c.type)}</code> (<b>\${esc(c.paperA?.id)} &harr; \${esc(c.paperB?.id)}</b>): \${esc(c.why)}</li>\`).join('')}
-      </ul>
-    </div>
-  \`;
+  const snap160 = s160.snap || {};
+  const pop = s160.populated_papers || 0;
+  const emptyPop = Math.max(0, s160.papers - pop);
+  const popPct = s160.papers ? Math.round((pop / s160.papers) * 100) : 0;
+  const totalPct4 = ((s160.total_tokens / 4e6) * 100).toFixed(1);
+  const papers80 = (DATA.findings.tombstones || []).length || 80;
+  const pairs80 = (papers80 * (papers80 - 1) / 2).toLocaleString('en-US');
+  const pairs160 = (s160.papers * (s160.papers - 1) / 2).toLocaleString('en-US');
+  const conflictSnaps = (s160.conflicts || []).map(function (c) { return c.snap_confidence; }).filter(function (v) { return typeof v === 'number'; });
+  const rangeText = conflictSnaps.length ? pct(Math.min.apply(null, conflictSnaps)) + '&ndash;' + pct(Math.max.apply(null, conflictSnaps)) : 'n/a';
+  const conflictItems = (s160.conflicts || []).slice(0, 4).map(function (c) {
+    return '<li style="margin-bottom:6px;"><code>' + esc(c.type) + '</code> (<b>' + esc(c.paperA && c.paperA.id) + ' &harr; ' + esc(c.paperB && c.paperB.id) + '</b>): ' + esc(c.why) + '</li>';
+  }).join('');
+  scaleEl.innerHTML = [
+    '<div class="figure">',
+      '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">',
+        '<strong>Single-Pass 160-Paper Whole-Corpus Stress Run</strong>',
+        '<span class="pill high">' + fmtNum(s160.prompt_tokens) + ' prompt + ' + fmtNum(s160.completion_tokens) + ' completion = ' + fmtNum(s160.total_tokens) + ' total (' + totalPct4 + '% of 4M)</span>',
+      '</div>',
+      '<p style="margin:0 0 12px;color:var(--ink-2);font-size:13.5px;">',
+        'Scales all-pairs coverage from ' + pairs80 + ' pairs (80 papers) to <strong>' + pairs160 + ' pairs (160 real arXiv papers)</strong> in one HTTP 200 SSE stream, strictly impossible on 1M/2M models. Surfaced ' + (s160.conflicts || []).length + ' verified conflicts spanning ' + rangeText + ' Snap 1.3 confidence:',
+      '</p>',
+      '<ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--ink);">' + conflictItems + '</ul>',
+      '<div class="callout" style="margin:12px 0 0;">',
+        'At this scale: <strong>' + pop + '/' + s160.papers + ' populated tombstones</strong> (' + emptyPop + '/' + s160.papers + ' empty tombstones, ' + popPct + '% paper-level recall), <strong>' + (snap160.fieldsHighConf ?? 0) + '/' + (snap160.fieldsChecked ?? 0) + ' verified readiness fields</strong> at ' + pct(snap160.avgFieldConf) + ' Snap 1.3, and <strong>' + (snap160.conflictsHighConf ?? 0) + '/' + (snap160.conflictsChecked ?? 0) + ' cross-paper conflicts</strong> at ' + pct(snap160.avgConflictConf) + ' avg Snap 1.3.',
+      '</div>',
+    '</div>',
+  ].join('');
 } else {
   scaleEl.innerHTML = '';
 }
+
+(function renderCensusPanel() {
+  const p80 = DATA.countHay && DATA.countHay.p80;
+  const p160 = DATA.countHay && DATA.countHay.p160;
+  const el = document.getElementById('census-panel');
+  if (!el) return;
+  if (!p80 || !p160) { el.innerHTML = ''; return; }
+  const taskDefs = [
+    ['wikitext103', 'WikiText-103', 'doc freq'],
+    ['long_range_arena', 'Long Range Arena', 'spelled-out, no LRA'],
+    ['flash_attention', 'FlashAttention', 'doc freq'],
+    ['niah', 'NIAH / Needle-in-a-Haystack', 'doc freq'],
+  ];
+  function docCell(t) {
+    const fp = (t.false_positives || []).length;
+    const fn = (t.false_negatives || []).length;
+    const delta = t.count_delta;
+    const reported = t.model_reported_count !== undefined && t.model_reported_count !== t.model_unique_id_count
+      ? ' (self-reported ' + t.model_reported_count + ')'
+      : '';
+    return 'GT <b>' + t.gt_count + '</b> &middot; Model <b>' + t.model_unique_id_count + '</b>' + reported + ' (<b>' + t.true_positives + '</b> TP, <b>' + fp + '</b> FP, <b>' + fn + '</b> FN) &rarr; <b>' + pct(t.f1) + ' F1</b><br>P ' + pct(t.precision) + ' &middot; R ' + pct(t.recall) + ' &middot; &Delta; ' + (delta >= 0 ? '+' : '') + delta;
+  }
+  function termCell(t) {
+    const fp = (t.false_positives || []).length;
+    const fn = (t.false_negatives || []).length;
+    const delta = t.occurrence_delta;
+    return 'GT <b>' + t.gt_total_occurrences + '</b> occurrences &middot; Model <b>' + t.model_total_occurrences + '</b> (<b>' + pct(t.occurrence_accuracy) + '</b> count acc)<br>' + t.model_paper_count + '/' + t.gt_paper_count + ' papers (<b>' + t.true_positives + '</b> TP, <b>' + fp + '</b> FP, <b>' + fn + '</b> FN) &rarr; P ' + pct(t.precision) + ' &middot; R ' + pct(t.recall) + ' &middot; F1 ' + pct(t.f1) + ' &middot; &Delta; ' + (delta >= 0 ? '+' : '') + delta;
+  }
+  const rows = taskDefs.map(function (def) {
+    const t80 = p80.scores.tasks[def[0]];
+    const t160 = p160.scores.tasks[def[0]];
+    return '<tr>' +
+      '<td><strong>' + def[1] + '</strong><div style="font-family:var(--mono);font-size:11px;color:var(--ink-muted);">' + def[2] + '</div></td>' +
+      '<td>' + docCell(t80) + '</td>' +
+      '<td>' + docCell(t160) + '</td>' +
+      '</tr>';
+  }).join('');
+  const f80 = p80.scores.summary.macro_doc_f1;
+  const f160 = p160.scores.summary.macro_doc_f1;
+  const cliff = ((f160 - f80) * 100).toFixed(1);
+  const macroRow = '<tr>' +
+    '<td><strong>Macro Doc-Level Average (4 tasks)</strong></td>' +
+    '<td>P <b>' + pct(p80.scores.summary.macro_doc_precision) + '</b> &middot; R <b>' + pct(p80.scores.summary.macro_doc_recall) + '</b> &middot; F1 <b>' + pct(f80) + '</b></td>' +
+    '<td>P <b>' + pct(p160.scores.summary.macro_doc_precision) + '</b> &middot; R <b>' + pct(p160.scores.summary.macro_doc_recall) + '</b> &middot; F1 <b>' + pct(f160) + '</b> (' + cliff + ' pts cliff)</td>' +
+    '</tr>';
+  const sw80 = p80.scores.tasks.swiglu_occurrences;
+  const sw160 = p160.scores.tasks.swiglu_occurrences;
+  const termRow = '<tr>' +
+    '<td><strong>SwiGLU Total Occurrences</strong><div style="font-family:var(--mono);font-size:11px;color:var(--ink-muted);">term freq</div></td>' +
+    '<td>' + termCell(sw80) + '</td>' +
+    '<td>' + termCell(sw160) + '</td>' +
+    '</tr>';
+  const r80 = (p80.usage.completion_tokens_details && p80.usage.completion_tokens_details.reasoning_tokens) || 0;
+  const r160 = (p160.usage.completion_tokens_details && p160.usage.completion_tokens_details.reasoning_tokens) || 0;
+  const snap = (s160 && s160.snap) || {};
+  const pop = s160 ? s160.populated_papers : 0;
+  const papers = s160 ? s160.papers : 160;
+  const popPct = papers ? Math.round((pop / papers) * 100) : 0;
+  const empty = Math.max(0, papers - pop);
+  const tokLo = (p160.usage.prompt_tokens / 1e6).toFixed(2);
+  const tokHi = s160 ? (s160.prompt_tokens / 1e6).toFixed(2) : '3.72';
+  const pctLo = ((p160.usage.prompt_tokens / 4e6) * 100).toFixed(1);
+  const pctHi = s160 ? ((s160.prompt_tokens / 4e6) * 100).toFixed(1) : '92.9';
+  const pctTotal = s160 ? ((s160.total_tokens / 4e6) * 100).toFixed(1) : '94.9';
+  const p80M = (p80.usage.prompt_tokens / 1e6).toFixed(2);
+  const p160M = (p160.usage.prompt_tokens / 1e6).toFixed(2);
+  el.innerHTML = [
+    '<div class="tbl-wrap" style="margin-bottom:14px;">',
+      '<table style="font-size:12.5px;">',
+        '<thead><tr>',
+          '<th style="white-space:normal;">Counting Task (Exact Disk Ground Truth)</th>',
+          '<th style="white-space:normal;">80 Papers (<code>' + fmtNum(p80.usage.prompt_tokens) + '</code> tok &middot; <code>' + fmtNum(r80) + '</code> reasoning tok)</th>',
+          '<th style="white-space:normal;">160 Papers (<code>' + fmtNum(p160.usage.prompt_tokens) + '</code> tok &middot; <code>' + fmtNum(r160) + '</code> reasoning tok)</th>',
+        '</tr></thead>',
+        '<tbody>' + rows + macroRow + termRow + '</tbody>',
+      '</table>',
+    '</div>',
+    '<div class="callout">',
+      '<strong>Empirical takeaway:</strong> At <strong>' + tokLo + 'M&ndash;' + tokHi + 'M prompt tokens (' + pctLo + '%&ndash;' + pctHi + '% of 4M; up to ' + pctTotal + '% total with output)</strong>, Savant 1.4 maintains high precision on extracted claims (<strong>' + (snap.fieldsHighConf ?? 0) + '/' + (snap.fieldsChecked ?? 0) + '</strong> verified readiness fields at ' + pct(snap.avgFieldConf) + ' Snap 1.3 across <strong>' + pop + '/' + papers + '</strong> populated papers; <strong>' + (snap.conflictsHighConf ?? 0) + '/' + (snap.conflictsChecked ?? 0) + '</strong> cross-paper conflicts at ' + pct(snap.avgConflictConf) + ' Snap 1.3), whereas <strong>paper-level recall</strong> drops to <strong>' + popPct + '%</strong> (' + empty + '/' + papers + ' empty tombstones) and <strong>whole-corpus frequency counting</strong> drops sharply from <strong>' + pct(f80) + ' F1</strong> (' + p80M + 'M) to <strong>' + pct(f160) + ' F1</strong> (' + p160M + 'M), and even at ' + p80M + 'M, ' + "SwiGLU's" + ' seemingly strong aggregate count (<strong>' + sw80.model_total_occurrences + ' vs ' + sw80.gt_total_occurrences + ' = ' + pct(sw80.occurrence_accuracy) + '</strong>) masks <strong>' + (sw80.false_positives || []).length + '</strong> phantom false-positive papers (<strong>' + pct(sw80.precision) + ' precision</strong>). This directly motivates ' + "lineage-audit's" + ' architecture: use Savant 1.4 for whole-corpus cross-paper synthesis (where RAG fails) and lock every claim behind deterministic disk verification + Snap 1.3.',
+    '</div>',
+  ].join('');
+})();
+
+(function renderCostCache() {
+  const bodyEl = document.getElementById('cost-cache-body');
+  if (!bodyEl) return;
+  const s = DATA.scale160;
+  const runs = [
+    ['80-Paper Cold Pass', 'conflicts_usage.json', DATA.conflictsUsage],
+    ['80-Paper Warm-Cached Follow-up', 'count-hay.json', DATA.countHay && DATA.countHay.p80 ? DATA.countHay.p80.usage : null],
+    ['160-Paper 4M Stress Pass', 'conflicts_usage.json', s ? {
+      prompt_tokens: s.prompt_tokens,
+      completion_tokens: s.completion_tokens,
+      total_tokens: s.total_tokens,
+      prompt_tokens_details: { cached_tokens: s.cached_tokens || 0 },
+      completion_tokens_details: { reasoning_tokens: s.reasoning_tokens },
+    } : null],
+  ];
+  bodyEl.innerHTML = runs.map(function (r) {
+    const u = r[2];
+    const reasoning = u && u.completion_tokens_details ? (u.completion_tokens_details.reasoning_tokens || 0) : 0;
+    return '<tr>' +
+      '<td><strong>' + r[0] + '</strong> (<code>' + r[1] + '</code>)</td>' +
+      '<td class="num">' + (u ? fmtNum(u.prompt_tokens) : 'n/a') + '</td>' +
+      '<td class="num">' + (u ? cachePct(u) : 'n/a') + '</td>' +
+      '<td class="num">' + (u ? fmtNum(u.completion_tokens) + ' (' + fmtNum(reasoning) + ')' : 'n/a') + '</td>' +
+      '<td class="num"><strong>' + fmtCost(costOf(u)) + '</strong></td>' +
+      '</tr>';
+  }).join('');
+})();
+
+(function renderCertClassSummary() {
+  const counts = { fe: 0, comp: 0 };
+  conflicts.forEach(function (c) {
+    const cc = certClass(c);
+    if (cc === 'Factual Error') counts.fe++;
+    else if (cc === 'Comparability') counts.comp++;
+  });
+  const total = counts.fe + counts.comp;
+  const el = document.getElementById('cert-class-summary');
+  if (el) el.textContent = total + ' highlight pairs are tagged Factual Error (' + counts.fe + ') vs Comparability (' + counts.comp + ')';
+})();
 
 let activeCheck = 'lasp';
 function renderCheck() {
@@ -1059,6 +1343,7 @@ function renderCerts() {
           <span class="cert-id">#\${i + 1} &middot; <a href="\${arxivLink(c.paperA?.id)}" target="_blank">arXiv:\${esc(c.paperA?.id)}</a> &harr; <a href="\${arxivLink(c.paperB?.id)}" target="_blank">arXiv:\${esc(c.paperB?.id)}</a></span>
           <div class="btn-row">
             <span class="pill crimson">\${esc(c.type)}</span>
+            \${certClassPill(c)}
             <span class="pill \${high ? 'high' : 'low'}">Snap 1.3: \${pct(c.snap_confidence)}\${high ? '' : ' [LOW]'}</span>
             <button class="btn-copy cert-err-btn" data-idx="\${i}">Copy Erratum</button>
             <button class="btn-copy cert-or-btn" data-idx="\${i}">Copy OpenReview</button>
@@ -1165,6 +1450,14 @@ if (g) {
 
 document.getElementById('raw-usage-json').textContent = JSON.stringify({
   primary_80_papers_conflicts: DATA.conflictsUsage,
+  warm_cached_80_papers_census: DATA.countHay && DATA.countHay.p80 ? {
+    usage: DATA.countHay.p80.usage,
+    meta: DATA.countHay.p80.meta,
+  } : null,
+  census_160_papers: DATA.countHay && DATA.countHay.p160 ? {
+    usage: DATA.countHay.p160.usage,
+    meta: DATA.countHay.p160.meta,
+  } : null,
   scale_160_papers_conflicts: DATA.scale160 ? {
     prompt_tokens: DATA.scale160.prompt_tokens,
     completion_tokens: DATA.scale160.completion_tokens,
