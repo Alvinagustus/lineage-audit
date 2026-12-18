@@ -406,7 +406,7 @@ const html = `<!doctype html>
       <div class="rail-stat"><span>4M Scale Track</span><b class="green" id="rail-scale">3.72M tok</b></div>
       <div class="rail-stat"><span>Verbatim Quotes</span><b>434 proven</b></div>
       <div class="rail-stat"><span>Snap 1.3 Avg</span><b class="green">92.3%</b></div>
-      <div class="rail-stat"><span>Flagship vs RAG</span><b class="crimson">10/10 vs 0/10</b></div>
+      <div class="rail-stat"><span>Flagship vs RAG</span><b class="crimson">10/10 vs 2/10 / 0/10</b></div>
     </div>
     <div class="rail-block">
       <div class="rail-label">CLI QUICKSTART</div>
@@ -487,7 +487,7 @@ const html = `<!doctype html>
 
       <h3>Track 2: 2026 arXiv Preprints &amp; Pre-Submission Validation (<code>lineage check</code>)</h3>
       <p class="lead" style="margin-bottom:12px;">
-        Verified on real 2026 arXiv preprints and live pre-submission linting, combining high recall on real errors with zero false positives on unseen clean manuscripts.
+        Verified on real 2026 arXiv preprints and live pre-submission linting, combining high recall on real errors with 0 false positives on the unseen Dec 16, 2026 preprint (2612.25687, n=2 live checks).
       </p>
       <div id="perturb-panel"></div>
 
