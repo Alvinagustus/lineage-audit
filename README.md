@@ -4,7 +4,7 @@
 
 [![SubQ Savant 1.4](https://img.shields.io/badge/SubQ_Savant_1.4-up_to_3.72M_tokens%2Fpass-1b365d?style=flat-square)](https://subq.ai)
 [![SubQ Snap 1.3](https://img.shields.io/badge/SubQ_Snap_1.3-calibrated_noul_entailment-135d3b?style=flat-square)](https://subq.ai)
-[![3-Way Ablation](https://img.shields.io/badge/Flagship_Recall-10%2F10_vs_2%2F10_Agentic_vs_0%2F10_BM25-b42318?style=flat-square)](#three-track-empirical-proof)
+[![3-Way Ablation](https://img.shields.io/badge/Flagship_Recall-10%2F10_vs_2%2F10_Agentic_vs_0%2F10_BM25-b42318?style=flat-square)](#four-track-empirical-proof)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520-3c873a?style=flat-square)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748b?style=flat-square)](LICENSE)
 
@@ -35,7 +35,7 @@ Chunked RAG (and even **Agentic Multi-Query RAG**) cannot reliably hold both dis
 
 ---
 
-## Three-Track Empirical Proof
+## Four-Track Empirical Proof
 
 ### Track 1: Controlled 3-Way Ablation (Same 80 Papers, Same `subq-savant-1.4` Model)
 
@@ -63,6 +63,21 @@ Scaling the exact same pipeline to **160 real arXiv LaTeX papers** (`14.1M` char
 
 - **Prompt tokens:** `3,715,577` | **Completion tokens:** `79,876` (`78,120` reasoning) | **Total:** **`3,795,453` tokens (94.9% of Savant 1.4's 4M window)** — strictly impossible on 1M/2M models.
 - Surfaced new `99.7%–99.8%` Snap-verified catches including **Mamba length-extrapolation drift** (`2406.07522` ↔ `2406.02080`: 1M tokens vs. failing past 4K under incompatible regimes) and **SWA baseline omission** (`2505.03005` ↔ `2608.28444`).
+
+### Track 4: Level 3 ("Count the Hay") Empirical Census (1.91M vs. 3.71M Tokens)
+
+To map Savant 1.4's sparse-attention boundary beyond Level 1 (needle extraction) and Level 2 (cross-paper synthesis), we ran an identical deterministic-ground-truth counting census (`LINEAGE_EFFORT=high`) across our real 80-paper (`1.91M` tok) and 160-paper (`3.71M` tok) LaTeX corpora — scoring per-paper Precision/Recall/F1 and raw occurrence counts against exact regex ground truth on the exact packed text ([80p JSON](results/80-papers/count-hay.json), [160p JSON](results/160-papers/count-hay.json)):
+
+| Counting Task (Exact Disk Ground Truth) | 80 Papers (`1,910,064` tok · `30,269` reasoning tok) | 160 Papers (`3,705,933` tok · `2,220` reasoning tok) |
+|---|---|---|
+| **`WikiText-103`** (doc freq) | GT `8` · Model `20` (`8` TP, `12` FP, `0` FN) → **`57.1%` F1** (`100%` R) | GT `15` · Model `6` (`0` TP, `6` FP, `15` FN) → **`0.0%` F1** |
+| **`Long Range Arena`** (spelled-out, no `LRA`) | GT `9` · Model `5` (`5` TP, `0` FP, `4` FN) → **`71.4%` F1** (`100%` P) | GT `12` · Model `186` (`8` TP, `178` FP, `4` FN) → **`8.1%` F1** |
+| **`FlashAttention`** (doc freq) | GT `24` · Model `21` (`17` TP, `4` FP, `7` FN) → **`75.6%` F1** | GT `53` · Model `4` (`3` TP, `1` FP, `50` FN) → **`10.5%` F1** |
+| **`NIAH / Needle-in-a-Haystack`** (doc freq) | GT `15` · Model `13` (`10` TP, `3` FP, `5` FN) → **`71.4%` F1** | GT `29` · Model `4` (`2` TP, `2` FP, `27` FN) → **`12.1%` F1** |
+| **Macro Doc-Level Average (4 tasks)** | **`74.5%` P · `73.3%` R · `68.9%` F1** | **`32.3%` P · `19.8%` R · `7.7%` F1** (`-61.2 pts` cliff) |
+| **`SwiGLU` Total Occurrences** (term freq) | GT `48` · Model `50` (**`95.8%`** count acc; per-paper F1 **`55.6%`**) | GT `73` · Model `0` (**`0.0%`** count acc; missed all `21` papers) |
+
+- **Empirical takeaway:** At **3.71M–3.72M tokens (93–95% of 4M)**, Savant 1.4 excels at **Level 1 & Level 2** (`341/350` readiness fields at `96.6%` Snap 1.3; `4/4` cross-paper conflicts at `97.9%` Snap 1.3), whereas **Level 3** raw counting drops sharply from `68.9%` F1 (1.91M) to `7.7%` F1 (3.71M) — and even at 1.91M, `SwiGLU`'s seemingly strong aggregate count (`50` vs `48` = `95.8%`) masks `14` phantom false-positive papers (`41.7%` precision). This directly motivates `lineage-audit`'s architecture: use Savant 1.4 for whole-corpus cross-paper synthesis (Level 2) and lock every claim behind deterministic disk verification + Snap 1.3.
 
 ---
 
@@ -134,7 +149,10 @@ node bin/lineage.mjs snap out/findings.json --out out
 # 3. Pre-submission draft linter (local draft.tex or any arXiv ID)
 node bin/lineage.mjs check 2404.02882 corpus --out out/check-lasp
 
-# 4. Run unit tests (7/7 passing)
+# 4. Run Level 3 "Count the Hay" empirical census (optional --dry-run for exact ground truth)
+node scripts/benchmark-count-hay.mjs corpus --out out/count-hay --budget 3000000
+
+# 5. Run unit tests (10/10 passing)
 npm test
 ```
 
@@ -154,18 +172,20 @@ src/
   snap.mjs                 SubQ Snap 1.3 (/v1/systemone) batched noul entailment scorer
   compute.mjs              Readiness index (/5), benchmark coverage matrix, citation DAG
   erratum.mjs              arXiv Erratum & OpenReview peer-review comment exporter
+  count-hay.mjs            Level 3 "Count the Hay" deterministic ground truth & P/R/F1 scorer
   report.mjs               LINEAGE.md renderer
   report-html.mjs          Standalone LINEAGE.html report generator
 scripts/
   fetch-corpus.mjs         General arXiv LaTeX fetcher (--query, --limit, --seed, --out)
   ablation-rag.mjs         Controlled BM25 Top-60 RAG ablation harness
   ablation-agentic.mjs     Controlled Agentic 6-Query RAG (+cached repair) ablation harness
+  benchmark-count-hay.mjs  Level 3 empirical census runner (1.91M / 3.71M scaling benchmark)
   build-site.mjs           Generates docs/index.html monograph & interactive Fault-Line Graph
 results/
   80-papers/               Primary 1.92M-token verified corpus + 3-way ablation + live checks
   160-papers/              4M-context stress track (3.72M prompt / 3.80M total tokens)
 docs/index.html            Interactive GitHub Pages monograph & Fault-Line Graph
-tests/lineage.test.mjs     Unit & CLI integration test suite (7/7 passing)
+tests/lineage.test.mjs     Unit & CLI integration test suite (10/10 passing)
 ```
 
 ---

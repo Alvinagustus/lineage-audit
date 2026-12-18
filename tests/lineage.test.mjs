@@ -8,6 +8,12 @@ import { verifyFindings, demoteUnproven } from '../src/verify.mjs';
 import { readiness, grid } from '../src/compute.mjs';
 import { renderReport } from '../src/report.mjs';
 import { renderHtmlReport } from '../src/report-html.mjs';
+import {
+  COUNT_TASKS,
+  computeGroundTruth,
+  buildCountPrompt,
+  scoreCountResults,
+} from '../src/count-hay.mjs';
 
 test('verifyFindings + demoteUnproven demotes unknown_paper tombstones and prevents conflict collisions', () => {
   const corpus = [
@@ -207,4 +213,181 @@ test('resolveMaxTokens enforces safe reasoning floors by effort level', async ()
   assert.equal(resolveMaxTokens('high', 32000), 65536);
   assert.equal(resolveMaxTokens('max', 65536), 131072);
   assert.equal(resolveMaxTokens('medium', 98304), 98304);
+});
+
+test('computeGroundTruth counts exact doc-freq and SwiGLU term occurrences', () => {
+  assert.deepEqual(
+    COUNT_TASKS.map((t) => [t.id, t.kind]),
+    [
+      ['wikitext103', 'doc_freq'],
+      ['long_range_arena', 'doc_freq'],
+      ['flash_attention', 'doc_freq'],
+      ['niah', 'doc_freq'],
+      ['swiglu_occurrences', 'term_freq'],
+    ]
+  );
+
+  const entries = [
+    { id: 'p1', text: 'We evaluate on WikiText-103 and WikiText 103 datasets.' },
+    { id: 'p2', text: 'Only wikitExt 103 appears here.' },
+    { id: 'p3', text: 'LRA benchmark; lra abbreviation only, never spelled out.' },
+    { id: 'p4', text: 'We evaluate on the Long Range Arena suite.' },
+    { id: 'p5', text: 'Uses FlashAttention-2 and FlashAttention2 kernels.' },
+    { id: 'p6', text: 'Performs NIAH and Needle-in-a-Haystack; also needle in a haystack.' },
+    { id: 'p7', text: 'A SwiGLU MLP, swiglu again, SwiGLU-2, SWIGLU.' },
+    { id: 'p8', text: 'Unrelated transformer paper about Mamba.' },
+    { id: 'p9', text: 'SwiGLU once, and SwiGLU twice.' },
+    { id: 'p10', text: 'NIAHX and ANIAH must not match.' },
+  ];
+
+  const gt = computeGroundTruth(entries);
+  assert.equal(gt.wikitext103.count, 2);
+  assert.deepEqual(gt.wikitext103.paper_ids, ['p1', 'p2']);
+  assert.equal(gt.long_range_arena.count, 1);
+  assert.deepEqual(gt.long_range_arena.paper_ids, ['p4']);
+  assert.equal(gt.flash_attention.count, 1);
+  assert.deepEqual(gt.flash_attention.paper_ids, ['p5']);
+  assert.equal(gt.niah.count, 1);
+  assert.deepEqual(gt.niah.paper_ids, ['p6']);
+  assert.equal(gt.swiglu_occurrences.total_occurrences, 6);
+  assert.equal(gt.swiglu_occurrences.paper_count, 2);
+  assert.deepEqual(gt.swiglu_occurrences.paper_ids, ['p7', 'p9']);
+  assert.deepEqual(gt.swiglu_occurrences.per_paper, { p7: 4, p9: 2 });
+});
+
+test('buildCountPrompt states all task rules and strict JSON schema', () => {
+  const prompt = buildCountPrompt(80);
+  assert.match(prompt, /80/);
+  for (const key of [
+    'wikitext103',
+    'long_range_arena',
+    'flash_attention',
+    'niah',
+    'swiglu_occurrences',
+    'total_occurrences',
+    'paper_count',
+    'per_paper',
+  ]) {
+    assert.ok(prompt.includes(`"${key}"`), `prompt missing key ${key}`);
+  }
+  assert.match(prompt, /Long Range Arena/);
+  assert.match(prompt, /exclude papers that only write "LRA"/);
+  assert.match(prompt, /FlashAttention-2/);
+  assert.match(prompt, /Needle-in-a-Haystack/);
+  assert.match(prompt, /SwiGLU/);
+  assert.match(prompt, /case-insensitive/i);
+  assert.match(prompt, /ONLY a valid JSON object/);
+});
+
+test('scoreCountResults computes exact P/R/F1, normalizes IDs, and handles missing fields', () => {
+  const close = (actual, expected) =>
+    assert.ok(
+      Math.abs(actual - expected) < 1e-9,
+      `expected ${expected}, got ${actual}`
+    );
+
+  const gt = {
+    wikitext103: { count: 2, paper_ids: ['a', 'b'] },
+    long_range_arena: { count: 1, paper_ids: ['c'] },
+    flash_attention: { count: 2, paper_ids: ['d', 'e'] },
+    niah: { count: 1, paper_ids: ['f'] },
+    swiglu_occurrences: {
+      total_occurrences: 10,
+      paper_count: 2,
+      paper_ids: ['g', 'h'],
+      per_paper: { g: 7, h: 3 },
+    },
+  };
+  const model = {
+    wikitext103: { count: 5, paper_ids: ['arXiv:a', ' b ', 'a', 'x'] },
+    long_range_arena: {},
+    flash_attention: { paper_ids: ['d', 'e', 'f'] },
+    niah: { count: '1', paper_ids: ['arXiv: f'] },
+    swiglu_occurrences: {
+      total_occurrences: 8,
+      paper_count: 2,
+      paper_ids: ['g', 'z'],
+      per_paper: { g: 5, z: 3 },
+    },
+  };
+
+  const res = scoreCountResults(gt, model);
+
+  // WikiText-103: deduped/arXiv-stripped 3 unique IDs, reported count 5
+  const w = res.tasks.wikitext103;
+  assert.equal(w.gt_count, 2);
+  assert.equal(w.model_reported_count, 5);
+  assert.equal(w.model_unique_id_count, 3);
+  assert.equal(w.true_positives, 2);
+  assert.deepEqual(w.false_positives, ['x']);
+  assert.deepEqual(w.false_negatives, []);
+  assert.equal(w.count_delta, 1);
+  close(w.precision, 2 / 3);
+  close(w.recall, 1);
+  close(w.f1, 0.8);
+
+  // Missing model entry: safe zeros, full false negatives
+  const l = res.tasks.long_range_arena;
+  assert.equal(l.model_reported_count, 0);
+  assert.equal(l.model_unique_id_count, 0);
+  assert.deepEqual(l.false_positives, []);
+  assert.deepEqual(l.false_negatives, ['c']);
+  assert.equal(l.count_delta, -1);
+  assert.equal(l.precision, 0);
+  assert.equal(l.recall, 0);
+  assert.equal(l.f1, 0);
+
+  // FlashAttention: no count field -> falls back to unique ID count 3
+  const f = res.tasks.flash_attention;
+  assert.equal(f.model_reported_count, 3);
+  assert.deepEqual(f.false_positives, ['f']);
+  assert.deepEqual(f.false_negatives, []);
+  close(f.precision, 2 / 3);
+  close(f.recall, 1);
+  close(f.f1, 0.8);
+
+  // NIAH: numeric string count accepted, arXiv prefix stripped
+  const n = res.tasks.niah;
+  assert.equal(n.model_reported_count, 1);
+  assert.equal(n.model_unique_id_count, 1);
+  assert.equal(n.true_positives, 1);
+  close(n.f1, 1);
+
+  // SwiGLU: paper-level P/R/F1 plus occurrence-level accuracy
+  const s = res.tasks.swiglu_occurrences;
+  assert.equal(s.gt_paper_count, 2);
+  assert.equal(s.model_paper_count, 2);
+  assert.equal(s.true_positives, 1);
+  assert.deepEqual(s.false_positives, ['z']);
+  assert.deepEqual(s.false_negatives, ['h']);
+  close(s.precision, 0.5);
+  close(s.recall, 0.5);
+  close(s.f1, 0.5);
+  assert.equal(s.gt_total_occurrences, 10);
+  assert.equal(s.model_total_occurrences, 8);
+  assert.equal(s.occurrence_delta, -2);
+  assert.equal(s.occurrence_abs_error, 2);
+  close(s.occurrence_accuracy, 0.8);
+  assert.equal(s.per_paper_sum, 8);
+
+  // Summary macros over the four doc_freq tasks
+  close(res.summary.macro_doc_f1, (0.8 + 0 + 0.8 + 1) / 4);
+  close(res.summary.macro_doc_precision, (2 / 3 + 0 + 2 / 3 + 1) / 4);
+  close(res.summary.macro_doc_recall, 0.75);
+  close(res.summary.swiglu_occurrence_accuracy, 0.8);
+
+  // Missing / empty / null output handled safely
+  const empty = scoreCountResults(gt, {});
+  assert.equal(empty.tasks.wikitext103.precision, 0);
+  assert.equal(empty.tasks.swiglu_occurrences.model_total_occurrences, 0);
+  assert.equal(empty.tasks.swiglu_occurrences.per_paper_sum, undefined);
+  assert.equal(empty.summary.swiglu_occurrence_accuracy, 0);
+  assert.equal(scoreCountResults(gt, null).tasks.wikitext103.model_unique_id_count, 0);
+
+  // total_occurrences missing falls back to per_paper sum
+  const fallback = scoreCountResults(gt, {
+    swiglu_occurrences: { per_paper: { g: 6, h: 2 } },
+  });
+  assert.equal(fallback.tasks.swiglu_occurrences.model_total_occurrences, 8);
+  assert.equal(fallback.tasks.swiglu_occurrences.per_paper_sum, 8);
 });
