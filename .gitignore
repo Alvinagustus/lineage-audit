@@ -10,3 +10,4 @@ corpus-*/
 
 **/pack/
 **/draft/
+.opencode/

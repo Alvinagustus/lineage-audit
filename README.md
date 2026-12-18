@@ -47,11 +47,14 @@ All three arms run the exact same `subq-savant-1.4` model, the exact same 80 rea
 | Agentic 6-Query RAG (+1 cached repair) | 49,357 | 24 / 80 (30%) | 10 | 7 / 10 | 78.7% | **2 / 10 (20%)** — missed 80% |
 | BM25 Top-60 Chunked RAG (6 queries) | 40,686 | 24 / 80 (30%) | 9 | 6 / 9 | 79.4% | **0 / 10 (0%)** — missed 100% |
 
+> **Why RAG misses 80–100% of flagship catches (the discovery problem):**
+> Flagship catches are defined as hard factual/numeric errors (mislabeled baselines, row-swapped tables, inverted gating definitions, and incompatible evaluation protocols) rather than general framing differences. While Agentic 6-Query RAG surfaced 7 findings with Snap ≥ 75%, **6** were general setup/terminology differences (hybrid naming, tokenizer perplexity, MQAR state size, LongBench/RULER subsets, LoRA conversion details) and only **1** high-confidence finding (2/10 pairs total, with the second scoring 12.5% Snap) matched a flagship error—because you cannot write a search query for a table row-swap or citation inversion you do not know exists.
+
 Even when **Savant 1.4 itself** reads the 80-paper digest and plans 6 targeted search queries, top-60 chunk retrieval still leaves **70% of the corpus invisible** and misses **8 of 10** flagship catches.
 
 ### Track 2: 2026 arXiv Preprints & Pre-Submission Validation (`lineage check`)
 
-Every single finding is backed by real unmodified arXiv LaTeX — including **2026 papers from 2026** and live pre-submission linting:
+Every single finding is backed by real unmodified arXiv LaTeX — including **August–December 2026 preprints** and live pre-submission linting:
 
 - **Aug 2026 catches:** `2608.28444 ↔ 2510.05901` (MMLU 5-shot vs. zero-shot aliasing, **99.9%** Snap 1.3) and `2608.07616 ↔ 2501.16182` (28.3M Swin-T mislabeled as 88M Swin-B, **99.4%** Snap 1.3).
 - **Held-out pre-submission catch:** `lineage check 2404.02882` against 79 reference papers (`1,904,435` prompt tok) caught LASP's GLA gating inversion at **99.9%** Snap 1.3.
@@ -106,7 +109,6 @@ Researchers run `lineage check <draft.tex|arxiv-id> <corpusDir>` before NeurIPS/
 | `incompatible_baseline` | [`2608.07616`](https://arxiv.org/abs/2608.07616) ↔ [`2501.16182`](https://arxiv.org/abs/2501.16182) | HSMLA labels a **28.3M-param** row (`82.0%`, Swin-T) as **Swin-B** (`88M`, `83.5%`) | **99.4%** |
 | `citation_telephone` | [`2312.00752`](https://arxiv.org/abs/2312.00752) ↔ [`2402.01771`](https://arxiv.org/abs/2402.01771) | Mamba makes **$\Delta, B, C$** selective; later paper claims **$A, B, C$** are selective | **99.1%** |
 | `baseline_drift` | [`2111.00396`](https://arxiv.org/abs/2111.00396) ↔ [`2406.08128`](https://arxiv.org/abs/2406.08128) | CHELA's **DSS** row in LRA contains **S4's updated scores** (`59.60, 86.82, 90.90...`) | **98.0%** |
-| `citation_telephone` | [`2404.02882`](https://arxiv.org/abs/2404.02882) ↔ [`2502.07563`](https://arxiv.org/abs/2502.07563) | LASP-1 claims ring P2P maximizes kernel utilization; LASP-2 calls it slow small `send`/`recv` ops | **97.8%** |
 | `baseline_drift` | [`2505.03005`](https://arxiv.org/abs/2505.03005) ↔ [`2608.28444`](https://arxiv.org/abs/2608.28444) | Same **LoLCATs (40M)** label reported as **-28.8** vs **97.5** under incompatible recovery definitions | **96.1%** |
 
 *(All 11 verified certificates — including 1 honestly flagged `[LOW CONFIDENCE]` at `53.4%` — are inspectable in [`results/80-papers/LINEAGE.md`](results/80-papers/LINEAGE.md) and [`docs/index.html`](docs/index.html).)*
@@ -129,6 +131,16 @@ flowchart LR
 - **SubQ Savant 1.4 (`subq-savant-1.4`):** Pins the frozen LaTeX corpus as the first user message with deterministic `prompt_cache_key`, `x-session-id`, `stream_options: { include_usage: true }`, and effort-based `max_tokens` floors (`low >= 16k`, `medium >= 49k`, `high >= 65k`, `max >= 131k`) so reasoning never starves JSON output.
 - **Closed-Loop Verbatim Repair (`src/repair.mjs`):** When disk verification demotes a paraphrased quote, sends non-leaky diagnostics over the cached corpus prefix to recover the exact contiguous LaTeX span.
 - **SubQ Snap 1.3 (`subq-snap-1.3`):** Batches up to 180 typed `noul` entailment checks per call (`0` output tokens) to calibrate confidence (`0–100%`) and flag weak support automatically.
+
+### Empirical Cost & Prompt-Cache Economics
+
+| Run (Source JSON) | Prompt Tokens | Cache Hit % | Output Tokens (Reasoning) | Est. Cost (USD)* |
+|---|---:|---:|---:|---:|
+| **80-Paper Cold Pass** ([`conflicts_usage.json`](results/80-papers/conflicts_usage.json)) | `1,917,734` | `0.0%` | `70,385` (`67,909`) | **`$0.23`** |
+| **80-Paper Warm-Cached Follow-up** ([`count-hay.json`](results/80-papers/count-hay.json)) | `1,910,064` | **`99.98%`** | `31,047` (`30,269`) | **`$0.035`** |
+| **160-Paper 4M Stress Pass** ([`conflicts_usage.json`](results/160-papers/conflicts_usage.json)) | `3,715,577` | `0.0%` | `79,876` (`78,120`) | **`$0.41`** |
+
+*\*Estimated from published SubQ Savant 1.4 rates: `$0.10/1M` cold input, `$0.01/1M` cached input, `$0.50/1M` output (reasoning bills as output). Wall-clock duration is omitted because it is not recorded in the committed `*_usage.json` artifacts.*
 
 ---
 
