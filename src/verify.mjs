@@ -87,4 +87,18 @@ export function demoteUnproven(findings, ledger) {
   return findings;
 }
 
+export function dedupConflicts(conflicts = []) {
+  const seen = new Set();
+  return conflicts.filter((c) => {
+    const sides = [
+      `${c.paperA?.id || ''}:${normalize(c.paperA?.quote || '')}`,
+      `${c.paperB?.id || ''}:${normalize(c.paperB?.quote || '')}`,
+    ].sort();
+    const k = `${c.type || ''}|${sides[0]}|${sides[1]}`;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+}
+
 export { normalize };

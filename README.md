@@ -79,7 +79,7 @@ Every single finding is backed by real unmodified arXiv LaTeX, including **Augus
 Scaling the exact same pipeline to **160 real arXiv LaTeX papers** (`14.1M` chars, **12,720 all-pairs**) in a single HTTP 200 SSE stream ([`results/160-papers/conflicts_usage.json`](results/160-papers/conflicts_usage.json)):
 
 - **Prompt tokens:** `3,715,577` | **Completion tokens:** `79,876` (`78,120` reasoning) | **Total:** **`3,795,453` tokens (94.9% of Savant 1.4's 4M window)**, strictly impossible on 1M/2M models.
-- Surfaced `94.5%–99.7%` Snap-verified catches including **Mamba length-extrapolation drift** (`2406.07522` ↔ `2406.02080`: 1M tokens vs. failing past 4K under incompatible regimes) and **SWA baseline omission** (`2505.03005` ↔ `2608.28444`). At this scale, `80/160` populated tombstones (`50%` paper-level recall) coexist with `341/350` verified readiness fields (`96.6%` Snap 1.3) and `4/11` candidate cross-paper conflicts surviving deterministic verification (`4/4` >= 75% Snap 1.3, `97.9%` avg; `7` dropped including `2` unknown paper IDs).
+- Surfaced `94.5%–99.7%` Snap-verified catches including **Mamba length-extrapolation drift** (`2406.07522` ↔ `2406.02080`: 1M tokens vs. failing past 4K under incompatible regimes) and **SWA baseline omission** (`2505.03005` ↔ `2608.28444`). At this scale, `80/160` populated tombstones (`50%` paper-level recall) coexist with `341/350` verified tombstone fields (`276/281` across the 5 readiness fields; `96.6%` avg Snap 1.3) and `4/11` candidate cross-paper conflicts surviving deterministic verification (`4/4` >= 75% Snap 1.3, `97.9%` avg; `7` dropped including `2` unknown paper IDs).
 - **Honest scope of Track 3:** At 3.72M tokens, all `80` populated tombstones and all `4` surviving conflicts came from the initial 80 papers (`0/80` new-paper tombstone recall), so Track 3 is a 4M capacity and degradation boundary test rather than a demonstration of new-paper recall.
 
 ### Track 4: Whole-Corpus Empirical Census (1.91M vs. 3.71M Tokens)
@@ -95,7 +95,7 @@ To map Savant 1.4's sparse-attention boundary beyond per-paper extraction and cr
 | **Macro Doc-Level Average (4 tasks)** | **`74.5%` P · `73.3%` R · `68.9%` F1** | **`32.3%` P · `19.8%` R · `7.7%` F1** (`-61.2 pts` cliff) |
 | **`SwiGLU` Total Occurrences** (term freq) | GT `48` · Model `50` (**`95.8%`** count acc; per-paper F1 **`55.6%`**) | GT `73` · Model `0` (**`0.0%`** count acc; missed all `21` papers) |
 
-- **Empirical takeaway:** At **3.71M–3.72M prompt tokens (92.6–92.9% of 4M; up to 94.9% total with output)**, Savant 1.4 maintains high precision on **extracted claims** (`341/350` verified readiness fields at `96.6%` Snap 1.3 across `80/160` populated papers; `4/4` cross-paper conflicts at `97.9%` Snap 1.3), whereas **paper-level recall** drops to `50%` (`80/160` empty tombstones) and **whole-corpus frequency counting** drops sharply from `68.9%` F1 (1.91M) to `7.7%` F1 (3.71M), and even at 1.91M, `SwiGLU`'s seemingly strong aggregate count (`50` vs `48` = `95.8%`) masks `14` phantom false-positive papers (`41.7%` precision). This directly motivates `lineage-audit`'s architecture: use Savant 1.4 for whole-corpus cross-paper synthesis (where RAG fails) and lock every claim behind deterministic disk verification + Snap 1.3.
+- **Empirical takeaway:** At **3.71M–3.72M prompt tokens (92.6–92.9% of 4M; up to 94.9% total with output)**, Savant 1.4 maintains high precision on **extracted claims** (`341/350` verified tombstone fields (`276/281` across the 5 readiness fields) at `96.6%` avg Snap 1.3 across `80/160` populated papers; `4/4` cross-paper conflicts at `97.9%` Snap 1.3), whereas **paper-level recall** drops to `50%` (`80/160` empty tombstones) and **whole-corpus frequency counting** drops sharply from `68.9%` F1 (1.91M) to `7.7%` F1 (3.71M), and even at 1.91M, `SwiGLU`'s seemingly strong aggregate count (`50` vs `48` = `95.8%`) masks `14` phantom false-positive papers (`41.7%` precision). This directly motivates `lineage-audit`'s architecture: use Savant 1.4 for whole-corpus cross-paper synthesis (where RAG fails) and lock every claim behind deterministic disk verification + Snap 1.3.
 
 ---
 
@@ -183,7 +183,7 @@ node bin/lineage.mjs check 2404.02882 corpus --out out/check-lasp
 # 4. Run whole-corpus empirical census (optional --dry-run for exact ground truth)
 node scripts/benchmark-count-hay.mjs corpus --out out/count-hay --budget 3000000
 
-# 5. Run unit tests (13/13 passing)
+# 5. Run unit tests (14/14 passing)
 npm test
 ```
 
@@ -218,7 +218,7 @@ results/
     manifest.json          80-paper SHA-256 LaTeX manifest
   160-papers/              4M-context stress track (3.72M prompt / 3.80M total tokens)
 docs/index.html            Interactive GitHub Pages monograph & Fault-Line Graph
-tests/lineage.test.mjs     Unit & CLI integration test suite (13/13 passing)
+tests/lineage.test.mjs     Unit & CLI integration test suite (14/14 passing)
 ```
 
 ---

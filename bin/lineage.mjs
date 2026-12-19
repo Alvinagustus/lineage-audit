@@ -7,7 +7,7 @@ import { jsonrepair } from 'jsonrepair';
 import { loadCorpus } from '../src/corpus.mjs';
 import { packPapers } from '../src/pack.mjs';
 import { buildPrompt, buildReminder, buildConflictPrompt, buildConflictReminder, buildCheckPrompt, buildCheckReminder } from '../src/prompt.mjs';
-import { verifyFindings, demoteUnproven } from '../src/verify.mjs';
+import { verifyFindings, demoteUnproven, dedupConflicts } from '../src/verify.mjs';
 import { readiness, grid, citationDag } from '../src/compute.mjs';
 import { renderReport } from '../src/report.mjs';
 import { renderHtmlReport } from '../src/report-html.mjs';
@@ -248,13 +248,7 @@ async function conflicts() {
   };
   const { ledger, proven, unproven, absent } = verifyFindings(papers, merged);
   demoteUnproven(merged, ledger);
-  const seen = new Set();
-  merged.conflicts = merged.conflicts.filter((c) => {
-    const k = c.type + '|' + [c.paperA?.id, c.paperB?.id].sort().join('|');
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
+  merged.conflicts = dedupConflicts(merged.conflicts);
   materializeOutputs({ papers, findings: merged, ledger, proven, unproven, absent, outDir, tokens: packed.used, promptTokens: usage?.prompt_tokens, findingsPath });
   console.log('conflicts kept:', merged.conflicts.length, '| proven', proven, '| unproven', unproven);
 }
@@ -402,13 +396,7 @@ async function check() {
   };
   const { ledger, proven, unproven } = verifyFindings(ordered, findings);
   demoteUnproven(findings, ledger);
-  const seen = new Set();
-  findings.conflicts = findings.conflicts.filter((c) => {
-    const k = c.type + "|" + [c.paperA?.id, c.paperB?.id].sort().join("|");
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
+  findings.conflicts = dedupConflicts(findings.conflicts);
   let snapSummary = null;
   if (!flags["no-snap"] && process.env.SUBQ_API_KEY && findings.conflicts.length > 0) {
     const { summary } = await verifySemanticWithSnap(findings);

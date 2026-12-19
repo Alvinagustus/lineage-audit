@@ -20,7 +20,7 @@ import { jsonrepair } from 'jsonrepair';
 import { loadCorpus } from '../src/corpus.mjs';
 import { splitRefs, packPapers } from '../src/pack.mjs';
 import { buildCheckPrompt, buildCheckReminder } from '../src/prompt.mjs';
-import { verifyFindings, demoteUnproven, normalize } from '../src/verify.mjs';
+import { verifyFindings, demoteUnproven, dedupConflicts, normalize } from '../src/verify.mjs';
 import { runModelApi, buildCacheKey } from '../src/model.mjs';
 import { verifySemanticWithSnap } from '../src/snap.mjs';
 
@@ -306,13 +306,7 @@ function verifyArm(papers, draft, candidates) {
   const findings = { tombstones: [], conflicts: structuredClone(candidates) };
   const { ledger, proven, unproven } = verifyFindings(ordered, findings);
   demoteUnproven(findings, ledger);
-  const seen = new Set();
-  findings.conflicts = findings.conflicts.filter((c) => {
-    const k = c.type + '|' + [c.paperA?.id || '', c.paperB?.id || ''].sort().join('|');
-    if (seen.has(k)) return false;
-    seen.add(k);
-    return true;
-  });
+  findings.conflicts = dedupConflicts(findings.conflicts);
   return { findings, ledger, proven, unproven };
 }
 

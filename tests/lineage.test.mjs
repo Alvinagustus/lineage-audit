@@ -478,3 +478,25 @@ test('scoreCountResults computes exact P/R/F1, normalizes IDs, and handles missi
   assert.equal(fallback.tasks.swiglu_occurrences.model_total_occurrences, 8);
   assert.equal(fallback.tasks.swiglu_occurrences.per_paper_sum, 8);
 });
+
+test('dedupConflicts keeps distinct quote spans on the same pair/type and drops identical duplicates', async () => {
+  const { dedupConflicts } = await import('../src/verify.mjs');
+  const mavit = {
+    type: 'baseline_drift',
+    paperA: { id: '2507.00698', quote: 'MAViT-S achieves an accuracy of 84.7' },
+    paperB: { id: '2601.07832', quote: 'MAViT-S & 27M & 4.6G & 84.3' },
+  };
+  const ravlt = {
+    type: 'baseline_drift',
+    paperA: { id: '2507.00698', quote: 'RAVLT-T & Linear & 15 & 2.4 & 82.8' },
+    paperB: { id: '2601.07832', quote: 'RAVLT-T & 15M & 2.4G & 82.3' },
+  };
+  const swappedDup = {
+    type: 'baseline_drift',
+    paperA: { id: '2601.07832', quote: 'MAViT-S  &  27M & 4.6G & 84.3' },
+    paperB: { id: '2507.00698', quote: 'MAViT-S achieves an accuracy of 84.7' },
+  };
+  assert.equal(dedupConflicts([mavit, ravlt]).length, 2);
+  assert.equal(dedupConflicts([ravlt, mavit]).length, 2);
+  assert.equal(dedupConflicts([mavit, ravlt, mavit, swappedDup]).length, 2);
+});
