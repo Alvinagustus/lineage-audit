@@ -1,10 +1,37 @@
+const COMPARABILITY_TYPES = new Set(['metric_aliasing', 'split_mismatch', 'buried_contradiction', 'baseline_drift']);
+
+export function classifyConflict(c) {
+  const explicit = c?.class || c?.classification;
+  if (explicit) return explicit;
+  if (typeof c?.snap_confidence === 'number' && c.snap_confidence < 0.75) return 'Low Confidence';
+  return COMPARABILITY_TYPES.has(c?.type) ? 'Comparability' : 'Factual Error';
+}
+
+function erratumHeading(cls, index) {
+  if (cls === 'Comparability') return `### Comparability Check #${index}`;
+  if (cls === 'Low Confidence') return `### Low-Confidence Flag #${index}`;
+  return `### Erratum Candidate #${index}`;
+}
+
+function suggestedAction(cls, idA, idB) {
+  if (cls === 'Comparability') {
+    return `Reconcile the differing protocols, splits, metric definitions, or recovery formulas between arXiv:${idA} and arXiv:${idB}, or state the mismatch explicitly in the manuscript.`;
+  }
+  if (cls === 'Low Confidence') {
+    return `Manually inspect the quoted spans from arXiv:${idA} and arXiv:${idB} before citing this flag; SubQ Snap 1.3 scored it below 75%.`;
+  }
+  return `Verify the exact wording, equation, or table row in arXiv:${idB} against arXiv:${idA} before camera-ready / arXiv v+1 revision.`;
+}
+
 export function formatErratumMarkdown(c, index = 1) {
   const idA = c.paperA?.id || 'unknown';
   const idB = c.paperB?.id || 'unknown';
   const snapPct = typeof c.snap_confidence === 'number' ? `${(c.snap_confidence * 100).toFixed(1)}%` : 'unscored';
+  const cls = classifyConflict(c);
   return [
-    `### Erratum Candidate #${index}: ${c.type} (arXiv:${idA} <-> arXiv:${idB})`,
+    `${erratumHeading(cls, index)}: ${c.type} (arXiv:${idA} <-> arXiv:${idB})`,
     ``,
+    `- **Class:** ${cls}`,
     `- **Category:** \`${c.type}\``,
     `- **Verification:** Verbatim LaTeX substring match on both sources | SubQ Snap 1.3 entailment: **${snapPct}**`,
     `- **Finding:** ${c.why || ''}`,
@@ -17,7 +44,7 @@ export function formatErratumMarkdown(c, index = 1) {
     `> \`${c.paperB?.quote || ''}\``,
     c.paperB?.claim ? `> *Claim:* ${c.paperB.claim}` : '',
     ``,
-    `**Suggested Action:** Verify the exact wording, equation, or table row in arXiv:${idB} against arXiv:${idA} before camera-ready / arXiv v+1 revision.`,
+    `**Suggested Action:** ${suggestedAction(cls, idA, idB)}`,
   ].filter((line) => line !== undefined).join('\n');
 }
 
@@ -25,8 +52,9 @@ export function formatOpenReviewComment(c) {
   const idA = c.paperA?.id || 'unknown';
   const idB = c.paperB?.id || 'unknown';
   const snapPct = typeof c.snap_confidence === 'number' ? ` (Snap 1.3 entailment: ${(c.snap_confidence * 100).toFixed(1)}%)` : '';
+  const cls = classifyConflict(c);
   return [
-    `**Methodology / Citation Check (${c.type})**${snapPct}`,
+    `**Methodology / Citation Check [${cls}] (${c.type})**${snapPct}`,
     ``,
     `${c.why || ''}`,
     ``,

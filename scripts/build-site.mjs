@@ -57,6 +57,24 @@ const conflictCount = (findings.conflicts || []).length;
 const flagshipTotal = ablationAgentic?.flagship_total || 10;
 const flagshipLine = ((snapUsage.conflictsHighConf ?? 0) + '/' + flagshipTotal) + ' vs ' + (ablationAgentic ? (ablationAgentic.flagship_recalled + '/' + ablationAgentic.flagship_total) : '2/10') + ' / 0/' + flagshipTotal;
 
+const HARD_FACTUAL_ERROR_PAIRS = [
+  ['2501.16182', '2608.07616'],
+  ['2111.00396', '2406.08128'],
+  ['2312.00752', '2402.01771'],
+  ['2312.06635', '2404.02882'],
+];
+const pairKeyOf = (c) => [c.paperA?.id, c.paperB?.id].filter(Boolean).sort().join('|');
+const hardPairKeys = HARD_FACTUAL_ERROR_PAIRS.map(([a, b]) => [a, b].sort().join('|'));
+const hardErrorTotal = hardPairKeys.length;
+const hardErrorRecalled = (conflictList) => {
+  const found = new Set((conflictList || []).map(pairKeyOf));
+  return hardPairKeys.filter((k) => found.has(k)).length;
+};
+const wholeHardErrors = hardErrorRecalled(findings.conflicts || []);
+const agenticHardErrors = hardErrorRecalled(ablationAgentic?.conflicts || []);
+const bm25HardErrors = hardErrorRecalled(ablation?.rag_arm?.conflicts || []);
+const hardRecallLabel = (n) => `${n} / ${hardErrorTotal} (${hardErrorTotal ? Math.round((n / hardErrorTotal) * 100) : 0}%)`;
+
 const payload = {
   findings,
   ledger,
@@ -67,6 +85,7 @@ const payload = {
   snapUsage,
   ablation,
   ablationAgentic,
+  hardErrors: { total: hardErrorTotal, whole: wholeHardErrors, agentic: agenticHardErrors, bm25: bm25HardErrors },
   checks: { lasp: checkLasp, unseen: checkUnseen },
   countHay: { p80: leanCount(countHay80), p160: leanCount(countHay160) },
   scale160: findings160 && usage160 ? {
@@ -506,7 +525,8 @@ const html = `<!doctype html>
               <th class="num">Verified Conflicts</th>
               <th class="num">Snap &ge; 75%</th>
               <th class="num">Avg Snap</th>
-              <th class="num">Flagship Recalled</th>
+              <th class="num">Hard Factual Errors (4 pairs)</th>
+              <th class="num">Whole-Corpus Ref Set (10 pairs)</th>
             </tr>
           </thead>
           <tbody id="ablation-3way-body"></tbody>
@@ -525,7 +545,7 @@ const html = `<!doctype html>
 
       <h3>Track 4: Whole-Corpus Empirical Census (${tok80M}M vs. ${tok160M}M Tokens)</h3>
       <p class="lead" style="margin-bottom:12px;">
-        Mapping Savant 1.4's sparse-attention boundary beyond per-paper extraction and cross-paper synthesis, we ran an identical deterministic-ground-truth counting census (<code>LINEAGE_EFFORT=high</code>) across our real 80-paper and 160-paper LaTeX corpora, scoring per-paper Precision/Recall/F1 and raw occurrence counts against exact regex ground truth on the exact packed text.
+        Mapping Savant 1.4's sparse-attention boundary beyond per-paper extraction and cross-paper synthesis, we ran an identical deterministic-ground-truth counting census (<code>LINEAGE_EFFORT=high</code>) across our real 80-paper and 160-paper LaTeX corpora, scoring per-paper Precision/Recall/F1 and raw occurrence counts against exact regex ground truth on the exact packed text. Track 4 is an independent deterministic ground-truth benchmark for whole-corpus counting and grounding, not for conflict precision.
       </p>
       <div id="census-panel"></div>
     </section>
@@ -1014,11 +1034,13 @@ if (s160) document.getElementById('rail-scale').textContent = (s160.prompt_token
   const track3Desc = s160
     ? papers160 + " real arXiv papers (" + fmtNum(s160.total_tokens) + " total tokens = " + totalPct4 + "% of Savant 1.4's 4M window, " + pairs160 + " pairs) in one single pass; " + pop + '/' + papers160 + ' populated tombstones (' + popPct + '% paper-level recall).'
     : '160 real arXiv papers packed to 94.9% of Savant 1.4 4M window.';
+  const he = DATA.hardErrors || { total: 4, whole: 0, agentic: 0, bm25: 0 };
+  const heRec = (n) => n + '/' + he.total;
   document.getElementById('track-cards').innerHTML = [
     '<div class="track-card">',
       '<div class="track-tag">Track 1 &middot; 3-Way Ablation</div>',
-      '<div class="track-big">' + highConf + '/10 vs ' + agRec + ' vs 0/10</div>',
-      '<p class="track-desc">' + papers80 + ' real arXiv papers (' + tok80Ab + 'M tok). Whole-corpus Savant 1.4 finds ' + conflicts.length + ' verified conflicts (' + highConf + ' high-conf, avg ' + avgConflict + ' Snap); Agentic RAG recalls ' + agRec + ', BM25 RAG 0/10.</p>',
+      '<div class="track-big">' + heRec(he.whole) + ' vs ' + heRec(he.agentic) + ' vs ' + heRec(he.bm25) + ' hard errors</div>',
+      '<p class="track-desc">' + papers80 + ' real arXiv papers (' + tok80Ab + 'M tok). Whole-corpus Savant 1.4 finds ' + conflicts.length + ' verified conflicts (' + highConf + ' high-conf, avg ' + avgConflict + ' Snap); Agentic RAG recalls ' + agRec + ' and BM25 RAG 0/10 on the 10-pair reference set, with ' + heRec(he.agentic) + ' and ' + heRec(he.bm25) + ' hard factual errors vs ' + heRec(he.whole) + ' whole-corpus.</p>',
     '</div>',
     '<div class="track-card t2">',
       '<div class="track-tag">Track 2 &middot; 2026 Preprints &amp; Linter</div>',
@@ -1054,13 +1076,18 @@ const papers80 = (DATA.findings.tombstones || []).length || 80;
   const agFlagshipLow = agMatches.filter((c) => (c.snap_confidence ?? 0) < 0.75);
   const lowSnapText = agFlagshipLow.length ? pct(Math.min.apply(null, agFlagshipLow.map((c) => c.snap_confidence))) : 'n/a';
   const refHigh = (DATA.snapUsage && DATA.snapUsage.conflictsHighConf) || 0;
+  const he = DATA.hardErrors || { total: 4, whole: 0, agentic: 0, bm25: 0 };
+  const heLabel = (n) => n + ' / ' + he.total + ' (' + Math.round((n / (he.total || 1)) * 100) + '%)';
+  const refAgentic = a ? a.flagship_recalled : 2;
   const el = document.getElementById('track1-discovery-callout');
   if (!el) return;
   el.innerHTML = '<strong>Why RAG misses 80&ndash;100% of flagship catches (the discovery problem):</strong> '
     + 'Flagship catches are defined as hard factual, numeric, or protocol discrepancies (mislabeled baselines, row-swapped tables, inverted gating definitions, and incompatible evaluation protocols) rather than general framing differences. '
     + 'While Agentic 6-Query RAG surfaced ' + highConf + ' findings with Snap &ge; 75%, <strong>' + general + '</strong> were general setup/terminology differences (hybrid naming, tokenizer perplexity, MQAR state size, LongBench/RULER subsets, LoRA conversion details) and only <strong>' + agFlagshipHigh + '</strong> high-confidence finding ('
     + agMatches.length + '/' + agTotal + ' pairs total, with the low-confidence match scoring ' + lowSnapText + ' Snap) matched a flagship error; you cannot write a search query for a table row-swap or citation inversion you do not know exists. '
-    + "The " + agTotal + "-pair reference set is the whole-corpus pass's " + refHigh + ' high-confidence (Snap &ge; 75%) verbatim-verified findings, measuring whether RAG recovers what whole-corpus sees; Track 4 provides an independent external deterministic ground-truth benchmark.';
+    + '<br><br><strong>Hard Factual Errors Recalled:</strong> ' + heLabel(he.whole) + ' whole-corpus vs ' + heLabel(he.agentic) + ' Agentic RAG vs ' + heLabel(he.bm25) + ' BM25 RAG on the 4 hard factual error pairs (<code>2501.16182|2608.07616</code>, <code>2111.00396|2406.08128</code>, <code>2312.00752|2402.01771</code>, <code>2312.06635|2404.02882</code>), alongside the ' + agTotal + '-pair whole-corpus reference set (' + refHigh + ' / ' + agTotal + ' vs ' + refAgentic + ' / ' + agTotal + ' vs 0 / ' + agTotal + '). '
+    + '<strong>Full 11-finding breakdown for the 80-paper run:</strong> <strong>4</strong> hard factual errors (<code>GLA</code> gating inversion, <code>Swin-T</code>/<code>Swin-B</code> mislabeling, <code>Mamba</code> <code>A</code> matrix misstatement, <code>CHELA</code> corrupted <code>DSS</code>/<code>S4</code> row), <strong>3</strong> comparability warnings (<code>MMLU</code> 5-shot vs 0-shot, <code>Linear Transformer</code> seed explosion, <code>LoLCATs</code> recovery definitions), <strong>3</strong> scope/follow-up differences, and <strong>1</strong> low-confidence ambiguity (<code>53.4%</code> Snap), plus <strong>2</strong> candidate pairs (<code>2611.32969</code>) rejected and demoted by the deterministic verbatim verifier (<code>results/80-papers/ledger.json</code>). '
+    + "The " + agTotal + "-pair reference set is the whole-corpus pass's " + refHigh + ' high-confidence (Snap &ge; 75%) verbatim-verified findings, measuring whether RAG recovers what whole-corpus sees. <strong>Track 4</strong> is an independent deterministic ground-truth benchmark for whole-corpus counting and grounding, not for conflict precision.';
 })();
 document.getElementById('ablation-3way-body').innerHTML = \`
   <tr>
@@ -1070,6 +1097,7 @@ document.getElementById('ablation-3way-body').innerHTML = \`
     <td class="num"><strong>\${conflicts.length}</strong></td>
     <td class="num"><strong>\${DATA.snapUsage?.conflictsHighConf} / \${DATA.snapUsage?.conflictsChecked}</strong></td>
     <td class="num"><strong>\${pct(DATA.snapUsage?.avgConflictConf)}</strong></td>
+    <td class="num"><span class="pill high">${hardRecallLabel(wholeHardErrors)}</span></td>
     <td class="num"><span class="pill high">10 / 10 (100%)</span></td>
   </tr>
   <tr>
@@ -1079,6 +1107,7 @@ document.getElementById('ablation-3way-body').innerHTML = \`
     <td class="num">\${ag ? ag.verified_conflicts : '...'}</td>
     <td class="num">\${ag ? \`\${ag.snap_high_conf} / \${ag.verified_conflicts}\` : '...'}</td>
     <td class="num">\${ag ? pct(ag.snap_avg_conf) : '...'}</td>
+    <td class="num"><span class="pill crimson">${hardRecallLabel(agenticHardErrors)}</span></td>
     <td class="num"><span class="pill crimson">\${ag ? \`\${ag.flagship_recalled} / \${ag.flagship_total}\` : 'Pending'}</span></td>
   </tr>
   <tr>
@@ -1088,6 +1117,7 @@ document.getElementById('ablation-3way-body').innerHTML = \`
     <td class="num">\${bm?.verified_conflicts}</td>
     <td class="num">\${bm?.snap_high_conf} / \${bm?.verified_conflicts}</td>
     <td class="num">\${pct(bm?.snap_avg_conf)}</td>
+    <td class="num"><span class="pill crimson">${hardRecallLabel(bm25HardErrors)}</span></td>
     <td class="num"><span class="pill crimson">0 / 10 (0%)</span></td>
   </tr>
 \`;

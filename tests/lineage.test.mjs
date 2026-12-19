@@ -188,6 +188,59 @@ test('erratum and pre-submission check markdown formatting', async () => {
   assert.match(rem, /paperB\.id === "2404\.02882"/);
 });
 
+test('classifyConflict separates Factual Error, Comparability, and Low Confidence in erratum exports', async () => {
+  const { classifyConflict, formatErratumMarkdown, formatOpenReviewComment } = await import('../src/erratum.mjs');
+  const factual = {
+    type: 'citation_telephone',
+    paperA: { id: '2312.06635', quote: 'data-dependent gating', claim: 'GLA uses data-dependent gating.' },
+    paperB: { id: '2404.02882', quote: 'data-independent gating', claim: 'LASP says GLA uses data-independent gating.' },
+    why: 'LASP inverts GLA gating.',
+    snap_confidence: 0.998,
+  };
+  const comparability = {
+    type: 'metric_aliasing',
+    paperA: { id: '2608.28444', quote: 'MMLU-5shot', claim: '5-shot MMLU.' },
+    paperB: { id: '2510.05901', quote: 'all zero-shot', claim: 'Zero-shot MMLU.' },
+    why: 'MMLU 5-shot vs zero-shot.',
+    snap_confidence: 0.999,
+  };
+  const low = { ...comparability, type: 'baseline_drift', snap_confidence: 0.534 };
+  const explicit = { ...comparability, class: 'Factual Error' };
+
+  assert.equal(classifyConflict(factual), 'Factual Error');
+  assert.equal(classifyConflict(comparability), 'Comparability');
+  assert.equal(classifyConflict(low), 'Low Confidence');
+  assert.equal(classifyConflict(explicit), 'Factual Error');
+
+  const factualMd = formatErratumMarkdown(factual, 2);
+  assert.match(factualMd, /### Erratum Candidate #2/);
+  assert.match(factualMd, /- \*\*Class:\*\* Factual Error/);
+  assert.match(factualMd, /Verify the exact wording, equation, or table row/);
+
+  const comparabilityMd = formatErratumMarkdown(comparability, 3);
+  assert.match(comparabilityMd, /### Comparability Check #3/);
+  assert.match(comparabilityMd, /- \*\*Class:\*\* Comparability/);
+  assert.match(comparabilityMd, /Reconcile the differing protocols/);
+
+  const lowMd = formatErratumMarkdown(low, 4);
+  assert.match(lowMd, /### Low-Confidence Flag #4/);
+  assert.match(lowMd, /- \*\*Class:\*\* Low Confidence/);
+
+  assert.match(formatOpenReviewComment(factual), /\[Factual Error\]/);
+  assert.match(formatOpenReviewComment(comparability), /\[Comparability\]/);
+});
+
+test('conflict prompts avoid a fixed finding quota and allow empty conflicts', async () => {
+  const { buildConflictPrompt, buildConflictReminder } = await import('../src/prompt.mjs');
+  const prompt = buildConflictPrompt({ digest: [], paperCount: 80 });
+  const reminder = buildConflictReminder();
+  assert.doesNotMatch(prompt, /8 to 12/);
+  assert.doesNotMatch(reminder, /8 to 12/);
+  assert.match(prompt, /return \{"conflicts": \[\]\}/);
+  assert.match(reminder, /return \{"conflicts": \[\]\}/);
+  assert.doesNotMatch(prompt, /\u2014/);
+});
+
 test('buildRepairFeedback and buildCacheKey work deterministically', async () => {
   const { buildRepairFeedback } = await import('../src/repair.mjs');
   const { buildCacheKey } = await import('../src/model.mjs');

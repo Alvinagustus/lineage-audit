@@ -41,14 +41,18 @@ Chunked RAG (and even **Agentic Multi-Query RAG**) cannot reliably hold both dis
 
 All three arms run the exact same `subq-savant-1.4` model, the exact same 80 real arXiv LaTeX papers, the exact same conflict/drift prompt, and the exact same verbatim + SubQ Snap 1.3 verifier ([`scripts/ablation-rag.mjs`](scripts/ablation-rag.mjs), [`scripts/ablation-agentic.mjs`](scripts/ablation-agentic.mjs)):
 
-| Retrieval Arm | Prompt Tokens | Papers Visible | Verbatim Conflicts | Snap 1.3 ≥ 75% | Avg Snap 1.3 | Flagship Catches Recalled |
-|---|---:|---:|---:|---:|---:|---:|
-| **Whole-Corpus Savant 1.4 (No RAG)** | **1,917,734** | **80 / 80 (100%)** | **11** | **10 / 11** | **92.3%** | **10 / 10 (100%)** |
-| Agentic 6-Query RAG (+1 cached repair) | 49,357 | 24 / 80 (30%) | 10 | 7 / 10 | 78.7% | **2 / 10 (20%)**; missed 80% |
-| BM25 Top-60 Chunked RAG (6 queries) | 40,686 | 24 / 80 (30%) | 9 | 6 / 9 | 79.4% | **0 / 10 (0%)**; missed 100% |
+| Retrieval Arm | Prompt Tokens | Papers Visible | Verbatim Conflicts | Snap 1.3 ≥ 75% | Avg Snap 1.3 | Hard Factual Errors Recalled (4 pairs) | Whole-Corpus Reference Set (10 pairs) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Whole-Corpus Savant 1.4 (No RAG)** | **1,917,734** | **80 / 80 (100%)** | **11** | **10 / 11** | **92.3%** | **4 / 4 (100%)** | **10 / 10 (100%)** |
+| Agentic 6-Query RAG (+1 cached repair) | 49,357 | 24 / 80 (30%) | 10 | 7 / 10 | 78.7% | **0 / 4 (0%)** | 2 / 10 (20%); missed 80% |
+| BM25 Top-60 Chunked RAG (6 queries) | 40,686 | 24 / 80 (30%) | 9 | 6 / 9 | 79.4% | **0 / 4 (0%)** | **0 / 10 (0%)**; missed 100% |
 
 > **Why RAG misses 80–100% of flagship catches (the discovery problem):**
-> Flagship catches are defined as hard factual, numeric, or protocol discrepancies (mislabeled baselines, row-swapped tables, inverted gating definitions, and incompatible evaluation protocols) rather than general framing differences. While Agentic 6-Query RAG surfaced 7 findings with Snap ≥ 75%, **6** were general setup/terminology differences (hybrid naming, tokenizer perplexity, MQAR state size, LongBench/RULER subsets, LoRA conversion details) and only **1** high-confidence finding (2/10 pairs total, with the second scoring 12.5% Snap) matched a flagship error; you cannot write a search query for a table row-swap or citation inversion you do not know exists. The 10-pair reference set is the whole-corpus pass's 10 high-confidence (Snap ≥ 75%) verbatim-verified findings, measuring whether RAG recovers what whole-corpus sees; Track 4 provides an independent external deterministic ground-truth benchmark.
+> Flagship catches are defined as hard factual, numeric, or protocol discrepancies (mislabeled baselines, row-swapped tables, inverted gating definitions, and incompatible evaluation protocols) rather than general framing differences. **Hard Factual Errors Recalled: 4 / 4 (100%) vs 0 / 4 (0%) Agentic RAG vs 0 / 4 (0%) BM25 RAG** on the 4 hard factual error pairs (`2501.16182|2608.07616`, `2111.00396|2406.08128`, `2312.00752|2402.01771`, `2312.06635|2404.02882`), alongside the 10-pair whole-corpus reference set (`10 / 10` vs `2 / 10` vs `0 / 10`). While Agentic 6-Query RAG surfaced 7 findings with Snap ≥ 75%, **6** were general setup/terminology differences (hybrid naming, tokenizer perplexity, MQAR state size, LongBench/RULER subsets, LoRA conversion details) and only **1** high-confidence finding (2/10 pairs total, with the second scoring 12.5% Snap) matched a flagship error; you cannot write a search query for a table row-swap or citation inversion you do not know exists.
+>
+> **Full 11-finding breakdown for the 80-paper run:** `4` hard factual errors (`GLA` gating inversion, `Swin-T`/`Swin-B` mislabeling, `Mamba` `A` matrix misstatement, `CHELA` corrupted `DSS`/`S4` row), `3` comparability warnings (`MMLU` 5-shot vs 0-shot, `Linear Transformer` seed explosion, `LoLCATs` recovery definitions), `3` scope/follow-up differences, and `1` low-confidence ambiguity (`53.4%` Snap), plus `2` candidate pairs (`2611.32969`) rejected and demoted by the deterministic verbatim verifier (`results/80-papers/ledger.json`).
+>
+> **The 10-pair reference set** is the whole-corpus pass's 10 high-confidence (Snap ≥ 75%) verbatim-verified findings, measuring whether RAG recovers what whole-corpus sees. **Track 4** is an independent deterministic ground-truth benchmark for whole-corpus counting and grounding, not for conflict precision.
 
 Even when **Savant 1.4 itself** reads the 80-paper digest and plans 6 targeted search queries, top-60 chunk retrieval still leaves **70% of the corpus invisible** and misses **8 of 10** flagship catches.
 
@@ -69,7 +73,7 @@ Scaling the exact same pipeline to **160 real arXiv LaTeX papers** (`14.1M` char
 
 ### Track 4: Whole-Corpus Empirical Census (1.91M vs. 3.71M Tokens)
 
-To map Savant 1.4's sparse-attention boundary beyond per-paper extraction and cross-paper synthesis, we ran an identical deterministic-ground-truth counting census (`LINEAGE_EFFORT=high`) across our real 80-paper (`1.91M` tok) and 160-paper (`3.71M` tok) LaTeX corpora, scoring per-paper Precision/Recall/F1 and raw occurrence counts against exact regex ground truth on the exact packed text ([80p JSON](results/80-papers/count-hay.json), [160p JSON](results/160-papers/count-hay.json)):
+To map Savant 1.4's sparse-attention boundary beyond per-paper extraction and cross-paper synthesis, we ran an identical deterministic-ground-truth counting census (`LINEAGE_EFFORT=high`) across our real 80-paper (`1.91M` tok) and 160-paper (`3.71M` tok) LaTeX corpora, scoring per-paper Precision/Recall/F1 and raw occurrence counts against exact regex ground truth on the exact packed text ([80p JSON](results/80-papers/count-hay.json), [160p JSON](results/160-papers/count-hay.json)). Track 4 is an independent deterministic ground-truth benchmark for whole-corpus counting and grounding, not for conflict precision:
 
 | Counting Task (Exact Disk Ground Truth) | 80 Papers (`1,910,064` tok · `30,269` reasoning tok) | 160 Papers (`3,705,933` tok · `2,220` reasoning tok) |
 |---|---|---|
