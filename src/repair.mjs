@@ -33,7 +33,7 @@ export function buildRepairFeedback(candidates, ledger) {
   lines.push('');
   lines.push('REPAIR INSTRUCTIONS:');
   lines.push('- Re-emit ONLY the repaired conflicts above (plus keep any already-verified conflicts if helpful) as ONE JSON object: {"conflicts":[...]}.');
-  lines.push('- For each failed side, locate the exact sentence/table row in the frozen corpus above and copy a **character-for-character contiguous substring (45 to 170 chars)** directly from raw LaTeX — no paraphrasing, no ellipses, no dropped macros.');
+  lines.push('- For each failed side, locate the exact sentence/table row in the frozen corpus above and copy a **character-for-character contiguous substring (45 to 170 chars)** directly from raw LaTeX: no paraphrasing, no ellipses, no dropped macros.');
   lines.push('- If a claim is not actually supported by verbatim LaTeX in that paper, drop that conflict rather than guessing.');
   return { count: failed.size, prompt: lines.join('\n') };
 }

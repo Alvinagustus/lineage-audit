@@ -684,7 +684,7 @@ const html = `<!doctype html>
     <section id="pre-submit">
       <h2><span class="sec-num">02</span>Pre-Submission Draft Linter (<code>lineage check</code>)</h2>
       <p class="lead">
-        Lineage is not a one-off study: researchers run <code>lineage check &lt;draft.tex|arxiv-id&gt; &lt;corpusDir&gt;</code> before conference submission over a prompt-cached reference corpus. Below are two live runs executed on SubQ Savant 1.4 + Snap 1.3.
+        Lineage is not a one-off study: researchers run <code>lineage check &lt;draft.tex|arxiv-id&gt; &lt;corpusDir&gt;</code> before conference submission over a prompt-cached reference corpus. Below are six live runs executed on SubQ Savant 1.4 + Snap 1.3.
       </p>
       <div class="check-shell">
         <div class="check-tabs">

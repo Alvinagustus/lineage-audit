@@ -26,9 +26,9 @@ import { verifySemanticWithSnap } from '../src/snap.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DRAFT_ID = '2601.07832';
-const DRAFT_SRC = '/home/ubuntu/workspace/corpus-150/2601.07832';
+const DRAFT_SRC = process.env.LINEAGE_DRAFT_SRC || path.resolve('corpus-150/2601.07832');
 const PLANTED_DRAFT_DIR = '/tmp/draft-2601.07832-planted';
-const CORPUS_SRC = '/home/ubuntu/workspace/corpus-80';
+const CORPUS_SRC = process.env.LINEAGE_CORPUS_SRC || path.resolve('corpus-80');
 const GROUND_TRUTH_PATH = path.join(ROOT, 'results/80-papers/planted_check_ground_truth.json');
 const BENCHMARK_PATH = path.join(ROOT, 'results/80-papers/planted_check_benchmark.json');
 const DIGEST_PATH = path.join(ROOT, 'results/80-papers/findings.json');

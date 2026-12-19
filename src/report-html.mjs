@@ -31,7 +31,7 @@ export function renderHtmlReport({ papers, findings, ledger = [], computed, stat
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lineage — Whole-Corpus Methodology Audit (${papers.length} Papers)</title>
+<title>Lineage: Whole-Corpus Methodology Audit (${papers.length} Papers)</title>
 <style>
   :root {
     --bg: #0b0f14;
@@ -189,7 +189,7 @@ export function renderHtmlReport({ papers, findings, ledger = [], computed, stat
 
   <section id="ledger">
     <h2>Verification &amp; Demotion Ledger</h2>
-    <p class="sec-note">Inspect every quote check—including exact demoted rows that failed verbatim verification against the paper source.</p>
+    <p class="sec-note">Inspect every quote check, including exact demoted rows that failed verbatim verification against the paper source.</p>
     <div class="pills" id="ledger-tabs"></div>
     <div class="toolbar">
       <input class="search" id="ledger-search" type="search" placeholder="Filter ledger by paper ID, field, or quote...">
@@ -309,7 +309,7 @@ function renderReadiness() {
       '<td class="mono"><a href="https://arxiv.org/abs/' + esc(r.paper) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">' + esc(r.paper) + '</a></td>' +
       '<td>' + esc(r.method) + '</td>' +
       '<td><span class="score s-' + r.score + '">' + r.score + '/' + r.max + '</span></td>' +
-      '<td class="mono muted">' + esc(r.missing.join(', ') || '—') + '</td>' +
+      '<td class="mono muted">' + esc(r.missing.join(', ') || '-') + '</td>' +
     '</tr>'
   ).join('');
   document.querySelectorAll('#readiness-body tr.clickable').forEach((tr) => tr.onclick = () => openDrawer(tr.dataset.paper));
@@ -362,7 +362,7 @@ function renderLedger() {
   document.getElementById('ledger-body').innerHTML = rows.map((l) =>
     '<tr><td class="mono">' + esc(l.paper) + '</td><td class="mono muted">' + esc(l.field) + '</td>' +
     '<td class="mono st-' + esc(l.status) + '">' + esc(l.status) + '</td>' +
-    '<td class="mono" style="font-size:12px">' + esc(l.quote || l.value || '—') + '</td></tr>'
+    '<td class="mono" style="font-size:12px">' + esc(l.quote || l.value || '-') + '</td></tr>'
   ).join('') || '<tr><td colspan="4" class="muted">No matching ledger rows.</td></tr>';
 }
 document.getElementById('ledger-search').oninput = (e) => { ledgerQuery = e.target.value; renderLedger(); };
