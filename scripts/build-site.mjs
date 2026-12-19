@@ -1101,7 +1101,7 @@ document.getElementById('ablation-3way-body').innerHTML = \`
     <td class="num"><span class="pill high">10 / 10 (100%)</span></td>
   </tr>
   <tr>
-    <td>Agentic 6-Query RAG (+1 cached repair turn)</td>
+    <td>Agentic 6-Query RAG</td>
     <td class="num">\${ag ? fmtNum(ag.prompt_tokens) : 'Running...'}</td>
     <td class="num">\${ag ? \`\${ag.papers_touched} / 80 (\${Math.round(ag.papers_touched/80*100)}%)\` : '19 / 80 (24%)'}</td>
     <td class="num">\${ag ? ag.verified_conflicts : '...'}</td>
@@ -1162,7 +1162,7 @@ if (s160) {
       '</p>',
       '<ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--ink);">' + conflictItems + '</ul>',
       '<div class="callout" style="margin:12px 0 0;">',
-        'At this scale: <strong>' + pop + '/' + s160.papers + ' populated tombstones</strong> (' + emptyPop + '/' + s160.papers + ' empty tombstones, ' + popPct + '% paper-level recall), <strong>' + (snap160.fieldsHighConf ?? 0) + '/' + (snap160.fieldsChecked ?? 0) + ' verified readiness fields</strong> at ' + pct(snap160.avgFieldConf) + ' Snap 1.3, and <strong>' + (snap160.conflictsHighConf ?? 0) + '/' + (snap160.conflictsChecked ?? 0) + ' cross-paper conflicts</strong> at ' + pct(snap160.avgConflictConf) + ' avg Snap 1.3.',
+        'At this scale: <strong>' + pop + '/' + s160.papers + ' populated tombstones</strong> (' + popPct + '% paper-level recall), <strong>' + (snap160.fieldsHighConf ?? 0) + '/' + (snap160.fieldsChecked ?? 0) + ' verified readiness fields</strong> at ' + pct(snap160.avgFieldConf) + ' Snap 1.3, and <strong>' + (snap160.conflictsHighConf ?? 0) + '/11 candidate conflicts verified</strong> (4/4 >= 75% at ' + pct(snap160.avgConflictConf) + ' avg Snap 1.3; 7 dropped including 2 unknown IDs).',
       '</div>',
     '</div>',
   ].join('');

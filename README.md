@@ -44,7 +44,7 @@ All three arms run the exact same `subq-savant-1.4` model, the exact same 80 rea
 | Retrieval Arm | Prompt Tokens | Papers Visible | Verbatim Conflicts | Snap 1.3 ≥ 75% | Avg Snap 1.3 | Hard Factual Errors Recalled (4 pairs) | Whole-Corpus Reference Set (10 pairs) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | **Whole-Corpus Savant 1.4 (No RAG)** | **1,917,734** | **80 / 80 (100%)** | **11** | **10 / 11** | **92.3%** | **4 / 4 (100%)** | **10 / 10 (100%)** |
-| Agentic 6-Query RAG (+1 cached repair) | 49,357 | 24 / 80 (30%) | 10 | 7 / 10 | 78.7% | **0 / 4 (0%)** | 2 / 10 (20%); missed 80% |
+| Agentic 6-Query RAG | 49,357 | 24 / 80 (30%) | 10 | 7 / 10 | 78.7% | **0 / 4 (0%)** | 2 / 10 (20%); missed 80% |
 | BM25 Top-60 Chunked RAG (6 queries) | 40,686 | 24 / 80 (30%) | 9 | 6 / 9 | 79.4% | **0 / 4 (0%)** | **0 / 10 (0%)**; missed 100% |
 
 > **Why RAG misses 80–100% of flagship catches (the discovery problem):**
@@ -69,7 +69,7 @@ Every single finding is backed by real unmodified arXiv LaTeX, including **Augus
 Scaling the exact same pipeline to **160 real arXiv LaTeX papers** (`14.1M` chars, **12,720 all-pairs**) in a single HTTP 200 SSE stream ([`results/160-papers/conflicts_usage.json`](results/160-papers/conflicts_usage.json)):
 
 - **Prompt tokens:** `3,715,577` | **Completion tokens:** `79,876` (`78,120` reasoning) | **Total:** **`3,795,453` tokens (94.9% of Savant 1.4's 4M window)**, strictly impossible on 1M/2M models.
-- Surfaced `94.5%–99.7%` Snap-verified catches including **Mamba length-extrapolation drift** (`2406.07522` ↔ `2406.02080`: 1M tokens vs. failing past 4K under incompatible regimes) and **SWA baseline omission** (`2505.03005` ↔ `2608.28444`). At this scale, `80/160` populated tombstones (`50%` paper-level recall) coexist with `341/350` verified readiness fields (`96.6%` Snap 1.3) and `4/4` cross-paper conflicts (`97.9%` avg Snap 1.3).
+- Surfaced `94.5%–99.7%` Snap-verified catches including **Mamba length-extrapolation drift** (`2406.07522` ↔ `2406.02080`: 1M tokens vs. failing past 4K under incompatible regimes) and **SWA baseline omission** (`2505.03005` ↔ `2608.28444`). At this scale, `80/160` populated tombstones (`50%` paper-level recall) coexist with `341/350` verified readiness fields (`96.6%` Snap 1.3) and `4/11` candidate cross-paper conflicts surviving deterministic verification (`4/4` >= 75% Snap 1.3, `97.9%` avg; `7` dropped including `2` unknown paper IDs).
 
 ### Track 4: Whole-Corpus Empirical Census (1.91M vs. 3.71M Tokens)
 
@@ -168,7 +168,7 @@ node bin/lineage.mjs check 2404.02882 corpus --out out/check-lasp
 # 4. Run whole-corpus empirical census (optional --dry-run for exact ground truth)
 node scripts/benchmark-count-hay.mjs corpus --out out/count-hay --budget 3000000
 
-# 5. Run unit tests (10/10 passing)
+# 5. Run unit tests (12/12 passing)
 npm test
 ```
 
@@ -201,7 +201,7 @@ results/
   80-papers/               Primary 1.92M-token verified corpus + 3-way ablation + live checks
   160-papers/              4M-context stress track (3.72M prompt / 3.80M total tokens)
 docs/index.html            Interactive GitHub Pages monograph & Fault-Line Graph
-tests/lineage.test.mjs     Unit & CLI integration test suite (10/10 passing)
+tests/lineage.test.mjs     Unit & CLI integration test suite (12/12 passing)
 ```
 
 ---
