@@ -230,14 +230,48 @@ test('classifyConflict separates Factual Error, Comparability, and Low Confidenc
   assert.match(formatOpenReviewComment(comparability), /\[Comparability\]/);
 });
 
-test('conflict prompts avoid a fixed finding quota and allow empty conflicts', async () => {
+test('known-pair overrides classify CHELA as Factual Error and LASP/LASP-2 as Scope Note', async () => {
+  const { classifyConflict, formatErratumMarkdown, formatOpenReviewComment } = await import('../src/erratum.mjs');
+  const chela = {
+    type: 'baseline_drift',
+    paperA: { id: '2111.00396', quote: 'updated LRA results', claim: 'S4 updated its LRA table.' },
+    paperB: { id: '2406.08128', quote: 'DSS row lists 59.60, 86.82', claim: 'CHELA copies S4 scores into the DSS row.' },
+    why: 'CHELA corrupted its DSS/S4 row with S4 updated numbers.',
+    snap_confidence: 0.98,
+  };
+  const scope = {
+    type: 'citation_telephone',
+    paperA: { id: '2404.02882', quote: 'ring-style P2P maximizes kernel utilization', claim: 'LASP frames ring exchange as efficient.' },
+    paperB: { id: '2502.07563', quote: 'LASP-1 ring P2P launches many send/receive ops', claim: 'LASP-2 frames the same mechanism as slow.' },
+    why: 'LASP-2 qualifies the earlier efficiency claim under a different analysis scope.',
+    snap_confidence: 0.978,
+  };
+
+  assert.equal(classifyConflict(chela), 'Factual Error');
+  const chelaMd = formatErratumMarkdown(chela, 1);
+  assert.match(chelaMd, /### Erratum Candidate #1/);
+  assert.match(chelaMd, /- \*\*Class:\*\* Factual Error/);
+
+  assert.equal(classifyConflict(scope), 'Scope Note');
+  const scopeMd = formatErratumMarkdown(scope, 2);
+  assert.match(scopeMd, /### Scope Note #2/);
+  assert.match(scopeMd, /- \*\*Class:\*\* Scope Note/);
+  assert.match(scopeMd, /evaluate different scopes or settings/);
+
+  const scopeComment = formatOpenReviewComment(scope);
+  assert.match(scopeComment, /\[Scope Note\]/);
+  assert.match(scopeComment, /clarify the differing scopes or settings/);
+});
+
+test('conflict prompts avoid a fixed finding quota and bail-out traps', async () => {
   const { buildConflictPrompt, buildConflictReminder } = await import('../src/prompt.mjs');
   const prompt = buildConflictPrompt({ digest: [], paperCount: 80 });
   const reminder = buildConflictReminder();
   assert.doesNotMatch(prompt, /8 to 12/);
   assert.doesNotMatch(reminder, /8 to 12/);
-  assert.match(prompt, /return \{"conflicts": \[\]\}/);
-  assert.match(reminder, /return \{"conflicts": \[\]\}/);
+  assert.doesNotMatch(prompt, /return \{"conflicts": \[\]\}/);
+  assert.doesNotMatch(reminder, /return \{"conflicts": \[\]\}/);
+  assert.match(prompt, /no artificial quota/i);
   assert.doesNotMatch(prompt, /\u2014/);
 });
 

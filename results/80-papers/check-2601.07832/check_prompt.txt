@@ -1,0 +1,1604 @@
+You are running a PRE-SUBMISSION SCIENTIFIC LINT on ONE candidate manuscript against a reference corpus of 80 published arXiv papers in a single whole-corpus pass.
+
+CANDIDATE MANUSCRIPT UNDER AUDIT:
+- Paper ID: 2601.07832
+- Title: 2601.07832
+
+The full LaTeX source of 2601.07832 AND all 80 reference papers is attached.
+Your job is to check whether 2601.07832 makes ANY verifiable methodological, citation, or baseline errors relative to the 80 reference papers:
+1. citation_telephone: 2601.07832 cites or characterizes a reference paper in THIS corpus in a way that inverts, misquotes, or contradicts what that reference paper's own LaTeX says (e.g., wrong gating/selectivity mechanism, wrong complexity, wrong equation/matrices).
+2. baseline_drift: 2601.07832 copies or re-reports numbers/properties for a reference baseline that differ from or swap rows with the original paper's table/text.
+3. incompatible_baseline: 2601.07832 compares against a reference baseline under mismatched parameter count, compute budget, context length, or model variant (e.g., mislabeling a smaller variant as a larger one).
+4. metric_aliasing: 2601.07832 compares a metric under the same name that is computed differently in the reference paper (different task subset, normalization, tokenizer, or shot count).
+5. split_mismatch: 2601.07832 evaluates on a different split, preprocessing, or pretraining-vs-scratch protocol than the reference paper while placing numbers side-by-side.
+6. buried_contradiction: a detail buried in a reference paper's appendix, footnote, or ablation table contradicts an assumption or claim in 2601.07832.
+
+CRITICAL RULES (every quote is mechanically substring-checked against raw LaTeX on disk; any mismatch is discarded):
+- EVERY conflict MUST pair 2601.07832 (as paperB.id) with ONE exact reference paper arXiv ID from the attached corpus (as paperA.id).
+- Copy a **contiguous, character-for-character substring (45 to 170 characters)** directly from each paper's raw LaTeX source.
+- Keep any LaTeX macros inside the span EXACTLY as written, OR pick a clean contiguous prose/table span inside one line/sentence.
+- NEVER paraphrase, NEVER normalize punctuation/hyphens, NEVER use ellipses (...), NEVER stitch non-adjacent clauses.
+- Report 1 to 6 rock-solid, high-signal findings. If there are genuinely no concrete incompatibilities, return {"conflicts":[]}.
+
+===== CANDIDATE DRAFT 2601.07832 | 2601.07832 =====
+
+\documentclass[]{style}
+
+\usepackage[toc,page,header]{appendix}
+
+\input{resources/packages}
+\setlength{\cftbeforesubsecskip}{1.5pt}
+
+
+\newcommand{\nameofblock}{{{Multi-head Linear Attention}}}
+\newcommand{\nameofblockabb}{{{MHLA}}}
+
+\definecolor{bestcolorT}{HTML}{9898FF}
+\definecolor{secondcolorT}{HTML}{96FF96}
+\colorlet{bestcolor}{bestcolorT!70}
+\colorlet{secondcolor}{secondcolorT!70}
+
+\definecolor{defblue}{HTML}{D9E8F5}
+\definecolor{defbluesolid}{HTML}{5B9BD5}
+\definecolor{attredsolid}{HTML}{D4237A}
+
+\definecolor{myorange}{HTML}{F3AA84}
+
+\usepackage[most]{tcolorbox}
+
+\newtcolorbox{mydefbox}{colback=blue!5!white, colframe=blue!75!black, title=Definition}
+\newtcolorbox{myconbox}{colback=green!5!white, colframe=green!60!black, title=Observation}
+
+\tcbuselibrary{theorems}
+
+\newcounter{mycounter}
+\newcounter{mydefinition}
+\newtcolorbox[use counter=mydefinition]{definitionbox}[1][]{
+  colback=blue!1!white,   % background color
+  colframe=myblue, % border color
+  fonttitle=\bfseries,
+  coltitle=black,
+  title=Conclusion~\themydefinition, % auto-numbered title
+  boxrule=0.6pt,
+  #1
+}
+
+\definecolor{myblue}{HTML}{b8c6e4}
+\definecolor{mygreen}{HTML}{cadfb8}
+
+\newtcolorbox[]{conclusionbox}[1][]{
+  colback=green!1!white,
+  colframe=mygreen,
+  fonttitle=\bfseries,
+  coltitle=black,
+  title=Observation, % auto-numbered title
+  boxrule=0.6pt,
+  #1
+}
+
+\title{MHLA: Restoring Expressivity of Linear Attention \\ via Token-Level Multi-Head}
+
+\author{
+  Kewei Zhang\texorpdfstring{$^{1*}$}{} \hspace{0.1cm}
+  Ye Huang\texorpdfstring{$^{1*}$}{} \hspace{0.1cm}
+  Yufan Deng\texorpdfstring{$^{1}$}{} \hspace{0.1cm}
+  Jincheng Yu\texorpdfstring{$^{2}$}{} \hspace{0.1cm}
+  Junsong Chen\texorpdfstring{$^{2}$}{} \hspace{0.4cm}
+  Huan Ling\texorpdfstring{$^{2}$}{} \hspace{0.1cm}
+  Enze Xie\texorpdfstring{$^{2}$}{} \hspace{0.1cm}
+  Daquan Zhou\texorpdfstring{$^{1}$}{}
+}
+
+\affiliation[1]{Peking University}
+\affiliation[2]{NVIDIA}
+\contribution[*]{Equal contribution}
+
+
+
+
+
+\input{sec/0_abstract}
+
+\checkdata[
+\raisebox{-0.2em}{\includegraphics[width=0.025\linewidth]{figs/icons/globe.png}}~~Project Page]{\href{https://dagroup-pku.github.io/MHLA}{\texttt{https://dagroup-pku.github.io/MHLA}}
+\\[-1.5ex]}
+
+\checkdata[
+\raisebox{-0.2em}{\includegraphics[width=0.025\linewidth]{figs/icons/github.png}}~~GitHub Repo]{\href{https://github.com/DAGroup-PKU/MHLA}{\texttt{https://github.com/DAGroup-PKU/MHLA}}
+\\[-1.7ex]}
+\crefname{figure}{Fig.}{Figs.}
+
+\checkdata[
+\raisebox{-0.2em}{\includegraphics[width=0.025\linewidth]{figs/icons/hf.png}}~~Huggingface Repo]{\href{https://huggingface.co/DAGroup-PKU/MHLA}{\texttt{https://huggingface.co/DAGroup-PKU/MHLA}}
+\\[-1.7ex]}
+\crefname{figure}{Fig.}{Figs.}
+
+\begin{document}
+
+\maketitle
+
+\input{sec/1_intro}
+\input{sec/2_related_work}
+\input{sec/3_method_analysis}
+\input{sec/4_method_mhla}
+\input{sec/5_experiment}
+\input{sec/6_conclusion}
+
+\clearpage
+
+\bibliographystyle{plainnat}
+\setlength{\bibhang}{0pt}
+\setlength\bibindent{0pt}
+\bibliography{main}
+
+\newpage
+\appendix
+\setcounter{page}{1}
+
+\input{sec/7_appendix}
+
+
+\end{document}
+
+
+\usepackage{natbib}
+
+\usepackage{CJKutf8}
+
+\usepackage{xargs}  
+
+\usepackage{todonotes}  
+
+\usepackage{multirow}
+
+
+\usepackage{cleveref}
+
+\usepackage{amsmath}
+\usepackage{dsfont}
+
+
+
+
+\usepackage{svg}
+
+\usepackage{mathrsfs}
+\usepackage{adjustbox}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{tcolorbox}
+\usepackage{changepage}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{wrapfig}
+\usepackage{epsfig}
+\usepackage{overpic}
+\usepackage{diagbox}
+\usepackage{fontawesome}
+\usepackage{bbding}
+\usepackage{wasysym}
+\usepackage{utfsym}
+\usepackage{mathtools}
+\usepackage[table]{xcolor}  % loads xcolor with table support
+\usepackage{colortbl}       % gives \columncolor, \rowcolor
+\usepackage{tabularx} % Add to your preamble
+\usepackage{makecell} % Add to your preamble
+\usepackage[dvipsnames]{xcolor}
+
+\newcolumntype{g}{>{\columncolor{gray!10}}c} % gray background
+\newcommand{\KVSet}{\mathbf{KV}}
+\newcommand{\ModelOuput}{\mathbf{X}_{\theta}}
+\newcommand{\KVOutput}{\mathbf{kv}}
+
+\definecolor{catgray}{gray}{0.9}
+\definecolor{skyblue}{rgb}{0.53,0.81,0.92} % sky blue
+
+\colorlet{skyblue!30}{skyblue!30!white} % 30% skyblue, 70% white
+
+\definecolor{customblue}{RGB}{70,130,180}  % This is equivalent to rgb(70,130,180)
+
+\newtcolorbox{evolbox}[2][]{%
+  enhanced,
+  colframe=customblue,
+  colback=white,
+  coltitle=white,
+  rounded corners,
+  boxrule=1pt,
+  titlerule=0pt,
+  toptitle=1mm,
+  bottomtitle=1mm,
+  fonttitle=\bfseries,
+  width=#2\textwidth, % This takes the second parameter as the width fraction
+  #1
+}
+
+\usepackage{minitoc}
+\usepackage{url}
+
+\PassOptionsToPackage{table,xcdraw}{xcolor}
+\usepackage{titletoc}
+\usepackage{placeins}
+\usepackage{pifont}
+
+\definecolor{RowBlue}{HTML}{E9F2FB}
+\definecolor{RowRed}{HTML}{F9EAEA}
+\definecolor{Top1}{HTML}{50DB4B} % 深绿
+\definecolor{Top2}{HTML}{A5FFA2} % 中绿
+\definecolor{Top3}{HTML}{D9FFD9} % 浅绿
+\definecolor{Sub1}{HTML}{EAB8B8}
+\definecolor{Sub2}{HTML}{E4E4E4}
+\newcommand{\cmark}{\textcolor{green!60!black}{\checkmark}}
+\newcommand{\xmark}{\textcolor{red!70!black}{\ding{55}}}
+
+\newcommand{\dq}[1]{{\textcolor{cyan}{[DQ: #1]}}}
+\newcommand{\myparagraph}[1]{\textbf{#1}\hspace{1.8ex}}
+
+\renewcommand{\emph}[1]{\textit{#1}}
+
+\abstract{
+While the Transformer architecture dominates many fields, its quadratic self-attention complexity hinders its use in large-scale applications. \textbf{Linear attention} offers an efficient alternative, but its direct application often degrades performance, with existing fixes typically re-introducing computational overhead through extra modules (e.g., depthwise separable convolution) that defeat the original purpose. In this work, we identify a key failure mode in these methods: \textbf{global context collapse}, where the model loses representational diversity. To address this, we propose \textbf{Multi-Head Linear Attention (MHLA)}, which preserves this diversity by computing attention within divided heads along the token dimension. We prove that MHLA maintains linear complexity while recovering much of the expressive power of softmax attention, and verify its effectiveness across multiple domains, achieving a \textbf{3.6\%} improvement on ImageNet classification, a {\textbf{6.3\%}} gain on NLP, a \textbf{12.6\%} improvement on image generation, and a \textbf{41\%} enhancement on video generation under the same time complexity.
+}
+
+
+\section{Introduction}
+\label{sec:intro}
+
+\begin{figure*}[h!]
+  \vspace{-35pt}
+      \centering
+      \begin{overpic}[width=0.95\linewidth]{figs/mhla_teaser.pdf}
+      \put(9.5,14.4){%
+        \begin{minipage}{0.2\linewidth}
+          \centering
+          \scriptsize
+          \resizebox{\textwidth}{!}{
+          \begin{tabular}{lcc}
+            \toprule
+            Model & Attn Type & FID$\downarrow$  \\
+            \midrule
+            \multirow{3}{*}{DiT-S/2} & Linear-Attn & 89.7  \\
+                                     & Self-Attn   & 68.4  \\
+                                     & MHLA(Ours)  & \textbf{59.8}  \\
+                                     
+            \midrule
+            \multirow{3}{*}{DiT-XL/2} & Linear-Attn & 28.63  \\
+                                      & Self-Attn   & 19.47  \\
+                                      & MHLA(Ours)  & \textbf{19.17}  \\
+                                      
+            \bottomrule
+          \end{tabular}
+          }
+        \end{minipage}
+      }
+    \end{overpic}
+  
+  \vspace{-3mm}
+  \caption{(a) \textbf{Generation results from our fine-tuned SANA model using MHLA.}   (b) \textbf{Performance and efficiency comparison between the proposed \nameofblockabb{} and baselines.} The throughput was tested on the NVIDIA H100 Tensor Core GPU. Following the previous method, we report the FID in the table at a resolution of $256 \times 256$. (c) \textbf{Multi-domain performance of MHLA.} We evaluate MHLA across diverse domains, demonstrating its strong and universal performance.
+(d)\textbf{ Throughput of DiT-S/2 at 4096 resolution across different devices.}
+    \textit{All improvements are solely due to \nameofblockabb{}}, and can be further combined with orthogonal techniques for even greater speedups. }
+  \label{fig:teaser}
+\end{figure*}
+
+Self-attention is the core module for the recent dominant model architecture, Transformer, for both computer vision \citep{dosovitskiy2020image}, natural language processing \citep{vaswani2017attention}, and generative tasks \citep{rombach2022high}.
+However, its quadratic time and memory complexity severely limit its scalability to long sequence tasks such as high-resolution image generative and video generation tasks \citep{zhou2022magicvideo,kong2024hunyuanvideo,zhou2024storydiffusion}.
+
+To address the efficiency issue, a growing line of research~\citep{katharopoulos2020transformers,choromanski2021rethinking} has developed linear attention mechanisms that replace the softmax kernel with associative feature maps. These approaches reduce the computational and memory complexity of attention from quadratic to linear by compressing all keys and values into a global summary. Although this improves efficiency, it eliminates one of the key advantages of softmax attention—its ability to adapt to each query individually. Consequently, linear attention often experiences notable accuracy degradation, particularly in long-sequence modeling tasks.
+
+Recent works~\citep{rala,focusedlinearattention,han2024inline} have sought to mitigate the performance degradation of linear attention by integrating components such as depthwise convolutions and gating modules. However, this reliance on external modules introduces additional computational overhead and continues to suffer from performance degradation as sequence length increases.
+In this paper, we present a solution to the performance bottleneck in linear attention that requires no additional depthwise convolution or self-attention modules.
+Our key insight is that, in conventional linear attention design, all tokens are compressed into a single global key–value summary (KV summary) that is shared by every query. This design could have reduced the model's representation capacity, as illustrated in Figs.~\ref{fig:teaser}b and \ref{fig:mhla_comparison}. 
+To evaluate diversity, we compare the rank of the attention weight matrices across different models. We find that using a shared global KV summary limits the model’s capacity to represent rich interactions, effectively capping it at a fixed rank. As sequences grow longer, this constraint tends to push the attention weights toward a more uniform distribution.
+In practice, this reduces diversity and degrades performance on tasks where queries must concentrate on a small subset of relevant tokens.
+
+
+Our design goal is therefore simple: restore query-dependent diversity, the ability for different queries to retrieve different contexts, without sacrificing linear-time behavior or introducing heavy auxiliary modules. 
+
+Thus, we introduce \nameofblock{} (\nameofblockabb{}) to achieve the aforementioned characteristics. Specifically, \nameofblockabb{} partitions tokens into non-overlapping blocks (“heads” in the spatial dimension), computes local key-value summaries, and lets each query block compute a query-conditioned mixture over these summaries to retrieve a tailored context; within the selected blocks, token contributions are further refined by a query-dependent reweighting module. 
+Thanks to the simplicity of \nameofblockabb{}, the implementation only relies on standard GEMMs, keeping the overall computational overhead negligible with  $O(N)$ complexity, retaining compatibility with streaming/stateful execution. It was clearly observed that adding \nameofblockabb{} raise the rank of the attention weights matrix significantly, as shown in Fig.~\ref{fig:rank_entropy_comparison}. The difference between previous linear attentions and MHLA is briefly illustrated in Fig.~\ref{fig:mhla_comparison}.
+
+
+
+We validate MHLA on image classification, image generation, natural language processing, and video generation tasks. Experiments show that MHLA consistently outperforms existing linear attention baselines with negligible computational overhead. Our main contributions are summarized as follows:
+\begin{itemize}[leftmargin=*]
+ \item We conduct an in-depth analysis of linear attention and identify one of the root causes of its performance degradation: the absence of grouping along the token dimension during similarity calculation. This limitation can be quantified by examining the rank of the attention matrix. %We hope these insights will inspire new directions for the advancement of linear attention.
+ \item We propose a new formulation of linear attention that achieves state-of-the-art performance on both discriminative and generative tasks, while maintaining $O(N)$ computational complexity and avoiding reliance on additional modules.
+ \item We conduct extensive experiments across various tasks, achieving state-of-the-art performance. On ImageNet, \nameofblockabb{} delivers a \textbf{3.6\%} accuracy gain over self-attention, while on image generation tasks it improves the performance of the DiT architecture by \textbf{12.6\%}. MHLA also achieves a {\textbf{6.3\%}} improvement on natural language processing tasks {and provides a substantial \textbf{41\%} improvement compared to vanilla linear attention in video generation tasks.}
+
+\end{itemize}
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.99\linewidth]{figs/MHLA_Comparison.pdf}
+    \vspace{-2mm}
+    \caption{\textbf{Comparison between the proposed MHLA and other linear attentions.} MHLA divides multiple heads on the token dimension. Through Multi-Head Mixing, MHLA restores query-conditioned selectivity by mixing KV summaries with query-specific weight, improving token-level diversity
+    while keeping linear complexity.}
+    \label{fig:mhla_comparison}
+    \vspace{-2mm}
+\end{figure}
+
+
+
+
+
+
+
+\section{Related Works}
+
+Transformers~\citep{vaswani2017attention} have advanced various fields~\citep{devlin2019bert,dosovitskiy2020image,saharia2022photorealistic}, but their quadratic time and memory complexity due to self-attention limit scalability, especially for long sequences. To overcome this, linear attention mechanisms~\citep{katharopoulos2020transformers,choromanski2021rethinking} have been proposed, which replace softmax with kernel-based methods to achieve linear time complexity. While these mechanisms improve the efficiency, they often lose expressiveness, making them suffer from a performance drop in capturing complex token interactions. Several solutions~\citep{rala,focusedlinearattention}, including adding convolutional layers or gating mechanisms, have attempted to recover performance but tend to introduce additional computational costs. See the detailed related works in the Appendix~\ref{sec:related_work}.
+
+
+
+
+
+\section{Analysis of Linear Attention}
+\label{sec:preliminary}
+\subsection{Preliminary}
+We first formulate the calculation of the attention weights for both self-attention and linear attention mechanism. Given an input token sequence $X \in \mathbb{R}^{N \times d}$, we first compute queries, keys, and values via
+$Q = XW_Q,\; K = XW_K,\; V = XW_V$, where $W_Q,W_K,W_V \in \mathbb{R}^{d \times d}$ are learnable projections.  
+The attention output of the token $i$ can be expressed as:
+\begin{equation}
+Y_i = \frac{\sum_{j=1}^{N} \mathrm{Sim}(Q_i,K_j) V_j}{\sum_{m=1}^{N} \mathrm{Sim}(Q_i,K_m)},
+\label{eq:attn-generic}
+\end{equation}
+where $\mathrm{Sim}(\cdot,\cdot)$ calculates the similarity between the input matrix.  
+In softmax attention~\citep{vaswani2017attention}, $\mathrm{Sim}(Q_i,K_j)=\exp(Q_iK_j^\top/\sqrt{d})$, all pairwise similarities need to be calculated and normalized per query, resulting in $O(N^2)$ complexity.  
+
+Linear attention replaces the exponential kernel with a positive feature map $\phi(\cdot)$ such that 
+\begin{equation}
+\mathrm{Sim}(Q_i,K_j)\approx\phi(Q_i)\phi(K_j)^\top, 
+\qquad
+Y_i = \frac{\phi(Q_i) \bigl(\sum_{j=1}^{N} \phi(K_j)^\top V_j\bigr)}
+{\phi(Q_i) \bigl(\sum_{m=1}^{N} \phi(K_m)^\top\bigr)},
+\label{eq:linear-attn}
+\end{equation}
+where the numerator and denominator can be precomputed as a global key--value summary $G=\sum_{j}\phi(K_j)^\top V_j$ and normalizer $z=\sum_{m}\phi(K_m)^\top$, respectively.  
+This reduces the complexity from $O(N^2)$ to $O(Nd_\phi)$, enabling linear-time scaling with sequence length.
+
+
+
+\subsection{Global Context Collapse}
+\label{subsec:gcc}
+Linear attention achieves linear-time complexity by reusing a global key--value summary across all queries, which can be formulated as  $G = \sum_{j=1}^{N} \phi(K_j)^\top V_j \in \mathbb{R}^{d \times d}$ . But this fixed-size design introduces an intrinsic information bottleneck:
+
+
+\begin{conclusionbox}
+
+As the sequence length $N$ increases, the information requiring representation exceeds the capacity of the fixed-size $d \times d$ matrix, leading to performance saturation. We term this phenomenon \emph{global context collapse}.
+\end{conclusionbox}
+
+This observation can be quantified using two complementary metrics, which are the rank and the sparsity of the attention matrix:
+
+
+\paragraph{Rank limitation.}
+The rank of the attention matrix has been widely studied as a key indicator of feature diversity and representational capacity in attention mechanisms~\citep{rala,focusedlinearattention,bhojanapalli2020lowrankbottleneckmultiheadattention}. Specifically, with $\widetilde Q = \phi(Q)$ and $\widetilde K = \phi(K)$, global linear attention produces
+\[
+A_{\mathrm{lin}} = \widetilde Q \,\widetilde K^\top \in \mathbb{R}^{n \times n},
+\qquad
+\operatorname{rank}(A_{\mathrm{lin}}) \le \min\{\operatorname{rank}(\widetilde Q),\operatorname{rank}(\widetilde K)\} \le d.
+\]
+
+\begin{definitionbox}
+Regardless of $N$, the representational capacity of $A_{\mathrm{lin}}$ is strictly bounded by $d$. Although several prior studies have attempted to increase the rank of Key–Value summaries~\citep{rala,cao2025sagaselectiveadaptivegating}, this bound results in a severely rank-deficient approximation of the full $n \times n$ attention matrix when $n \gg d$, constraining the model’s ability to capture diverse, query-conditioned attention patterns.
+\end{definitionbox}
+We empirically verify this effect in Fig.~\ref{fig:rank_entropy_comparison}, which shows that the rank of attention scores in linear-attention-based models is consistently capped by the head dimension (typically $d_h \leq 72$),
+and the relative expressivity of the attention map degrades as the sequence length increases.  
+
+\paragraph{Loss of sparsity.}
+
+The sparsity of the attention matrix is a critical factor influencing the performance of attention mechanisms. Sparse distributions generally exhibit lower entropy, concentrating probability mass on a smaller set of informative tokens~\citep{zhang2025attentionentropykeyfactor,deng2023superiority}, which benefits model optimization. Linear attention, however, computes scores by first compressing all key–value pairs into a single global summary, and each query interacts with this shared representation only once. In contrast, softmax attention leverages the exponential function to enable each query $q_i$ to produce a distinct distribution over tokens (see Appendix~\ref{sec:appendix_a}). Because linear attention relies on the same aggregated representation for all queries, it cannot reweight individual keys according to query-specific relevance. 
+
+\begin{definitionbox}
+    As the sequence length $N$ increases, the contribution of each token becomes negligible. 
+    Consequently, the attention weight distribution approaches uniformity, reducing the sparsity and impairing the model’s ability to selectively emphasize informative tokens.
+\end{definitionbox}
+
+To quantify this effect, we compute the average entropy of the attention scores over 500 random samples for each attention variant. For each row of the attention score matrix, lower entropy indicates that the distribution is closer to a one-hot vector, reflecting stronger concentration on a single token. As shown in Fig.~\ref{fig:vis_attention} and Fig.~\ref{fig:rank_entropy_comparison}, linear attention exhibits significantly higher entropy, confirming its lack of focus compared to softmax-based attention.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.8\linewidth}
+        \centering
+        \includegraphics[width=0.99\linewidth]{figs/rank_sparsity_analysis_v5.pdf}
+        \vspace{-2mm}
+        \caption{}
+        \label{fig:vis_attention}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.19\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/rank_entropy_comparison.pdf}
+        \vspace{-6mm}
+        \caption{}
+        \label{fig:rank_entropy_comparison}
+        
+    \end{subfigure}
+    \vspace{-3mm}
+    \caption{(a) \textbf{Visualization of attention score and attention maps} of MHLA and baselines. (b) \textbf{Average rank and entropy} of attention scores for DeiT-T, showing MHLA yields richer and more focused attention.}
+    \vspace{-2mm}
+\end{figure}
+
+
+
+Taken together, these findings reveal that the reliance on a single global key--value summary in linear attention leads to a severe collapse in representational capacity, manifested as both rank deficiency and elevated entropy in the attention map. We refer to this phenomenon as \emph{global context collapse}. Fig.~\ref{fig:vis_attention} visualizes attention scores and maps, clearly illustrating the inability of linear attention to capture fine-grained information. This observation motivates the development of methods that restore query-conditioned token-level diversity while preserving the linear-time complexity of the attention mechanism, which was detailed in the next section.
+
+
+
+   
+    
+
+
+\section{Multi-Head Linear Attention}
+\subsection{Overview}
+Here we formalize the proposed \textbf{Multi-Head Linear Attention (MHLA)}. As shown in Fig.~\ref{fig:mhla}. MHLA operates by splitting the sequence along the token dimension into multiple "heads" and running linear attention in parallel across these "heads". Let the input sequence be $X \in \mathbb{R}^{N \times d}$, projected to queries, keys, and values:
+$Q = XW_Q, \quad K = XW_K, \quad V = XW_V,$
+with $Q,K,V \in \mathbb{R}^{N\times d}$. For efficiency, we adopt a kernelized formulation, denoting $\widetilde Q = \phi(Q), \widetilde K = \phi(K)$ for a chosen feature map $\phi(\cdot)$.  
+
+Standard linear attention aggregates all tokens into a single global $d\times d$ summary shared by every query, which reduces expressivity by collapsing token-level diversity. To mitigate this, we split the sequence into $M$ non-overlapping blocks (the MHLA “heads”), with block $b$ containing $N_b$ tokens and $\sum_{b=1}^M N_b = N$. In practice on vision models, blocks are defined on spatial (2D) or spatiotemporal (3D) grids rather than by flattening to 1D. For each block $b$ we compute a local key–value summary and its normalizer:
+\begin{equation}
+S_b \;=\; \sum_{j \in b} \widetilde K_j V_j^\top \;\in\; \mathbb{R}^{d\times d},
+\qquad
+z_b \;=\; \sum_{j \in b} \widetilde K_j \;\in\; \mathbb{R}^d.
+\vspace{-3mm}
+\end{equation}
+ 
+To restore query adaptivity, \textbf{MHLA} constructs a distinct mixture of all key--value summaries for each query block $i$ through \textit{Multi-Head Mixing}. Queries in block i can then attend to this mixture, where different key–value summaries are weighted according to the attention preferences of the current query block. Let $m_i \in \mathbb{R}^M$ denote the nonnegative, learnable mixing coefficients for block i, which are optimized during training. The mixed summaries are then defined as
+$
+\widetilde S_i \;=\; \sum_{b=1}^M m_{i,b}\, S_b,
+$
+and the corresponding normalizer is
+$
+\widetilde z_i \;=\; \sum_{b=1}^M m_{i,b}\, z_b.
+$
+
+The process can be done with a highly hardware-efficient GEMM operation between key--value summaries and coefficient matrix $\mathcal{M}_c \in \mathbb{R}^{M \times M}$ consisting of $m_i$. 
+Given a query vector $\widetilde q \in \mathbb{R}^d$ from block $i$, the output is
+\begin{equation}
+o \;=\; \frac{\widetilde q^\top \widetilde S_i}{\widetilde q^\top \widetilde z_i}
+\;=\; \frac{\sum_{b=1}^M m_{i,b}\, \widetilde q^\top S_b}{\sum_{b=1}^M m_{i,b}\, \widetilde q^\top z_b}.
+\end{equation}
+Each output element can thus be interpreted as a query-specific, block-dependent recombination of the entire value sequence. {In tasks like language modeling and video generation, the normalizer term can be omitted for better training stability~\citep{qin2022devil} when the sequence is getting longer.}
+
+\begin{figure}[t]
+    \centering
+    
+    \begin{subfigure}[t]{0.83\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/MHLA.pdf}
+        \caption{}
+        \label{fig:mhla}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.16\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/Visualization_of_coefficient_matrix_init.pdf}
+        \caption{}
+        \label{fig:vis_init}
+    \end{subfigure}%
+    \vspace{-2mm}
+    \caption{(a) \textbf{Overview of the proposed Multi-Head Linear Attention.} (b) We visualize two rows of the initialized Learnable Coefficient Matrix corresponding to $Block~1$ and $Block~14$ separately when M is 25. We reshape the two rows and the M dimension in 2D for better understanding.}
+    \vspace{-4mm}
+\end{figure}
+
+
+\subsection{Multi-Head Mixing}
+The core of MHLA's adaptivity is a learned coefficient matrix
+\(\mathcal{M}_c \in \mathbb{R}^{M\times M}\). The element at position \((i,j)\)
+denotes the affinity between query-block \(i\) and the local key--value summary of block \(j\).
+Equivalently, the \(i\)-th row of \(\mathcal{M}_c\), denoted \(m_i\), specifies how query-block \(i\)
+linearly combines the \(M\) local summaries into a query-specific global summary.
+ 
+Each row \(m_i\) is produced and learned end-to-end; in practice we enforce nonnegativity and normalization. Because blocks are defined along spatial or spatiotemporal axes, we initialize \(\mathcal{M}_c\) to favor locality: for row \(i\) we set initial coefficients as
+\(
+m_{i,j}^{(0)} \propto 1-\mathrm{dist}(i,j)/ \max_k(\mathrm{dist(i, k)}),
+\)
+where \(\mathrm{dist}(i,j)\) measures the Euclidean distance and $\max_k \mathrm{dist}(i,k)$ is the maximum distance from i to any position k. The coefficients are then normalized such that $\sum_{j} m_{i,j}^{(0)} = 1$. A visualization of this initialization can be found in Fig.~\ref{fig:vis_init}. This locality-biased initialization produces more stable and faster convergence while leaving \(\mathcal{M}_c\) free to adapt during training. To further ensure stability, we clip the coefficients to the interval (0, 1) on every update.
+
+
+The token-level effect of the Multi-Head Mixing is transparent. Let $b(t)$ denote the block index of token $t$.  Writing each local summary as a sum over its tokens, \(G_j=\sum_{t\in\text{block }j}\widetilde K_t V_t^\top\), the mixture for query-block \(i\) expands to
+\[
+\widetilde S_i \;=\; \sum_{j=1}^M m_{i,j} S_j
+                \;=\; \sum_{t=1}^N m_{i,b(t)}\,\widetilde K_t V_t^\top \in \mathbb{R}^{d \times d}.
+                \vspace{-2mm}
+\]
+
+For a query vector $\widetilde q=\phi(q)$ (from block $i$), the numerator of the kernelized update becomes
+\begin{equation}
+\widetilde q^\top \widetilde S_i
+= \sum_{t=1}^N m_{i,b(t)} \bigl(\widetilde q^\top \widetilde K_t\bigr) V_t^\top \in \mathbb{R}^{d}.
+\label{eq:token-weight}
+\vspace{-2mm}
+\end{equation}
+
+
+Eq.~\ref{eq:token-weight} makes the mechanism transparent: each query-block rescales the contribution of entire blocks via $m_i$, and within each block the usual kernel inner product $\widetilde q^\top \widetilde K_t$ differentiates tokens. Thus, MHLA restores \emph{query-conditioned, token-level} weighting in a two-stage manner (block selection $\times$ intra-block reweighting).
+Importantly, all operations reduce to blockwise summary computation and linear combinations of $M$ matrices of size $d\times d$, so asymptotic complexity remains linear in $N$ while expressive capacity is substantially increased.
+
+\paragraph{Chunkwise parallel form of MHLA.}
+Linear attention commonly employs \emph{chunkwise parallel training}~\citep{chunkwisefirst,retnet} to maintain linear-time complexity under causal masking, by partitioning the sequence into blocks and updating a running summary per block. 
+MHLA naturally fits this setting: each head can be directly mapped to a chunk, and we maintain one local summary \(S_b\) per chunk. 
+At training time, we aggregate these local summaries using the learned mixture coefficients \(m_{i,b}\) to form the mixed prefix summary \(\widetilde S_i = \sum_{b \le i} m_{i,b} S_b\), which is then used for block-level attention. 
+Because mixture computation is performed once per block and reused for all queries in that block, the overall complexity remains identical to chunkwise linear attention. 
+For a detailed derivation and the corresponding inference procedure, see Appendix~\ref{sec:mhla-causal}.
+
+
+
+\subsection{Analysis of Multi-Head Linear Attention}
+\label{subsec:analysis}
+\paragraph{Rank analysis.}  
+Partition the sequence into \(M\) non-overlapping blocks of size \(N_b\).
+Let the query matrix be $\widetilde Q=[\widetilde Q_1^\top,\dots,\widetilde Q_M^\top]^\top$ with $\widetilde Q_b\in\mathbb{R}^{n_b\times d}$. 
+From Eq.~\ref{eq:token-weight}, in the calculation of attention score, the mixed key sequence seen by query-block \(i\) can be expressed as
+\[
+Y_i = 
+\big[\,m_{i, b(1)} k_1,\; m_{i,b(2)} k_2,\; \dots,\; m_{i,b(n)} k_n\,\big] \in \mathbb{R}^{d \times n},
+\]
+where \(m_{i,b(t)}\) is the mixing coefficient selecting the block of token \(t\).
+The attention submatrix contributed by query-block \(i\) is 
+$
+A_i = \widetilde Q_i Y_i \;\in\; \mathbb{R}^{N_b\times N},
+$
+and the full attention matrix is
+$
+A_{\mathrm{MHLA}} =
+\bigl[ A_1 \; A_2 \; \cdots \; A_M \bigr]^{\!\top} \in \mathbb{R}^{n\times n}.
+$
+Then applying standard rank inequalities gives
+\[
+\operatorname{rank}(A_b) 
+\;\le\; \min\bigl\{\operatorname{rank}(\widetilde Q_b), \operatorname{rank}(Y_b)\bigr\}
+\;\le\; \min(n_b, d),
+\]
+which yields the global bound
+\(
+\operatorname{rank}(A_{\mathrm{MHLA}})
+\;\le\;
+\min\!\Bigl(n,\; \sum_{b=1}^{M} \min(n_b,d)\Bigr).
+\vspace{-3mm}
+\)
+
+This upper bound is \emph{attainable} under mild, generic conditions: if each block product
+\(\widetilde Q_b Y_b\) has full row rank \(r_b=\min(n_b,d)\) and the row spaces
+of \(\{\widetilde Q_b Y_b\}_{b=1}^{M}\) are linearly independent,
+then we get
+$
+\operatorname{rank}(A_{\mathrm{MHLA}})
+= \min(n,\;\sum_{b=1}^{M} r_b).
+$
+Even when the independence assumption is not fully satisfied, 
+the blockwise mixture still expands the diversity of the row spaces, causing
+\(\operatorname{rank}(A_{\mathrm{MHLA}})\) to grow roughly additively with \(M\).
+We empirically validate this behavior in Fig.~\ref{fig:rank_entropy_comparison}, 
+where MHLA consistently achieves a substantially higher attention-score rank than other linear attention variants—
+and does so \emph{without} relying on auxiliary components such as depth-wise convolutions.
+This confirms that MHLA natively restores much of the representational capacity lost in global linear attention, whose rank remains strictly limited by \(d\) regardless of the sequence length \(N\).
+
+
+\paragraph{Sparsity analysis.}
+The learned coefficient matrix $\mathcal{M}_c$ allows each query-block to assign higher weights 
+to a subset of blocks that are more relevant, effectively pruning irrelevant tokens at the block level.  
+Within each selected block, the kernel inner products $\widetilde q^\top \widetilde K_t$ 
+further differentiate token contributions, leading to sharper and more concentrated 
+attention distributions.
+We validate this effect empirically in ~Fig.~\ref{fig:rank_entropy_comparison}, 
+where MHLA consistently yields lower attention entropy compared to other linear-attention baselines and even the softmax attention.
+This confirms that MHLA preserves query-conditioned selectivity and achieves 
+substantially higher sparsity, enabling the model to attend to a small, 
+semantically relevant subset of tokens rather than spreading attention uniformly.
+
+\begin{table}[t]
+\centering
+\vspace{-2mm}
+\caption{\textbf{Comparison between Self Attention, Linear Attention, and MHLA.} 
+We report computation complexity, maximum achievable rank, memory complexity and query-conditioned selectivity.}
+\label{tab:method_comparison}
+\vspace{-2mm}
+\resizebox{0.85\linewidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+Method & Time Complexity & Rank Bound   & Memory Complexity & Query-Conditioned  \\
+\midrule
+Self Attention & $O(N^2 d)$ & $N$  & $O(N^2)$ & \ding{51}\\
+Linear Attention & $O(N d^2)$ & $ d$  & $O(d^2)$ & \ding{55} \\
+MHLA (ours) & $O(N d^2 + M^2 d^2)$ & $ \sum_{b=1}^{M}\!\min(n_b,d)$  & $O(M d^2)$ & \ding{51}  \\
+\bottomrule
+\end{tabular}
+}
+
+
+\end{table}
+
+\paragraph{Efficiency analysis.}
+The computation of MHLA consists of local Key--value summary computation, Multi-Head Mixing, and output computation, with a time complexity of
+\(
+O\!\left(M N_b d^2 + M^2d^2 + M N_b d^2\right) = O(Nd^2 + M^2d^2 ).
+\)
+To better capture local information while ensuring efficiency, the number of blocks $M$ is usually set to satisfy $M^2 \leq N$. Therefore, $Nd^2$ becomes the leading term and the time complexity of MHLA is $O(Nd^2)$. 
+The comparison of self attention, linear attention, and MHLA is summarized in Tab.~\ref{tab:method_comparison}. {We also provide an empirical analysis of the scaling relationship between N and M in Appendix ~\ref{sec:appendix_f4} that verifies the induced complexity.}
+
+
+
+
+
+\section{Experiments}
+
+
+
+\begin{table}[t]
+\centering
+\setlength{\tabcolsep}{4pt}
+
+\caption{\textbf{Comparison on Image Classification task.} 
+MHLA achieves the best accuracy with minimal parameter overhead on DeiT models, and outperforms \textbf{Transformer}-, \textbf{LA}-, and \textbf{Mamba}-based SOTAs.  Results marked with an * are reproduced under the same training setup as MHLA-VLT.}
+\vspace{-2mm}
+
+\begin{subtable}[t]{0.43\linewidth}
+\centering
+\caption{Comparison of different attentions on DeiT.}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+ Attention Type & Params & FLOPs & Top1-ACC  \\
+\midrule
+\multicolumn{4}{c}{Comparison on Deit-T Setting}   \\
+\midrule
+    Self Attn                        & 5.7M & 1.1G & 72.2 \\
+    Linear Attn                      & 5.7M & 1.1G & 69.8 \\
+    Focused LA~\citep{focusedlinearattention}              & 6.1M & 1.1G &  74.1\\
+    Inline Attn~\citep{han2024inline}                      & 6.5M & 1.1G &  74.5  \\ 
+    MALA~\citep{mala}                            & 6.3M & 1.1G & 75.1 \\ 
+    \textbf{MHLA (Ours)}             & \textbf{5.7M} & 1.1G & \textbf{75.8} \\
+\midrule
+\multicolumn{4}{c}{Comparison on Deit-S Setting} \\
+\midrule
+    Self Attn               & 22M & 4.2G & 79.8  \\
+    Linear Attn             & 22M & 4.2G & 77.6 \\
+    RALA~\citep{rala}       & 24M & 4.6G & 80.4 \\ 
+    MALA~\citep{mala}       & 24M & 4.6G & 80.3 \\ 
+    \textbf{MHLA (Ours)}    & \textbf{22M} & 4.2G & \textbf{81.0} \\
+\bottomrule
+\end{tabular}}
+
+\label{tab:deit_comparison}
+\end{subtable}
+\hfill
+\begin{subtable}[t]{0.54\linewidth}
+\centering
+\caption{Comparison with SOTA models on ImageNet-1K.}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{l|lccc}
+\toprule
+Cost& Model & Params  & FLOPs & Top1-ACC  \\
+\midrule
+\multirow{7}{*}{\rotatebox{90}{ $\sim$2.5G}} 
+& FL-PVT-T~\citep{focusedlinearattention} & 12M & 2.0G & 77.8 \\ 
+& FL-PVTv2-B1~\citep{focusedlinearattention} & 13M & 2.2G & 79.5 \\
+& MSVMamba-M~\citep{msvmamba} & 12M & 1.5G & 79.8 \\
+& NAT-M~\citep{nat} & 20M & 2.7G & 81.8 \\
+& RAVLT-T~\citep{rala} & 15M & 2.4G & ~~82.3$^*$ \\
+& MAViT-T~\citep{mala} & 16M & 2.5G & ~~82.4$^*$ \\
+& \textbf{MHLA-VLT-T} & 16M & 2.4G & \textbf{82.6} \\
+\midrule
+\multirow{6}{*}{\rotatebox{90}{$\sim$4.5G}}
+& FAT-B3~\citep{fat} & 29M & 4.4G & 83.6 \\
+& Vmamba-T~\citep{liu2024vmamba} & 30M & 4.9G & 82.6 \\
+& MV-T~\citep{hatamizadeh2025mambavision} & 32M & 4.4G & 82.3 \\
+& MSVMamba-T~\citep{msvmamba} & 32M & 5.1G & 83.0 \\
+& MAViT-S~\citep{mala} & 27M & 4.6G & ~~84.3$^*$ \\
+& \textbf{MHLA-VLT-S} & 27M & 4.6G & \textbf{84.6} \\
+\bottomrule
+\end{tabular}}
+
+\label{tab:sota_comparison}
+\end{subtable}
+
+
+\label{tab:deit_sota_comparison}
+\end{table}
+
+
+\subsection{Image Classification}
+
+
+\paragraph{Settings.} 
+We adopt the training configurations from prior work~\citep{rala,mala,deit}. The proposed MHLA  is integrated into two representative architectures, DeiT~\citep{deit} and VLT~\citep{rala}, across multiple model scales. The models are trained on ImageNet-1K~\citep{deng2009imagenet}.  For VLT, we strictly follow the setup in~\citep{rala}. All models are trained for 300 epochs with a batch size of 1024 and a peak learning rate of 1e-3. For models with an input size of 224, we pad the input size to 256 for better splitting of heads. The head number $M$ is set to 16 if there is no extra description. See Appendix~\ref{sec:details_appendix} for more details.
+
+
+
+\paragraph{Results.}
+We evaluate the pretrained DeiT models described above and report the result in Tab.~\ref{tab:deit_comparison}, which clearly shows the superior performance of the proposed MHLA. We reach the best accuracy in linear attention across all model sizes, while introducing the fewest extra parameters compared with baselines.  
+We then port the proposed MHLA to VLT~\citep{rala} and evaluate the performance under the same settings. The results are shown in Tab.~\ref{tab:sota_comparison}, illustrating the proposed MHLA's state-of-the-art performance with consistent improvements compared with baseline models.
+
+
+
+
+\subsection{Image Generation}
+
+
+
+\paragraph{Settings.} \textit{1) For Class-to-Image(C2I) generation}, we train DiT~\citep{peebles2023scalable} and DiG~\citep{Zhu_2025_CVPR} from scratch for 400k steps on ImageNet-1K~\citep{deng2009imagenet} with batch size 256 and learning rate 1e-4, following their original settings. We evaluate five variants in DiT and DiG, where the original self-attention (DiT) or GLA~\citep{yang2024gatedlinearattentiontransformers} (DiG) is replaced by our MHLA while keeping other components unchanged. The head number is set to 16 for both 256 and 512 resolutions. We try extra CPE~\citep{cpe} and the output gating module~\citep{yang2024gatedlinearattentiontransformers}. Their effects are analyzed in Appendix ~\ref{sec:cpe_and_gating}.  \textit{2) For Text-to-Image(T2I) generation}, we finetune a Sana-0.6B~\citep{xie2024sanaefficienthighresolutionimage} model from official checkpoint. Both the original linear attention and our MHLA variant are trained for 40k steps with a batch size of 256. 
+
+
+\paragraph{C2I results.} The main quantitative results are summarized in Tab.~\ref{tab:DiT-model-fid-comparison}, where our method consistently achieves state-of-the-art performance across all DiT model sizes. In addition, Fig.~\ref{fig:teaser}b compares the throughput of our MHLA with baseline attention mechanisms on DiT-S as the input resolution increases. Notably, MHLA maintains throughput nearly identical to linear attention while delivering performance on par with, or even surpassing, self-attention. At 512 resolution, MHLA achieves better FID scores while doubling the throughput of self-attention. 
+
+\begin{wraptable}{r}{0.48\linewidth}
+\centering
+\caption{\textbf{Class-to-Image Generation.} 
+Across all model sizes, MHLA achieves the best performance. Notably, at L and XL scales, it matches self-attention performance without relying on any extra modules.}
+\setlength{\tabcolsep}{4pt}
+
+\begin{subtable}{\linewidth}
+\centering
+\vspace{-2mm}
+\caption{Comparison of attention types across models.}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{llcc}
+\toprule
+Model & Attention Type & Resolution & \ \ FID $\downarrow$ \\
+\midrule
+\multirow{6}{*}{DiT-S/2} 
+& Self Attention    & 256  & \ \ 68.40          \\
+& Linear Attention  & 256  & \ \ 89.72           \\
+& MHLA (Ours)       & 256  & \ \ \textbf{59.80}  \\
+\cmidrule(lr){2-4}
+& Self Attention    & 512 & \ \ 84.54           \\
+& Linear Attention  & 512 & 125.33              \\
+& MHLA (Ours)       & 512 & \ \ \textbf{78.63} \\
+\midrule
+\multirow{3}{*}{DiG-S/2} 
+& GLA~\citep{yang2024gatedlinearattentiontransformers}  & 256 &  \ \ 62.06     \\
+& GLA  & 512 &  \ \ 99.04    \\
+& MHLA (Ours)     & 256 &  \ \ \textbf{59.49}   \\
+\midrule
+\multirow{3}{*}{DiT-B/2} 
+& Self Attention   & 256 & \ \ 43.47 \\
+& Linear Attention & 256 & \ \ 60.47 \\
+& MHLA (Ours)      & 256 & \ \ \textbf{37.47} \\
+\midrule
+\multirow{5}{*}{DiT-L/2} 
+& Self Attention   & 256 & \ \ 23.33 \\
+& Linear Attention & 256 & \ \ 32.35 \\
+& MHLA (Ours, w/None) & 256 & \ \ 25.37 \\
+& MHLA (Ours, w/ CPE) & 256 & \ \ 24.21 \\
+& MHLA (Ours, w/ CPE+Gating)      & 256 & \ \ \textbf{21.37}   \\
+\midrule
+\multirow{5}{*}{DiT-XL/2} 
+& Self Attention   & 256 & \ \ 19.47 \\
+& Linear Attention & 256 & \ \ 28.63 \\
+& MHLA (Ours, w/ None)      & 256 & \ \ \textit{20.32} \\
+& MHLA (Ours, w/ CPE)      & 256 & \ \ 22.79 \\
+& MHLA (Ours, w/ CPE+Gating)      & 256 & \ \ \textbf{19.17}  \\
+\bottomrule
+\end{tabular}
+}
+
+\label{tab:DiT-model-fid-comparison}
+\end{subtable}
+
+\vspace{2mm}
+
+\begin{subtable}{\linewidth}
+\centering
+\caption{Fast adaptation results on DiT-XL/2.}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{llccc}
+\toprule
+Model & Attention Type   & FID $\downarrow$ & IS $\uparrow$ & sFID $\downarrow$  \\
+\midrule
+\multirow{2}{*}{DiT-XL/2} 
+& Self Attention   &  9.62 & 121.50  & 6.85   \\
+& MHLA (Ours)       & \textbf{8.34}  & 121.27  & \textbf{5.52}  \\
+\midrule
+\multirow{2}{*}{DiT-XL/2(G)} 
+& Self Attention    & 2.27  & 278.24  & 4.60    \\
+& MHLA (Ours)       &  2.54 & 252.07  & 4.67 \\
+\bottomrule
+\end{tabular}
+}
+
+\label{tab:fast-adaptation}
+\end{subtable}
+
+\vspace{10mm}
+\label{tab:dit-results}
+\end{wraptable}
+
+
+To further demonstrate the fast adaptation ability of our approach to existing models, we fine-tune the pretrained DiT-XL/2 model for 400k steps under the same settings. As shown in Tab.~\ref{tab:fast-adaptation}, our model achieves a lower FID score than DiT-XL/2 without classifier-free guidance (CFG), and delivers comparable performance when CFG is applied. Full results of the experiments on C2I generation can be found in Appendix~\ref{sec:complete_results}.
+
+
+
+
+
+
+
+\paragraph{Analysis.}
+Although we add modules such as DWConv (CPE)~\citep{rala} to smaller DiT models, it is worth noting that their benefits diminish as model size increases (CPE even degrades performance on DiT-XL). As shown in Tab.~\ref{tab:DiT-model-fid-comparison}, plain MHLA already matches the performance of self-attention on XL models, while adding CPE leads to regression. 
+These results highlight the intrinsic advantage of MHLA and suggest that, although modules like DWConv may offer gains at small scales, their benefits do not scale with model size or sequence length.
+
+
+
+
+
+
+
+
+\paragraph{Fast adaptation to SANA.}
+As shown in Tab.~\ref{tab:comparison_sana}, replacing linear attention with MHLA consistently improves multiple evaluation metrics, surpassing not only the baseline Sana model but also the PixArt~\citep{chen2023pixartalpha} series.
+Fig.~\ref{fig:loss_comparison} further visualizes the training loss curves. The MHLA-based model rapidly adapts, matching the pretrained checkpoint within the first 2k steps and subsequently converging to a lower loss. This demonstrates MHLA’s fast adaptation capability and promising performance at a larger model scale.
+
+
+
+\subsection{Video Generation}
+{Video generation involves \textbf{extremely long sequence lengths}, where quadratic attention becomes prohibitively slow. To evaluate MHLA under such ultra-long contexts, we fine-tune a pretrained \texttt{Wan2.1-1.3B} model by replacing its FlashAttention modules with MHLA. For comparison, we also fine-tune a version where all attention layers are replaced with vanilla linear attention (LA). The training uses 81-frame videos at 480$\times$800 resolution, corresponding to a sequence length of \textbf{31{,}500 tokens}, with the mixing-head number $M = 105$. In addition, we train a hybrid model where only 2/3 of the layers are replaced by MHLA.}
+
+{We evaluate all models on VBench, and the results are reported in Tab.~\ref{tab:videogen}. MHLA delivers \textbf{substantially stronger performance} than vanilla LA while maintaining \textbf{the same latency}. At this extreme sequence length, vanilla LA suffers severe degradation due to \emph{global context collapse}, whereas MHLA preserves linear-time complexity and recovers performance comparable to the original FlashAttention-based Wan2.1-1.3B, achieving a \textbf{2.1$\times$ inference speedup}. The hybrid model provides an excellent trade-off, achieving a \textbf{1.6$\times$ speedup} with even better overall performance.}
+
+{We further visualize the training loss curves in Fig.~\ref{fig:loss_comparison_wan}. MHLA rapidly adapts during fine-tuning and quickly approaches the pretrained model’s loss trajectory. In contrast, vanilla LA effectively fails to train under such long sequences, with its loss plateauing at a high level. This validates our analysis of \emph{global context collapse} and demonstrates that conventional linear attention breaks down entirely in ultra-long visual sequence settings.}
+
+\begin{table}[htbp]
+\centering
+\begin{minipage}[h]{0.57\linewidth}
+\centering
+\captionof{table}{Comparison on T2I models.}
+\vspace{-2mm}
+\resizebox{0.9\linewidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+Model  & FID$\downarrow$ & CLIP $\uparrow$ & GenEval $\uparrow$ \\
+\midrule
+PixArt-$\alpha$~\citep{chen2023pixartalpha}  & 6.14 & 27.55 & 0.48 \\
+PixArt-$\Sigma$~\citep{chen2024pixartsigma}  & 6.34 & 27.62 & 0.52 \\
+SANA*~\citep{xie2024sanaefficienthighresolutionimage}  & 6.10 & 28.15 & 0.64 \\
+SANA-MHLA & \textbf{5.90} & \textbf{28.26} & \textbf{0.68} \\
+\toprule
+\end{tabular}
+}
+
+\vspace{-5mm}
+\label{tab:comparison_sana}
+\end{minipage}
+\hfill
+\begin{minipage}[h]{0.39\linewidth}
+    \centering
+\includegraphics[width=\linewidth]{figs/loss_comparison_sana_v2.pdf}
+\vspace{-8mm}
+\captionof{figure}{Loss comparison.}
+\vspace{-2mm}
+\label{fig:loss_comparison}
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{minipage}[h]{0.57\linewidth}
+\centering
+\captionof{table}{{MHLA in Video Generation. Wan-FA indicates a pretrained Wan2.1-1.3B. Wan-MHLA and Wan-LA replace all layers with MHLA and Linear Attention, respectively. Wan-MHLA-H only replaces 2/3 layers.}
+}
+\vspace{-2mm}
+\resizebox{1\linewidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{Quality} $\uparrow$ & \textbf{Semantic} $\uparrow$ & \textbf{Total} $\uparrow$ & \textbf{Latency} (s) $\downarrow$ \\
+\midrule
+Wan-FA & \textbf{85.23} & 75.65 & \underline{83.31} & 166 \\
+Wan-LA & 69.96 & 11.38 & 58.24 & \underline{82} \\
+Wan-MHLA  & 84.26 & \underline{76.16} & 82.62 & \textbf{81} \\
+Wan-MHLA-H & \underline{84.87} & \textbf{79.59} & \textbf{83.82} & 103 \\
+\bottomrule
+\end{tabular}
+}
+\vspace{-4mm}
+\label{tab:videogen}
+\end{minipage}
+\hfill
+\begin{minipage}[h]{0.39\linewidth}
+\centering
+    \vspace{-2mm}
+    \includegraphics[width=\linewidth]{figs/loss_comparison_wan.pdf}
+    \vspace{-8mm}
+    \captionof{figure}{{Loss comparison on Wan-2.1-1.3B. MHLA shows a much stronger convergence capability.}}
+    \label{fig:loss_comparison_wan}
+    \vspace{-4mm}
+\end{minipage}
+\end{table}
+
+
+
+
+
+\subsection{Natural Language Processing}
+
+To evaluate MHLA under autoregressive modeling, we test its performance in language modeling. Following GLA~\citep{yang2024gatedlinearattentiontransformers}, {we train a 0.3B model from scratch on 10B tokens from FineWeb-Edu~\citep{penedo2024finewebdatasetsdecantingweb}} with a batch size of 0.25M tokens, using a cosine learning rate schedule (max LR 3e-4), weight decay of $0.01$, and gradient clipping of $1.0$. {The head number $M$ is set to 32 for MHLA with a training context length of 2048.} 
+\vspace{-2mm}
+\paragraph{Common-sense reasoning and MMLU.} 
+{In Tab.~\ref{tab:nlp}, we present the language modeling perplexity, zero-shot accuracy on commonsense reasoning benchmarks, and MMLU. The proposed MHLA shows a comparable performance with Transformer++~\citep{touvron2023llama} and the state-of-the-art linear models, including Gated DeltaNet (GDN)~\citep{gatedeltanet} and Mamba2~\citep{mamba2}. Additionally, MHLA outperforms all the baselines on the aggregated benchmark MMLU.}
+\vspace{-2mm}
+\paragraph{Long context understanding.} 
+{As presented in Tab.~\ref{tab:longbench}, we evalute the models performance on LongBench~\citep{bai2024longbench}. The proposed MHLA shows explicit advantages over other SOTA recurrent models, especillly in Mulit-Doc QA, Summarization, and Code tasks, and achieves the highest average score. The result demonstrates the superior long context understanding capability of the proposed MHLA.}
+
+
+\begin{table}[htbp]
+\centering
+\caption{{MHLA in NLP. We report results evaluated on models trained with 10B tokens. We highlight the \textbf{best} and \underline{second best} entries.}}
+\vspace{-2mm}
+\resizebox{1\linewidth}{!}{
+\small
+\begin{tabular}{l|c|ccccccc|cc}
+\toprule
+\textbf{Model} & \textbf{MMLU} & \textbf{CSR} & \textbf{Wino.} & \textbf{PIQA} & \textbf{ARC-c} & \textbf{OBQA} & \textbf{ARC-e} & \textbf{BoolQ} & \textbf{Wiki.} & \textbf{LMB.} \\
+ & acc $\uparrow$ & avg. $\uparrow$ & acc $\uparrow$ & acc $\uparrow$ & acc\_n $\uparrow$ & acc\_n $\uparrow$ & acc\_n $\uparrow$ & acc $\uparrow$ & ppl $\downarrow$ & ppl $\downarrow$ \\
+\midrule
+GLA (340M) & 22.9 & 46.0 & 50.0 & 62.9 & 25.5 & 31.0 & 45.8 & 60.8 & 41.47 & 86.98 \\
+Transformer++(340M) & 22.9 & 46.8 & 49.6 & 64.4 & \underline{25.7} & \underline{32.8} & \underline{48.1} & 60.5 & \textbf{34.57} & 60.46 \\
+Mamba (390M) & \underline{23.5} & 46.4 & \underline{50.5} & 64.1 & 24.9 & 32.4 & \underline{48.3} & 58.2 & 38.32 & 62.43 \\
+Mamba2 (340M) & 23.0 & \underline{47.0} & 49.8 & \textbf{64.6} & 25.5 & 32.0 & \textbf{49.2} & \underline{61.2} & 35.40 & \textbf{58.51} \\
+GDN (360M) & 23.0 & 46.9 & \textbf{51.3} & \underline{64.5} & 25.4 & 31.4 & 47.3 & \textbf{62.0} & \underline{35.01} & \underline{60.16} \\
+MHLA (340M) & \textbf{23.7} & \textbf{47.1} & \textbf{51.3} & 64.4 & \textbf{25.9} & \textbf{33.4} & 46.5 & \underline{61.3} & 38.31 & 71.64 \\
+\bottomrule
+\end{tabular}
+}
+
+\vspace{-2mm}
+\label{tab:nlp}
+\end{table}
+
+
+\subsection{Ablation Study}
+\label{subsec:ablation}
+
+\begin{wraptable}{r}{0.28\linewidth}
+\vspace{-5mm}
+\caption{\textbf{Ablation study of the proposed MHLA.} }
+\vspace{-2mm}
+\centering
+\setlength{\tabcolsep}{4pt}
+
+\begin{subtable}[t]{1\linewidth}
+        \centering
+        \caption{Ablation of init strategy on DeiT-T. LB-init denotes Locality-biased Initialization.}
+        \label{tab:coefficient-matrix-ablation}
+        \vspace{-2mm}
+        \resizebox{1\linewidth}{!}{
+            \begin{tabular}{ccc}
+        \toprule
+         LB-init & Learnable & Top1-acc(\%)\\
+        \midrule
+          & \ding{51} & 75.4 \\
+          \ding{51} & & 75.1 \\
+          \ding{51} & \ding{51} & \textbf{75.8} \\
+        \bottomrule
+        \end{tabular}
+        }
+        
+        
+        \end{subtable}
+    \vspace{4mm} % Adjust vertical space if needed
+        \begin{subtable}[b]{1\linewidth}
+        \centering
+        \caption{Token-level head number ablation on DiT-S/2, 512px.}
+        \vspace{-2mm}
+        \label{tab:head-number-ablation}
+        \resizebox{1\linewidth}{!}{
+        \begin{tabular}{ccc}
+        \toprule
+         Head number & FID$\downarrow$ & Throughput$\uparrow$ \\
+        \midrule
+          4 & 79.56 & 435 \\
+          16 & \textbf{78.63} & \textbf{435} \\
+          64 & 79.50 & 408 \\
+        \bottomrule
+        \end{tabular}
+        }
+        
+        
+        \vspace{-6mm}
+        
+        \end{subtable}
+
+\vspace{-5mm}
+\label{tab:dit-results}
+\end{wraptable}
+
+\paragraph{Multi-Head Mixing.}
+To evaluate the impact of our initialization strategy and learnable design in Multi-Head Mixing, we consider two variants: (1) uniform initialization without locality bias and (2) locality-biased initialization with frozen coefficients. We train and evaluate these variants on DeiT-T, with results shown in Tab.~\ref{tab:coefficient-matrix-ablation}. The results show that our locality-biased initialization provides a strong prior, achieving competitive performance even without learning. Allowing the coefficients to be learnable further adapts them to the dataset distribution, yielding additional performance gains.
+\paragraph{Head number.}
+We also analyze the choice of head number $M$. For DiT-S/2 at 512  resolution, the input sequence length is 1024. As discussed in Sec.~\ref{subsec:analysis}, MHLA retains linear complexity when $M \leq \sqrt{1024}=32$. We evaluate $M \in \{4, 16, 64\}$, with results summarized in Tab.~\ref{tab:head-number-ablation}. MHLA achieves excellent FID already at M=16 while maintaining the highest throughput, implying that MHLA can reach best performance with a relatively small $M$ and thus leading to almost no overhead.
+
+
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.82}
+\setlength{\tabcolsep}{3pt}
+\caption{
+{MHLA on LongBench. We report results evaluated on 340M models trained with 10B tokens. We highlight the \textbf{best} and \underline{second best} entries}}
+\label{tab:longbench}
+\vspace{-2mm}
+
+\setlength{\arrayrulewidth}{0.5pt}
+
+\begin{tabular}{@{}l|ccc|cc|cc|cc|ccc|cc|c@{}}
+\toprule
+\textbf{Model} &
+\multicolumn{3}{c|}{\textbf{Multi-Doc QA}} &
+\multicolumn{2}{c|}{\textbf{Single-Doc QA}} &
+\multicolumn{2}{c|}{\textbf{Few-shot}} &
+\multicolumn{2}{c|}{\textbf{Synthetic}} &
+\multicolumn{3}{c|}{\textbf{Summarization}} &
+\multicolumn{2}{c|}{\textbf{Code}} &
+\\
+& 2WM & HQA & Mus
+& QQA & NQA
+& SSM & TQA
+& PEN & PZH
+& QMS & GvR & MNs
+& RBP & LCC
+& AVG \\
+\midrule
+
+Mamba(360M) &
+3.37 & 2.36 & 1.60 &
+4.57 & 2.28 &
+5.16 & 5.49 &
+1.10 & 0.10 &
+12.23 & \underline{18.36} & 14.96 &
+\textbf{13.63} & 12.33 &
+\underline{6.97} \\
+
+GLA(325M) &
+3.23 & 2.31 & 1.67 &
+4.53 & 2.13 &
+3.94 & 0.70 &
+\textbf{1.98} & 0.27 &
+11.42 & 17.72 & \underline{15.34} &
+\underline{13.59} & \underline{12.55} &
+6.53 \\
+
+GDN(346M) &
+2.86 & 2.24 & 1.54 &
+\textbf{4.73} & \textbf{2.48} &
+\textbf{6.85} & \textbf{7.61} &
+0.53 & 0.41 &
+12.46 & 17.91 & \textbf{15.98} &
+10.42 & \ \ 9.98 &
+6.86 \\
+
+Transformer++(325M) &
+\textbf{4.97} & 2.13 & \textbf{2.22} &
+4.45 & 2.35 &
+6.24 & \underline{7.47} &
+0.76 & 1.18 &
+11.75 & 16.81 & 15.11 &
+11.56 & \ \ 9.92 &
+6.92 \\
+
+Mamba2(330M) &
+3.56 & \underline{2.38} & 1.69 &
+\underline{4.70} & 2.20 &
+\underline{4.97} & 7.03 &
+0.72 & \textbf{1.51} &
+\underline{12.57} & 17.65 & 14.00 &
+10.15 & \ \ 9.49 &
+6.62 \\
+
+MHLA(325M) &
+\underline{3.58} & \textbf{2.97} & \underline{1.87} &
+4.68 & \underline{2.38} &
+\underline{6.41} & 6.44 &
+\underline{1.69} & \underline{1.49} &
+\textbf{12.58} & \textbf{18.59} & 15.01 &
+13.37 & \textbf{12.72} &
+\textbf{7.41} \\
+
+\bottomrule
+\end{tabular}
+\vspace{-1mm}
+\end{table*}
+
+
+
+
+
+
+\section{Conclusion}
+In this paper, we introduce a novel linear attention mechanism, termed \textbf{Multi-Head Linear Attention (MHLA)}. By partitioning tokens into multiple groups, MHLA effectively preserves token-wise diversity. Without relying on additional modules such as depthwise convolutions or hybrid self-attention layers, MHLA achieves performance comparable to or even surpassing that of self-attention-based models. We envision this work as establishing a fundamental attention mechanism that can benefit a wide range of downstream applications, such as high-quality image generation, long-horizon video synthesis, and large-scale language modeling.
+
+
+
+
+
+\clearpage
+\appendix
+\startcontents[chapters]
+\setcounter{page}{1}
+
+
+\begin{center}
+  \textbf{\Large MHLA: Restoring Expressivity of Linear Attention via Token-Level Multi-Head} \vspace{0.5cm} \\ 
+  {\Large Appendix}
+  \vspace{0.5cm}
+\end{center}
+
+\printcontents[chapters]{}{1}{}
+
+
+\input{sec/appendix/related_works}
+
+\section{Query-Conditioned Selectivity in Softmax Attention}
+\label{sec:appendix_a}
+
+A key advantage of softmax self-attention is its \emph{query-conditioned selectivity}. 
+Recall the standard attention formulation:
+\[
+\text{Attn}(Q,K,V)_i 
+= \sum_{j=1}^N \alpha_{ij} v_j,
+\qquad
+\alpha_{ij} 
+= \frac{\exp(q_i^\top k_j)}{\sum_{t=1}^N \exp(q_i^\top k_t)}.
+\]
+Two properties are crucial:
+(i)~\textbf{Query-conditioned weighting:} each query \(q_i\) produces its own distribution \(\{\alpha_{ij}\}_{j=1}^{N}\), so the relative importance of token \(k_j\) is fully dependent on \(q_i\);
+(ii)~\textbf{Per-token weighting:} the weights act directly on each \(v_j\), without collapsing \(V\) into a global summary.  
+Together, these properties give softmax attention the ability to produce highly adaptive, sharply concentrated context vectors.
+
+By contrast, \emph{global linear attention} aggregates all tokens into a single summary matrix 
+\(S^{\mathrm{global}} = \sum_{j=1}^{N} \widetilde K_j V_j^\top\)
+shared by all queries, yielding
+\[
+\text{Attn}_{\mathrm{lin}}(Q,K,V)_i
+= \frac{\widetilde q_i^\top S^{\mathrm{global}}}{\widetilde q_i^\top \bigl(\sum_{j=1}^N \widetilde K_j\bigr)},
+\]
+where the per-token contributions are no longer explicitly separable by \(i\).  
+As a result, different queries obtain nearly identical context vectors, losing query-conditioned selectivity.
+
+\paragraph{MHLA restores query-conditioned selectivity.}
+MHLA bridges this gap by introducing a learnable coefficient matrix \(\mathcal{M}_c\) that forms 
+\emph{query-block-specific mixtures} of local summaries:
+\[
+\widetilde S_i = \sum_{b=1}^{M} m_{i,b} S_b
+\qquad\Rightarrow\qquad
+\text{Attn}_{\mathrm{MHLA}}(Q,K,V)_i = \widetilde q_i^\top \widetilde S_i.
+\]
+Because \(m_{i,b}\) varies with the query block \(i\), MHLA assigns different effective weights to the same token depending on the querying block.
+Expanding \(S_b\) into its token-level definition gives
+\[
+\widetilde q_i^\top \widetilde S_i
+= \sum_{t=1}^{N} m_{i,b(t)} \bigl(\widetilde q_i^\top \widetilde K_t \bigr) V_t^\top,
+\]
+revealing a two-stage weighting mechanism:
+(i)~block-level selection \(m_{i,b(t)}\) that is query-conditioned, 
+followed by
+(ii)~within-block token reweighting via the kernel inner product \(\widetilde q_i^\top \widetilde K_t\).
+This design reintroduces query-conditioned selectivity and per-token weighting while preserving the linear-time complexity of kernelized attention.
+
+
+
+
+
+\section{MHLA for Autoregressive Modeling}
+\label{sec:mhla-causal}
+
+
+
+In autoregressive modeling, the causal mask prevents each token from attending to future tokens. 
+While linear attention normally achieves $O(N d^2)$ complexity by reusing a global key--value summary, under causal masking, the summary must be recomputed or updated for each prefix, 
+which naively results in $O(N^2 d)$ cost over the full sequence. 
+To avoid this quadratic overhead,
+a widely adopted solution for linear attention is \emph{chunkwise parallel training}~\citep{retnet}, which splits the sequence into blocks of size \(C\) and processes them in parallel to avoid the quadratic cost of recomputing attention over all past tokens.  
+For block \(b\), a local key--value summary is computed as
+\(S_b = \sum_{j \in b} \widetilde K_j V_j^\top \in \mathbb{R}^{d \times d}\),
+and the global summary is updated recursively:
+\[
+S^{\text{global}}_{i} = S^{\text{global}}_{i-1} + S_{i},
+\qquad
+H_{i} = Q_i S^{\text{global}}_{i-1} + 
+(Q_i \widetilde K_i^\top)V_i.
+\]
+Here, the first term propagates context from preceding blocks via the prefix summary \(S^{\text{global}}_{i-1}\), while the second term captures intra-block attention.
+This chunkwise scheme preserves causality and allows block-parallel training with per-block complexity 
+\(O(C d^2 + C^2 d)\), leading to an overall cost 
+\(O\!\bigl(\frac{L}{C}(C d^2 + C^2 d)\bigr)\) for a sequence of length \(L\).
+
+\paragraph{MHLA with chunkwise parallel training.}
+MHLA extends this scheme by replacing the single global summary with \emph{query-conditioned mixtures} of local summaries.  
+Specifically, for block \(i\) we form a mixed summary
+\[
+\vspace{-2mm}
+\widetilde S_i = \sum_{b \le i} m_{i,b} S_b,
+\qquad
+H_{i} = Q_i \widetilde S_{i-1} + 
+m_{i,b}(Q_i \widetilde K_i^\top)V_i.
+\]
+where \(m_{i,b}\) are the learnable mixing coefficients from the causal coefficient matrix \(\mathcal{M}_c^{\mathrm{causal}}\) (upper-triangular entries masked to enforce causality).  
+Queries in block \(i\) then interact only with \(\widetilde S_i\), yielding block-specific, query-adaptive context representations rather than a shared global one.  
+Because the mixing is performed once per block and reused for all tokens in that block, the asymptotic complexity matches that of chunkwise linear attention.
+
+\paragraph{Causal inference.}
+At inference time, we maintain the set of past local summaries \(\{S_1,\dots,S_{i-1}\}\) and incrementally update the current block summary \(S_i\) as new tokens arrive.
+When a block is complete, its contribution to future mixtures is fixed and cached.
+For a new token in block \(i\), we simply update \(S_i \leftarrow S_i + \widetilde K_t V_t^\top\) and recompute the block’s mixed summary \(\widetilde S_i\) by applying \(m_{i,i}\) to the incremental update.  
+This avoids recomputation over previous blocks and keeps per-token complexity \(O(d^2)\).
+
+
+
+
+\section{Dataset}
+\label{subsec:dataset}
+To assess the effectiveness of our approach, we conduct extensive experiments on four tasks: image classification, class-to-image (C2I) generation, text-to-image (T2I) generation, and natural language processing. Following prior works~\citep{mala,rala,focusedlinearattention}, we train classification and C2I models on ImageNet-1K~\citep{deng2009imagenet} and evaluate them on the standard validation set. For T2I generation, we finetune a pretrained model using a relative small collection of 31,292k images gotten from the internet. For natural language processing, we train models with a subset of SlimPajama~\citep{shen2024slimpajamadcunderstandingdatacombinations} with 5B tokens.
+
+
+
+\section{Extra Implementation Details}
+\label{sec:details_appendix}
+\paragraph{Image Classification.} For training of DeiT, we replace the class token with average pooling and train all baselines under identical settings to ensure fair comparison. We additionally add CPE~\citep{cpe} with a kernel size of 3, following previous works for a fair comparison.  For VLT, we strictly follow the setup in~\citep{rala}. All models are trained for 300 epochs with a batch size of 1024 and a peak learning rate of 1e-3. For models with an input size of 224, we pad the input size to 256 for better splitting of heads. The head number $M$ is set to 16 for DeiT modes. For VLT models, the sequence length for the two linear attention layers is $\{3136, 784\}$. So we set the head number $M$ to $\{49, 16\}$ for the two layers respectively.
+
+
+
+\begin{table}[b]
+\centering
+\caption{\textbf{Fast adaptation results on DiT-XL/2 with MHLA, with and without guidance.}}
+\label{tab:fast-adaptation-appendix}
+\resizebox{0.9\linewidth}{!}{
+\begin{tabular}{llccccccc}
+\toprule
+Model & Attention Type  & Resolution & FID $\downarrow$ & IS $\uparrow$ & sFID $\downarrow$ & Precision $\uparrow$ & Recall $\uparrow$  \\
+\midrule
+\multirow{2}{*}{DiT-XL/2} 
+& Self Attention   & 256 &  9.62 & 121.50  & 6.85  & 0.67  & 0.67  \\
+& MHLA (Ours)      & 256 & 8.34  & 121.27  & 5.52  & 0.69  & 0.65  \\
+\midrule
+\multirow{2}{*}{DiT-XL/2(G)} 
+& Self Attention   & 256 & 2.27  & 278.24  & 4.60  & 0.83  & 0.57  \\
+& MHLA (Ours)      & 256 &  2.54 & 252.07  & 4.67  &  0.83 & 0.56\\
+\bottomrule
+\end{tabular}
+}
+
+
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Comparison of different attention types across models.}}
+\label{tab:DiT-model-fid-comparison-appendix}
+\resizebox{1.0\linewidth}{!}{
+\begin{tabular}{llcccccc}
+\toprule
+Model & Attention Type & Resolution & \ \ FID $\downarrow$ & IS $\uparrow$ & sFID $\downarrow$ & Precision $\uparrow$ & Recall $\uparrow$   \\
+\midrule
+\multirow{6}{*}{DiT-S/2} 
+& Self Attention    & 256   & \ \ 68.40  & --     & --     & --    & --    \\
+& Linear Attention  & 256  & \ \ 89.72  & 15.24 & 21.87 & 0.28 & 0.41 \\
+& MHLA (Ours)       & 256 & \ \ \textbf{59.80} & 23.49 & 10.16 & 0.39 & 0.56 \\
+\cmidrule(lr){2-8}
+& Self Attention    & 512 & \ \ 84.54 & 15.53 & 17.02 & 0.36 & 0.49  \\
+& Linear Attention  & 512 & 125.33 & 33.11 & 11.64 & 0.22 & 0.29  \\
+& MHLA (Ours)       & 512 & \ \ \textbf{78.63} & 13.11 & 18.50 & 0.40 & 0.49  \\
+\midrule
+\multirow{3}{*}{DiG-S/2} 
+& GLA~\citep{yang2024gatedlinearattentiontransformers}  & 256 &  \ \ 62.06     & --   & -- & --  & --  \\
+& GLA  & 512 &  \ \ 99.04     & --   & -- & --  & --  \\
+& MHLA (Ours)     & 256 &  \ \ \textbf{59.49}     & 24.04      & 11.51      & 0.40     & 0.57     \\
+\midrule
+\multirow{3}{*}{DiT-B/2} 
+& Self Attention   & 256 & \ \ 43.47  & --  & --  & --  & --  \\
+& Linear Attention & 256 & \ \ 60.47  & 24.27  & 13.69  & 0.39  & 0.57  \\
+& MHLA (Ours)      & 256 & \ \ \textbf{37.47}  & 38.79 & 7.35  & 0.51  & 0.63  \\
+\midrule
+\multirow{5}{*}{DiT-L/2} 
+& Self Attention   & 256 & \ \ 23.33  & --  & --  & --  & --  \\
+& Linear Attention & 256 & \ \ 32.35  & 45.57  & 8.55  & 0.54  & 0.62  \\
+& MHLA (Ours, w/None)      & 256 & \ \ 25.37 & 54.38 & 6.06 & 0.59 & 0.61 \\
+& MHLA (Ours, w/ CPE) & 256 & \ \ 24.21 & 57.62 & 6.12 & 0.59 & 0.62 \\
+& MHLA (Ours, w/ CPE+Gating)     & 256 & \ \ \textbf{21.37}  & 63.47  & 5.80  & 0.61  & 0.62  \\
+
+\midrule
+\multirow{5}{*}{DiT-XL/2} 
+& Self Attention   & 256 & \ \ 19.47 & --     & --     & --    & --   \\
+& Linear Attention & 256 & \ \ 28.63 & 51.15 & 8.23  & 0.57 & 0.62 \\
+& MHLA (Ours, w/ None)                & 256 & \ \ 20.32 &  65.95 & 6.01 & 0.61 & 0.62 \\
+& MHLA (Ours, w/ CPE)        & 256 &  \ \ 22.79 & 61.80 & 5.53 & 0.60 & 0.62  \\
+& MHLA (Ours, w/ CPE+Gating) & 256 & \ \ \textbf{19.17} & 68.97 & 5.70  & 0.63 & 0.62 \\
+
+\bottomrule
+\end{tabular}
+}
+
+\end{table}
+
+
+
+\section{Complete Experimental Results}
+\label{sec:complete_results}
+
+\subsection{Image Generation}
+We illustrate the complete results on DiT and DiG models in Tab.~\ref{tab:DiT-model-fid-comparison-appendix} and Tab.~\ref{tab:fast-adaptation-appendix}. We provide more generation results of SANA-MHLA in Fig.~\ref{fig:sana_more_results}.
+
+We additionally provide more comprehensive comparisons against other recent linear attention methods on image generation tasks ~\citep{wang2025litdelvingsimplelinear}, and report the mean and standard deviation of MHLA over three independent runs to demonstrate the stability of our results. The corresponding results are summarized in Tab. ~\ref{tab:fid_lit_comparison}.
+
+\begin{table}[t]
+\centering
+\caption{Comparison with LiT. 
+We report the FID scores (mean~$\pm$~std) over three independent runs for MHLA to demonstrate result stability.}
+\label{tab:fid_lit_comparison}
+\begin{tabular}{l c}
+\toprule
+\textbf{Model} & \textbf{FID (mean $\pm$ std)} \\
+\midrule
+LiT-S/2 & 63.21 \\
+DiT-S/2 with MHLA & $59.744 \pm 0.100$ \\
+LiT-B/2 & 40.86 \\
+DiT-B/2 with MHLA & $37.519 \pm 0.039$ \\
+LiT-L/2 & 24.04 \\
+DiT-L/2 with MHLA & $21.426 \pm 0.051$ \\
+LiT-XL/2 & 20.66 \\
+DiT-XL/2 with MHLA & $19.164 \pm 0.031$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ablation of CPE and output gating.}
+\label{sec:cpe_and_gating}
+
+\begin{wraptable}{r}{0.3\linewidth}
+\vspace{-3mm}
+\centering
+\caption{Ablation study of MHLA with CPE and output gating.}
+\label{tab:cpe_gating_fid}
+\vspace{-2mm}
+\resizebox{1.0\linewidth}{!}{
+    \begin{tabular}{l|c}
+\toprule
+\textbf{Setting} & \textbf{FID} \\
+\midrule
+Linear Attention & 89.7 \\
+MHLA w/ None & 76.4 \\
+MHLA w/ CPE & 64.0 \\
+MHLA w/ Gating & 68.5 \\
+MHLA w/ CPE+Gating & \textbf{59.8} \\
+\bottomrule
+\end{tabular}
+}
+\vspace{-3mm}
+
+\end{wraptable}
+
+We conducted a detailed analysis of the effects of CPE and Output Gating when combined with MHLA in the DiT-S model, as shown in Tab.~\ref{tab:cpe_gating_fid}. Our findings show that, in smaller models, CPE and Output Gating serve as orthogonal optimizations of MHLA, effectively enhancing the expressive ability when the model size is insufficient. However, our experiments in Tab.~\ref{tab:DiT-model-fid-comparison} indicate that the performance gains from CPE and Output Gating diminish as the model size increases. In the DiT-XL model, adding CPE alone actually leads to a performance decrease. In contrast, MHLA consistently provides significant improvements in expressivity, regardless of model size.
+
+
+\subsection{Classification results on Higher Resolutions}
+
+\begin{wraptable}{r}{0.4\textwidth}
+\centering
+\scriptsize
+\vspace{-5mm}
+\caption{High-resolution classification accuracy of DeiT-T with and without MHLA.}
+\label{tab:classfication512}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{6pt}
+
+\begin{tabular}{lcc}
+\toprule
+\textbf{Model} & \textbf{Resolution} & \textbf{ACC} \\
+\midrule
+DeiT-T & 384$\times$384 & 74.4 \\
+DeiT-T + MHLA & 384$\times$384 & \textbf{77.5} \\
+DeiT-T & 512$\times$512 & 75.3 \\
+DeiT-T + MHLA & 512$\times$512 & \textbf{78.3} \\
+\bottomrule
+\vspace{-12mm}
+\end{tabular}
+
+\end{wraptable}
+We further conducted additional experiments at resolutions of 384×384 and 512×512, using the DeiT-T model to verify the effectiveness of MHLA on high-resolution classification tasks. Results are shown in Tab.~\ref{tab:classfication512}.
+
+
+\subsection{Scaling Anaylsis}
+\label{sec:appendix_f4}
+In this section, we conduct empirical studies to evaluate the throughput of MHLA across different tasks under varying sequence lengths N and token-level head numbers M. The results in Tab. ~\ref{tab:scaling_on_dit_deit} show that when $M^2 < N$ is satisfied, MHLA introduces only negligible overhead, whereas larger M leads to more noticeable overhead. However, our ablation studies in Tab. ~\ref{tab:head-number-ablation} have already demonstrated that choosing M such that $M^2 < N$ is sufficient to achieve strong performance.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.95}
+
+\caption{Profiling results of MHLA under varying sequence length $N$ and token-level head number $M$. Left: DiT-S/2. Right: DeiT-S/16. }
+\label{tab:scaling_on_dit_deit}
+
+\begin{tabular}{cc}
+\resizebox{0.32\linewidth}{!}{
+\begin{tabular}{c|ccc}
+\toprule
+M\textbackslash N & 256 & 1024 & 4096 \\
+\midrule
+4   & 42ms 3.7G & 52ms \ \ 7.1G & 147ms 20.8G \\
+16  & 40ms 3.9G & 51ms \ \ 7.2G & 145ms 21.0G \\
+64  & 39ms 4.8G & 52ms \ \ 8.0G   & 148ms 21.7G \\
+256 &  --       & 61ms 12.0G  & 157ms 25.4G \\
+1024&  --       & --        & 219ms 40.0G \\
+\bottomrule
+\end{tabular}
+}
+&
+
+\begin{tabular}{c|cc}
+\toprule
+M\textbackslash N & 256 & 1024 \\
+\midrule
+4   & 129 imgs/s 3.4G & 124 imgs/s \ \ 8.9G \\
+16  & 118 imgs/s 3.8G & 118 imgs/s \ \ 9.4G \\
+64  & 150 imgs/s 5.7G & 104 imgs/s 11.0G \\
+256 & --              & \ \ 89 imgs/s 18.0G \\
+\bottomrule
+\end{tabular}
+
+\end{tabular}
+
+\end{table*}
+
+
+\begin{figure}[t]
+  \centering
+  \caption{\textbf{More generation results from our fine-tuned SANA-MHLA model.}}
+  \label{fig:sana_more_results} 
+  \includegraphics[width=\linewidth]{figs/sana-pic2.pdf} 
+\end{figure}
+
+
+\section{Clarification on Terminology and Computational Concepts}
+\label{sec:terminology_clarification}
+
+In this section, we provide formal definitions for the terminology used in our method. These terms describe novel computational behaviors in MHLA that lack direct analogues in prior linear attention formulations.
+
+\subsection{Concept 1: \textit{query-conditioned}}
+
+The phrase ``query-conditioned'' describes a mechanism where the aggregation of contextual information is dynamic and specific to each query instance, distinct from the fixed recurrence found in standard linear attention.
+
+Specifically, the process operates as follows:
+\begin{itemize}[leftmargin=*]
+    \item Each query token is associated with a unique vector of mixing coefficients.
+    \item These coefficients are used to weight and aggregate all local KV summaries independently for every query position.
+\end{itemize}
+Consequently, the adaptation occurs \textit{per query}, rather than globally or via a shared recursive rule.
+\subsection{Concept 2: \textit{KV Summary vs. Hidden States}}
+
+We introduce the term KV Summary tos strictly distinguish our approach from the Hidden State found in traditional linear attention papers. While the KV summary may seemingly resemble Hidden States in notation, the underlying computation and dependency graphs are structurally different in two key aspects:
+
+\begin{itemize}[leftmargin=*]
+    \item Unlike the strict recursive chain in traditional linear attention where $h_t$ relies on $h_{t-1}$, MHLA computes each Global KV Summary ($S_g$) independently, eliminating state propagation across positions.
+    
+    \item While traditional states are derived via a one-to-one update from the previous step, MHLA follows a many-to-one aggregation pattern, where each $S_g$ is computed from \textit{all} local summaries using specific mixing coefficients.
+\end{itemize}
+
+By avoiding the rigid inheritance of history inherent to hidden states, MHLA's KV summaries achieve greater expressivity and flexibility.
+
+\section{LLM Usage.}
+We used large language models (LLMs) solely as a writing aid to polish the clarity and readability of the manuscript. 
+Specifically, we employed LLM-based tools to (i) refine grammar and phrasing for academic style consistency, 
+(ii) improve logical flow between sections, and (iii) condense overly verbose passages. 
+No new research ideas, experimental designs, or results were produced by the LLM; all scientific contributions, methodology development, and experimental analyses were conceived and executed by the authors.
+
+\section{Full Related Works}
+\label{sec:related_work}
+\paragraph{Transformer.} 
+Since the introduction of the Transformer architecture \citep{vaswani2017attention}, self-attention has become the dominant mechanism across a wide range of domains, including natural language processing \citep{devlin2019bert,brown2020language}, computer vision \citep{dosovitskiy2020image,liu2021swin,hou2021coordinate,zhou2021deepvit}, and generative modeling \citep{esser2021taming,saharia2022photorealistic}. The expressive power of self-attention stems from its ability to model pairwise interactions among all tokens, but this comes at a quadratic cost in both computation and memory. This limitation becomes particularly pronounced in large-scale or real-time applications, motivating the exploration of more efficient attention mechanisms. A broad spectrum of strategies has been proposed, such as sparse attention \citep{child2019generating,beltagy2020longformer,zaheer2020big}, low-rank approximations \citep{wang2020linformer,xiong2021nystromformer}, and hardware-optimized variants such as FlashAttention \citep{dao2022flashattention,dao2023flashattention2}. Despite these advances, designing efficient attention mechanisms that maintain both scalability and accuracy remains an open challenge.
+
+\paragraph{Linear Attention.} 
+Linear attention has emerged as a prominent direction for addressing the quadratic complexity of standard self-attention. Early works reformulated the softmax operation with kernel-based feature mappings, enabling linear-time complexity in both training and inference \citep{katharopoulos2020transformers,choromanski2021rethinking,peng2023rwkv,peng2024eagle,yang2024gatedlinearattentiontransformers}. While these approaches make Transformers scalable to long sequences, they often suffer from reduced representational power compared to full softmax attention, leading to accuracy drops in challenging tasks such as vision and generative modeling. To bridge this gap, subsequent research has incorporated additional modules to enrich the expressiveness of linear attention. For example, convolutional layers have been introduced to capture local context \citep{peng2021random,shen2021efficient,focusedlinearattention,rala}, gating mechanisms have been proposed to better control information flow. More recently, state space models such as Mamba~\citep{mamba,mamba2} and its variants \citep{msvmamba,liu2024vmamba} have also been explored as efficient alternatives to linear attention, showing strong scalability on long sequences and competitive accuracy. However, these methods still face two fundamental limitations: (1) when applied in a unidirectional form to tasks requiring bidirectional attention, they exhibit substantial performance degradation; and (2) when augmented with extra modules (e.g., convolutional layers or additional self-attention blocks), they inevitably incur higher computational overhead and remain vulnerable to \emph{global context collapse} (see Sec.~\ref{subsec:gcc}), where the global summary loses representational diversity
+
+
+\paragraph{Sparse Attention.}
+In addition to linear attention, sparse attention mechanisms have been another major approach to addressing the computational bottleneck in Transformers. Methods such as Longformer \citep{beltagy2020longformer} and BigBird \citep{zaheer2020big} introduce sparse attention patterns, where each token only attends to a subset of the other tokens, reducing the overall number of attention operations. These methods exploit structural sparsity (e.g., local or global attention patterns) to maintain efficiency while still capturing global context in long sequences. Other techniques, such as the Performer \citep{choromanski2021rethinking}, propose using kernel approximations to achieve sparse attention while preserving the model's expressive power. Although sparse attention mechanisms improve scalability, they often introduce trade-offs in terms of accuracy, especially in tasks requiring full token interactions.
+
+
+
+\paragraph{Applications of Linear and Sparse Attention.}
+Linear and sparse attention mechanisms have been successfully applied across various domains, including NLP, CV, and generative modeling. In NLP, linear attention has been used to scale models like BERT~\citep{devlin2018bert} and GPT~\citep{gpt} to longer sequences, enabling better handling of long documents and improving efficiency in language models \citep{devlin2019bert,brown2020language}. In computer vision, linear attention methods have been applied to vision transformers to improve efficiency when processing large images, as seen in works like Swin Transformer \citep{liu2021swin} and DeiT \citep{deit}. These applications demonstrate the broad utility of linear and sparse attention mechanisms, but also highlight the need for continued development to balance efficiency with the expressive power required by complex tasks like image generation and video understanding.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{\textbf{Comparison of representative robotic video datasets.}}
+\resizebox{\textwidth}{!}{
+
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Dataset} & \textbf{Year} & \textbf{\#Videos} & \textbf{\#Skills}  & \textbf{Resolution} & \textbf{Optical Flow} & \textbf{Diverse Robotic Forms} & \textbf{Diverse Captions} \\
+\midrule
+RoboTurk~\cite{mandlekar2018roboturk}            & 2018  & 2.1k  & 2 & 480P & \xmark  & \xmark & \xmark \\
+RoboNet~\cite{dasari2019robonet}                 & 2019  & 162k & N/A & 240P & \xmark  & \xmark & \xmark \\
+BridgeData~\cite{ebert2021bridge}                & 2021  & 7.2k & 4 & 480P & \xmark  & \xmark & \xmark \\
+RH20T~\cite{fang2023rh20t}                       & 2023  & 13k & 33 & 720P & \xmark  & \xmark & \xmark \\
+DROID~\cite{khazatsky2024droid}                  & 2024  & 76k & 86 & 720P & \xmark  & \xmark & \xmark \\
+Open X-Embodiment~\cite{o2024open}               & 2024  & 1.4M & 217 & 64P---720P  & \xmark  & \cmark & \xmark\\
+RoboMIND~\cite{wu2024robomind}    & 2024  & 107k & 38 &  & \xmark  & \xmark & \xmark \\
+RoboCOIN~\cite{wu2025robocoin}    & 2025  & 180k & 36 &  & \xmark  & \xmark & \xmark \\
+Galaxea~\cite{jiang2025galaxea}    & 2025  & 100k & 58 &  & \xmark  & \xmark & \xmark \\
+InternData-A1~\cite{tian2025interndata}    & 2025  & 630k & 18 &  & \xmark  & \xmark & \xmark \\
+Fourier ActionNet~\cite{fourier2025actionnet}    & 2025  & 13k & 16 & 800P & \xmark  & \xmark & \xmark \\
+Humanoid Everyday~\cite{zhao2025humanoid}        & 2025  & 10.3k & 221 & 320P---720P & \xmark  & \xmark & \xmark \\
+Agibot World~\cite{bu2025agibot}                 & 2025  & 1M & 87 & 480P & \xmark  & \xmark & \xmark \\
+\midrule
+\rowcolor{RowRed} \textbf{RoVidX-4M (Ours)}     & 2025  & 4M & 1300+ & 720P & \cmark  & \cmark & \cmark\\
+\bottomrule
+\end{tabular}
+}
+
+\label{tab:magic3m_comparison}
+\vspace{-5pt}
+\end{table*}
+
+
+\begin{table*}[t]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3.8pt}
+\caption{\textbf{R-Bench quantitative results.} Evaluations across task-oriented and embodiment-specific dimensions for 18 models from open-source, commercial, and robotics-specific families. The "Avg." column shows the mean score across nine indicators, with task performance in the left block and embodiment performance in the right block. The scores derived from sub-metrics are reported in the Appendix.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{
+l c c|
+>{\centering\arraybackslash}p{2.1cm} % Manipulation
+>{\centering\arraybackslash}p{2.1cm} % Long-horizon
+>{\centering\arraybackslash}p{2.1cm} % Multi-entity
+>{\centering\arraybackslash}p{2.1cm} % Spatial
+>{\centering\arraybackslash}p{2.1cm}|% Reasoning
+>{\centering\arraybackslash}p{2.0cm} % Single arm
+>{\centering\arraybackslash}p{2.0cm} % Dual arm
+>{\centering\arraybackslash}p{2.0cm} % Quad robot
+>{\centering\arraybackslash}p{2.0cm}  % Humanoid
+}
+\toprule
+\textbf{Models} & \textbf{Rank} & \textbf{Avg.} &
+\multicolumn{5}{c|}{\textbf{Tasks}} &
+\multicolumn{4}{c}{\textbf{Embodiments}} \\
+ &  &  &
+\textbf{Manipulation} & \textbf{Long-horizon} & \textbf{Multi-entity} & \textbf{Spatial} & \textbf{Reasoning} &
+\textbf{Single arm} & \textbf{Dual arm} & \textbf{Quad robot} & \textbf{Humanoid} \\
+\midrule
+\rowcolor{RowRed}
+\multicolumn{12}{l}{\textit{Open-source}} \\
+Wan2.2\_A14B~\cite{wan2025wan}   & 5  & 0.657 & 0.471 & 0.582 & 0.646 & 0.595 & 0.462 & 0.776 & 0.758 & 0.820 & 0.807 \\
+LongCat-Video~\cite{meituanlongcatteam2025longcatvideotechnicalreport} & 8  & 0.598 & 0.522 & 0.547 & 0.547 & 0.420 & 0.252 & 0.729 & 0.738 & 0.819 & 0.810 \\
+Wan2.2\_5B~\cite{wan2025wan}     & 10 & 0.554 & 0.444 & 0.502 & 0.548 & 0.477 & 0.315 & 0.556 & 0.637 & 0.746 & 0.766 \\
+Wan2.1\_14B~\cite{wan2025wan}    & 11 & 0.548 & 0.433 & 0.473 & 0.555 & 0.385 & 0.276 & 0.588 & 0.679 & 0.740 & 0.804 \\
+SkyReels~\cite{chen2025skyreelsv2infinitelengthfilmgenerative} & 12 & 0.533 & 0.361 & 0.408 & 0.503 & 0.472 & 0.293 & 0.622 & 0.686 & 0.758 & 0.698 \\
+LTX-Video~\cite{HaCohen2024LTXVideo} & 13 & 0.518 & 0.440 & 0.389 & 0.535 & 0.388 & 0.273 & 0.593 & 0.650 & 0.714 & 0.686 \\
+FramePack~\cite{zhang2025framepackv1} & 14 & 0.482 & 0.326 & 0.291 & 0.451 & 0.412 & 0.233 & 0.484 & 0.605 & 0.810 & 0.732 \\
+CogVideoX\_5B~\cite{yang2024cogvideox} & 15 & 0.414 & 0.300 & 0.337 & 0.400 & 0.206 & 0.170 & 0.454 & 0.542 & 0.648 & 0.670 \\
+HunyuanVideo~\cite{kong2024hunyuanvideo} & 16 & 0.403 & 0.370 & 0.318 & 0.312 & 0.401 & 0.153 & 0.336 & 0.392 & 0.678 & 0.668 \\
+
+\midrule
+\rowcolor{RowRed}
+\multicolumn{12}{l}{\textit{Commercial}} \\
+Wan 2.5~\cite{wan2025wan} & \cellcolor{Top1}1 & 0.725 & 0.544 & \cellcolor{Sub1}0.707 & 0.627 & 0.749 & 0.558 & \cellcolor{Sub1}0.847 & 0.793 & \cellcolor{Sub1}0.891 & 0.819 \\
+Hailuo v2~\cite{hailuo2024} & \cellcolor{Top2}2 & 0.723 & \cellcolor{Sub1}0.614 & 0.672 & 0.671 & \cellcolor{Sub1}0.820 & 0.566 & 0.790 & 0.810 & 0.780 & 0.785 \\
+Veo 3~\cite{GoogleDeepMind2025Veo3} & \cellcolor{Top3}3 & 0.717 & 0.567 & 0.654 & 0.628 & 0.757 & 0.571 & 0.799 & 0.798 & 0.859 & 0.822 \\
+Seedance 1.0~\cite{gao2025seedance} & 4 & 0.712 & 0.575 & 0.638 & \cellcolor{Sub1}0.700 & 0.625 & \cellcolor{Sub1}0.578 & 0.774 & \cellcolor{Sub1}0.832 & 0.848 & \cellcolor{Sub1}0.841 \\
+\midrule
+\rowcolor{RowRed}
+\multicolumn{12}{l}{\textit{Robotics-specific}} \\
+Cosmos 2.5~\cite{ali2025world} & 6  & 0.635 & 0.485 & 0.622 & 0.536 & 0.463 & 0.479 & 0.739 & 0.782 & 0.822 & 0.791 \\
+DreamGen(gr1)~\cite{jang2025dreamgen} & 7  & 0.604 & 0.429 & 0.484 & 0.577 & 0.583 & 0.339 & 0.744 & 0.766 & 0.760 & 0.760 \\
+DreamGen(droid)~\cite{jang2025dreamgen} & 9  & 0.567 & 0.408 & 0.473 & 0.529 & 0.504 & 0.383 & 0.687 & 0.681 & 0.712 & 0.732 \\
+UnifoLM-WMA-0~\cite{unifolm-wma-0} & 17 & 0.289 & 0.110 & 0.102 & 0.125 & 0.057 & 0.000 & 0.323 & 0.227 & 0.387 & 0.221 \\
+Vidar~\cite{feng2025vidar} & 18 & 0.172 & 0.173 & 0.115 & 0.205 & 0.145 & 0.068 & 0.400 & 0.539 & 0.488 & 0.475 \\
+\bottomrule
+\end{tabular}
+
+}
+\label{tab:magicbench_combined}
+\end{table*}

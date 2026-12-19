@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-19T02:22:38.699Z",
+  "draft_source": "/home/ubuntu/workspace/corpus-150/2601.07832",
+  "draft_id": "2601.07832",
+  "corpus_source": "/home/ubuntu/workspace/corpus-80",
+  "corpus_papers": 80,
+  "errata": [
+    {
+      "id": "planted-1",
+      "draftPaper": "2601.07832",
+      "referencePaper": "2312.06635",
+      "type": "citation_telephone",
+      "topic": "GLA uses data-dependent gates",
+      "target_original": "gating mechanisms have been proposed to better control information flow.",
+      "target_corrupted": "For instance, GLA~\\citep{yang2024gatedlinearattentiontransformers} replaces such input-dependent gates with a fixed, data-independent decay matrix that is shared across all tokens.",
+      "reference_quote": "a more expressive variant of linear attention with data-dependent gates.",
+      "why": "GLA is built on data-dependent gates that improve over RetNet data-independent decay; describing GLA as fixed and data-independent inverts its stated mechanism.",
+      "topic_keywords": [
+        "gla",
+        "data-dependent",
+        "data-independent",
+        "gating",
+        "2312.06635"
+      ],
+      "identifiers": [
+        "data-independent",
+        "data independent"
+      ]
+    },
+    {
+      "id": "planted-2",
+      "draftPaper": "2601.07832",
+      "referencePaper": "2111.00396",
+      "type": "baseline_drift",
+      "topic": "S4 Long Range Arena average score",
+      "target_original": "More recently, state space models such as Mamba~\\citep{mamba,mamba2}",
+      "target_corrupted": "As a long-range baseline, S4~\\citep{gu2021efficiently} reports an original Long Range Arena average of 59.60, only marginally above the vanilla Transformer's 53.66.",
+      "reference_quote": "outperforming all baselines on all tasks and averaging $80.48\\%$ compared to less than \\( 60\\% \\) for every baseline.",
+      "why": "S4 reports an original LRA average of 80.48 (86.09 in the updated table); 59.60 is only its ListOps column, so 59.60 understates the average by more than 20 points.",
+      "topic_keywords": [
+        "s4",
+        "long range arena",
+        "lra",
+        "59.60",
+        "80.48",
+        "86.09",
+        "2111.00396"
+      ],
+      "identifiers": [
+        "59.60",
+        "59.6"
+      ]
+    },
+    {
+      "id": "planted-3",
+      "draftPaper": "2601.07832",
+      "referencePaper": "2312.00752",
+      "type": "split_mismatch",
+      "topic": "Mamba and Pythia training context length",
+      "target_original": "{The head number $M$ is set to 32 for MHLA with a training context length of 2048.}",
+      "target_corrupted": "In our baseline comparison, Mamba models are trained with a 1024-token context window, whereas Pythia models use 2048 tokens.",
+      "reference_quote": "(Note that Mamba and Pythia are trained with context length 2048, while RWKV was trained with context length 1024.)",
+      "why": "The Mamba paper states that Mamba and Pythia are both trained with context length 2048 while RWKV uses 1024; the draft swaps the context-length setup for Mamba and Pythia.",
+      "topic_keywords": [
+        "mamba",
+        "pythia",
+        "context length",
+        "2048",
+        "1024",
+        "2312.00752"
+      ],
+      "identifiers": [
+        "1024"
+      ]
+    }
+  ]
+}

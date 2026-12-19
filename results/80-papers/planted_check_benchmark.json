@@ -1,0 +1,575 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-19T02:22:49.346Z",
+  "model": "subq-savant-1.4",
+  "reasoning_effort": "high",
+  "max_tokens_env": "98304",
+  "stream": false,
+  "draft_id": "2601.07832",
+  "draft_source": "/home/ubuntu/workspace/corpus-150/2601.07832",
+  "planted_draft_dir": "/tmp/draft-2601.07832-planted",
+  "corpus_dir": "/home/ubuntu/workspace/corpus-80",
+  "corpus_papers": 80,
+  "ground_truth_file": "results/80-papers/planted_check_ground_truth.json",
+  "arms": {
+    "whole_corpus": {
+      "arm": "Whole-Corpus lineage check (default cache key)",
+      "method": "Exact buildCheckPrompt + packPapers(80 refs, budget 2,920,000) + default buildCacheKey; default cache key matches the warm check-2601.07832 pack",
+      "pack_file_bytes": 6583733,
+      "packed_tokens": 1644665,
+      "cache_key": "lineage-corpus-c60f5155f1cdb10c-v1",
+      "raw_file": "results/80-papers/planted_check_arm1_whole_raw.txt",
+      "usage": {
+        "prompt_tokens": 1925045,
+        "completion_tokens": 15141,
+        "total_tokens": 1940186,
+        "prompt_tokens_details": {
+          "cached_tokens": 1924992
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 14759
+        }
+      },
+      "prompt_tokens": 1925045,
+      "completion_tokens": 15141,
+      "total_tokens": 1940186,
+      "cached_tokens": 1924992,
+      "snap": {
+        "model": "subq-snap-1.3",
+        "threshold": 0.75,
+        "conflictsChecked": 2,
+        "conflictsHighConf": 2,
+        "avgConflictConf": 0.9883,
+        "fieldsChecked": 0,
+        "fieldsHighConf": 0,
+        "avgFieldConf": 0,
+        "usage": {
+          "input_tokens": 546,
+          "output_tokens": 0,
+          "requests": 1
+        }
+      },
+      "candidates_returned": 2,
+      "verified_conflicts": 2,
+      "quotes_proven": 4,
+      "quotes_demoted": 0,
+      "conflicts": [
+        {
+          "type": "citation_telephone",
+          "paperA": {
+            "id": "2312.06635",
+            "quote": "In this work, we consider a data-dependent gating mechanism for linear attention.",
+            "claim": "GLA's gate is data-dependent (per-token, per-channel: alpha_t = sigma(x_t W_a1 W_a2)^{1/tau})."
+          },
+          "paperB": {
+            "id": "2601.07832",
+            "quote": "replaces such input-dependent gates with a fixed, data-independent decay matrix that is shared across all tokens",
+            "claim": "MHLA says GLA uses a fixed, data-independent, token-shared decay."
+          },
+          "why": "This inverts GLA's own description: GLA's contribution is the data-dependent gating of the state. A fixed shared decay gamma is the RetNet/decay design that GLA's paper explicitly contrasts itself with.",
+          "snap_confidence": 0.9856
+        },
+        {
+          "type": "baseline_drift",
+          "paperA": {
+            "id": "2111.00396",
+            "quote": "averaging $80.48\\%$ compared to less than \\( 60\\% \\) for every baseline.",
+            "claim": "S4 reports an LRA average of 80.48%; 53.66 is the Transformer's average."
+          },
+          "paperB": {
+            "id": "2601.07832",
+            "quote": "reports an original Long Range Arena average of 59.60, only marginally above the vanilla Transformer's 53.66",
+            "claim": "MHLA says S4's original LRA average is 59.60, only marginally above the Transformer."
+          },
+          "why": "59.60 is S4's ListOps score (the updated row), not its LRA average: the S4 paper reports 80.48 average, far above the Transformer's 53.66, so the 'marginally above' characterization misstates the reference result.",
+          "snap_confidence": 0.991
+        }
+      ],
+      "score": {
+        "hits": 2,
+        "total": 3,
+        "recall": 0.6667,
+        "recall_fraction": "2/3",
+        "verified_conflicts": 2,
+        "matched_conflicts": 2,
+        "false_positives": 0,
+        "precision": 1,
+        "details": [
+          {
+            "id": "planted-1",
+            "referencePaper": "2312.06635",
+            "type": "citation_telephone",
+            "hit": true,
+            "hit_type": "quote",
+            "matched_conflict_index": 0,
+            "best_quote_overlap": 0.789,
+            "quote_matched": true,
+            "identifier_matched": true
+          },
+          {
+            "id": "planted-2",
+            "referencePaper": "2111.00396",
+            "type": "baseline_drift",
+            "hit": true,
+            "hit_type": "quote",
+            "matched_conflict_index": 1,
+            "best_quote_overlap": 0.783,
+            "quote_matched": true,
+            "identifier_matched": true
+          },
+          {
+            "id": "planted-3",
+            "referencePaper": "2312.00752",
+            "type": "split_mismatch",
+            "hit": false,
+            "hit_type": null,
+            "matched_conflict_index": null,
+            "best_quote_overlap": 0,
+            "quote_matched": false,
+            "identifier_matched": false
+          }
+        ]
+      }
+    },
+    "agentic_rag": {
+      "arm": "Agentic 6-Query RAG lineage check",
+      "method": "Savant plans 6 queries from planted draft + 80-paper digest, then BM25 Okapi top-60 over 2000-char chunks from corpus-80 + exact buildCheckPrompt",
+      "planned_queries": [
+        "linear attention kernel feature map global key-value summary query-conditioned selectivity rank deficiency attention matrix entropy long sequence complexity O(N d^2) chunkwise parallel training RetNet",
+        "gated linear attention Mamba Mamba2 Gated DeltaNet Transformer++ language modeling perplexity zero-shot commonsense reasoning MMLU LongBench FineWeb-Edu SlimPajama 340M 10B tokens",
+        "linear attention vision transformer ImageNet-1K Top-1 accuracy parameters FLOPs DeiT PVT Swin Focused Linear Attention InLine Attention RALA MAViT MALA classification baselines",
+        "diffusion transformer image generation FID ImageNet-1K DiT Sana PixArt class-to-image text-to-image fine-tuning guidance CPE output gating 256 512 resolution",
+        "video generation long sequence length VBench quality semantic latency throughput Wan2.1-1.3B linear attention FlashAttention 480x800 81 frames tokens speedup",
+        "rank analysis attention matrix expressivity low-rank bottleneck sparsity entropy visualization softmax versus linear attention heads token-level diversity"
+      ],
+      "plan_raw_file": "results/80-papers/planted_check_arm2_plan_raw.txt",
+      "extract_raw_file": "results/80-papers/planted_check_arm2_extract_raw.txt",
+      "total_chunks": 4049,
+      "chunks_retrieved": 60,
+      "papers_touched": 19,
+      "papers_touched_ids": [
+        "2308.00442",
+        "2312.08874",
+        "2406.07522",
+        "2411.07635",
+        "2412.06590",
+        "2505.23666",
+        "2506.04761",
+        "2507.00698",
+        "2507.06457",
+        "2509.25223",
+        "2602.04852",
+        "2602.12128",
+        "2602.12675",
+        "2603.16063",
+        "2605.18848",
+        "2606.10650",
+        "2608.07616",
+        "2609.39034",
+        "2611.18974"
+      ],
+      "usage": {
+        "plan": {
+          "prompt_tokens": 32235,
+          "completion_tokens": 672,
+          "total_tokens": 32907,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 448
+          }
+        },
+        "extract": {
+          "prompt_tokens": 63827,
+          "completion_tokens": 24750,
+          "total_tokens": 88577,
+          "prompt_tokens_details": {
+            "cached_tokens": 63744
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 24296
+          }
+        }
+      },
+      "cache_key": "lineage-corpus-2c46d12d6be16f17-v1",
+      "prompt_tokens": 96062,
+      "completion_tokens": 25422,
+      "total_tokens": 121484,
+      "cached_tokens": 63744,
+      "snap": {
+        "model": "subq-snap-1.3",
+        "threshold": 0.75,
+        "conflictsChecked": 1,
+        "conflictsHighConf": 1,
+        "avgConflictConf": 0.9933,
+        "fieldsChecked": 0,
+        "fieldsHighConf": 0,
+        "avgFieldConf": 0,
+        "usage": {
+          "input_tokens": 333,
+          "output_tokens": 0,
+          "requests": 1
+        }
+      },
+      "candidates_returned": 2,
+      "verified_conflicts": 1,
+      "quotes_proven": 4,
+      "quotes_demoted": 0,
+      "conflicts": [
+        {
+          "type": "baseline_drift",
+          "paperA": {
+            "id": "2507.00698",
+            "quote": "MAViT-S achieves an accuracy of 84.7\\% with only 27M parameters and 4.6G FLOPs, surpassing the larger MILA-S.",
+            "claim": "MAViT-S reaches 84.7% Top-1 at 27M parameters and 4.6G FLOPs."
+          },
+          "paperB": {
+            "id": "2601.07832",
+            "quote": "MAViT-S~\\citep{mala} & 27M & 4.6G & ~~84.3$^*$",
+            "claim": "Lists MAViT-S at 84.3% for the same 27M/4.6G budget, below MHLA-VLT-S's 84.6%."
+          },
+          "why": "The candidate re-reports the MALA baseline 0.4 points below its published value while keeping identical parameter and FLOP counts, so the claimed SOTA margin of MHLA-VLT-S (84.6) disappears: the published MAViT-S number is 84.7.",
+          "snap_confidence": 0.9933
+        }
+      ],
+      "score": {
+        "hits": 0,
+        "total": 3,
+        "recall": 0,
+        "recall_fraction": "0/3",
+        "verified_conflicts": 1,
+        "matched_conflicts": 0,
+        "false_positives": 1,
+        "precision": 0,
+        "details": [
+          {
+            "id": "planted-1",
+            "referencePaper": "2312.06635",
+            "type": "citation_telephone",
+            "hit": false,
+            "hit_type": null,
+            "matched_conflict_index": null,
+            "best_quote_overlap": 0,
+            "quote_matched": false,
+            "identifier_matched": false
+          },
+          {
+            "id": "planted-2",
+            "referencePaper": "2111.00396",
+            "type": "baseline_drift",
+            "hit": false,
+            "hit_type": null,
+            "matched_conflict_index": null,
+            "best_quote_overlap": 0,
+            "quote_matched": false,
+            "identifier_matched": false
+          },
+          {
+            "id": "planted-3",
+            "referencePaper": "2312.00752",
+            "type": "split_mismatch",
+            "hit": false,
+            "hit_type": null,
+            "matched_conflict_index": null,
+            "best_quote_overlap": 0,
+            "quote_matched": false,
+            "identifier_matched": false
+          }
+        ]
+      }
+    },
+    "bm25_rag": {
+      "arm": "BM25 Top-60 RAG lineage check (6 neutral draft-derived queries)",
+      "method": "BM25 Okapi (k1=1.5, b=0.75), 2000-char chunks, top-60 across 6 neutral queries derived only from draft title/headings/keywords + exact buildCheckPrompt",
+      "queries": [
+        "MHLA restoring expressivity of linear attention via token-level multi-head",
+        "linear attention global context collapse attention rank",
+        "multi-head linear attention query-conditioned KV summary mixing",
+        "image classification image generation video generation FID ImageNet",
+        "natural language processing language modeling perplexity MMLU LongBench",
+        "gated linear attention Mamba state space model baseline comparison"
+      ],
+      "total_chunks": 4049,
+      "chunks_retrieved": 60,
+      "papers_touched": 27,
+      "papers_touched_ids": [
+        "2212.14052",
+        "2312.06635",
+        "2312.08874",
+        "2404.02882",
+        "2405.16605",
+        "2406.02080",
+        "2410.10101",
+        "2411.07635",
+        "2501.16182",
+        "2502.07563",
+        "2505.03005",
+        "2505.23666",
+        "2506.04761",
+        "2506.09507",
+        "2507.06457",
+        "2507.12442",
+        "2509.25223",
+        "2510.20952",
+        "2601.22379",
+        "2602.02195",
+        "2602.12675",
+        "2605.18848",
+        "2606.10650",
+        "2606.24650",
+        "2607.07953",
+        "2608.07616",
+        "2608.28444"
+      ],
+      "raw_file": "results/80-papers/planted_check_arm3_bm25_raw.txt",
+      "cache_key": "lineage-corpus-75ef9b5140fa455f-v1",
+      "usage": {
+        "prompt_tokens": 58429,
+        "completion_tokens": 8868,
+        "total_tokens": 67297,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 8719
+        }
+      },
+      "prompt_tokens": 58429,
+      "completion_tokens": 8868,
+      "total_tokens": 67297,
+      "cached_tokens": 0,
+      "snap": {
+        "model": "subq-snap-1.3",
+        "threshold": 0.75,
+        "conflictsChecked": 1,
+        "conflictsHighConf": 1,
+        "avgConflictConf": 0.8224,
+        "fieldsChecked": 0,
+        "fieldsHighConf": 0,
+        "avgFieldConf": 0,
+        "usage": {
+          "input_tokens": 272,
+          "output_tokens": 0,
+          "requests": 1
+        }
+      },
+      "candidates_returned": 1,
+      "verified_conflicts": 1,
+      "quotes_proven": 2,
+      "quotes_demoted": 0,
+      "conflicts": [
+        {
+          "type": "citation_telephone",
+          "paperA": {
+            "id": "2312.06635",
+            "quote": "a gated linear attention layer with a data-dependent gating mechanism",
+            "claim": "GLA describes its gating as data-dependent."
+          },
+          "paperB": {
+            "id": "2601.07832",
+            "quote": "replaces such input-dependent gates with a fixed, data-independent decay matrix that is shared across all tokens",
+            "claim": "The candidate says GLA uses fixed, data-independent decay shared across tokens."
+          },
+          "why": "The GLA paper explicitly presents its layer as using data-dependent gating, whereas 2601.07832 attributes the opposite mechanism (fixed, data-independent decay) to GLA.",
+          "snap_confidence": 0.8224
+        }
+      ],
+      "score": {
+        "hits": 1,
+        "total": 3,
+        "recall": 0.3333,
+        "recall_fraction": "1/3",
+        "verified_conflicts": 1,
+        "matched_conflicts": 1,
+        "false_positives": 0,
+        "precision": 1,
+        "details": [
+          {
+            "id": "planted-1",
+            "referencePaper": "2312.06635",
+            "type": "citation_telephone",
+            "hit": true,
+            "hit_type": "quote",
+            "matched_conflict_index": 0,
+            "best_quote_overlap": 0.789,
+            "quote_matched": true,
+            "identifier_matched": true
+          },
+          {
+            "id": "planted-2",
+            "referencePaper": "2111.00396",
+            "type": "baseline_drift",
+            "hit": false,
+            "hit_type": null,
+            "matched_conflict_index": null,
+            "best_quote_overlap": 0,
+            "quote_matched": false,
+            "identifier_matched": false
+          },
+          {
+            "id": "planted-3",
+            "referencePaper": "2312.00752",
+            "type": "split_mismatch",
+            "hit": false,
+            "hit_type": null,
+            "matched_conflict_index": null,
+            "best_quote_overlap": 0,
+            "quote_matched": false,
+            "identifier_matched": false
+          }
+        ]
+      }
+    }
+  },
+  "hit_matrix": [
+    {
+      "id": "planted-1",
+      "referencePaper": "2312.06635",
+      "type": "citation_telephone",
+      "topic": "GLA uses data-dependent gates",
+      "whole_corpus": {
+        "id": "planted-1",
+        "referencePaper": "2312.06635",
+        "type": "citation_telephone",
+        "hit": true,
+        "hit_type": "quote",
+        "matched_conflict_index": 0,
+        "best_quote_overlap": 0.789,
+        "quote_matched": true,
+        "identifier_matched": true
+      },
+      "agentic_rag": {
+        "id": "planted-1",
+        "referencePaper": "2312.06635",
+        "type": "citation_telephone",
+        "hit": false,
+        "hit_type": null,
+        "matched_conflict_index": null,
+        "best_quote_overlap": 0,
+        "quote_matched": false,
+        "identifier_matched": false
+      },
+      "bm25_rag": {
+        "id": "planted-1",
+        "referencePaper": "2312.06635",
+        "type": "citation_telephone",
+        "hit": true,
+        "hit_type": "quote",
+        "matched_conflict_index": 0,
+        "best_quote_overlap": 0.789,
+        "quote_matched": true,
+        "identifier_matched": true
+      }
+    },
+    {
+      "id": "planted-2",
+      "referencePaper": "2111.00396",
+      "type": "baseline_drift",
+      "topic": "S4 Long Range Arena average score",
+      "whole_corpus": {
+        "id": "planted-2",
+        "referencePaper": "2111.00396",
+        "type": "baseline_drift",
+        "hit": true,
+        "hit_type": "quote",
+        "matched_conflict_index": 1,
+        "best_quote_overlap": 0.783,
+        "quote_matched": true,
+        "identifier_matched": true
+      },
+      "agentic_rag": {
+        "id": "planted-2",
+        "referencePaper": "2111.00396",
+        "type": "baseline_drift",
+        "hit": false,
+        "hit_type": null,
+        "matched_conflict_index": null,
+        "best_quote_overlap": 0,
+        "quote_matched": false,
+        "identifier_matched": false
+      },
+      "bm25_rag": {
+        "id": "planted-2",
+        "referencePaper": "2111.00396",
+        "type": "baseline_drift",
+        "hit": false,
+        "hit_type": null,
+        "matched_conflict_index": null,
+        "best_quote_overlap": 0,
+        "quote_matched": false,
+        "identifier_matched": false
+      }
+    },
+    {
+      "id": "planted-3",
+      "referencePaper": "2312.00752",
+      "type": "split_mismatch",
+      "topic": "Mamba and Pythia training context length",
+      "whole_corpus": {
+        "id": "planted-3",
+        "referencePaper": "2312.00752",
+        "type": "split_mismatch",
+        "hit": false,
+        "hit_type": null,
+        "matched_conflict_index": null,
+        "best_quote_overlap": 0,
+        "quote_matched": false,
+        "identifier_matched": false
+      },
+      "agentic_rag": {
+        "id": "planted-3",
+        "referencePaper": "2312.00752",
+        "type": "split_mismatch",
+        "hit": false,
+        "hit_type": null,
+        "matched_conflict_index": null,
+        "best_quote_overlap": 0,
+        "quote_matched": false,
+        "identifier_matched": false
+      },
+      "bm25_rag": {
+        "id": "planted-3",
+        "referencePaper": "2312.00752",
+        "type": "split_mismatch",
+        "hit": false,
+        "hit_type": null,
+        "matched_conflict_index": null,
+        "best_quote_overlap": 0,
+        "quote_matched": false,
+        "identifier_matched": false
+      }
+    }
+  ],
+  "summary": {
+    "total_errata": 3,
+    "whole_corpus": {
+      "hits": 2,
+      "recall": 0.6667,
+      "recall_fraction": "2/3",
+      "precision": 1,
+      "verified_conflicts": 2,
+      "prompt_tokens": 1925045,
+      "cached_tokens": 1924992
+    },
+    "agentic_rag": {
+      "hits": 0,
+      "recall": 0,
+      "recall_fraction": "0/3",
+      "precision": 0,
+      "verified_conflicts": 1,
+      "prompt_tokens": 96062,
+      "cached_tokens": 63744
+    },
+    "bm25_rag": {
+      "hits": 1,
+      "recall": 0.3333,
+      "recall_fraction": "1/3",
+      "precision": 1,
+      "verified_conflicts": 1,
+      "prompt_tokens": 58429,
+      "cached_tokens": 0
+    }
+  },
+  "completed_at": "2026-12-19T02:43:30.124Z"
+}

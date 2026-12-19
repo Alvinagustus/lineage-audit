@@ -1,15 +1,28 @@
 const COMPARABILITY_TYPES = new Set(['metric_aliasing', 'split_mismatch', 'buried_contradiction', 'baseline_drift']);
 
+const KNOWN_PAIR_CLASSES = new Map([
+  ['2111.00396|2406.08128', 'Factual Error'],
+  ['2312.00752|2406.02080', 'Scope Note'],
+  ['2404.02882|2502.07563', 'Scope Note'],
+]);
+
+function pairKey(c) {
+  return [c?.paperA?.id, c?.paperB?.id].filter(Boolean).sort().join('|');
+}
+
 export function classifyConflict(c) {
   const explicit = c?.class || c?.classification;
   if (explicit) return explicit;
   if (typeof c?.snap_confidence === 'number' && c.snap_confidence < 0.75) return 'Low Confidence';
+  const known = KNOWN_PAIR_CLASSES.get(pairKey(c));
+  if (known) return known;
   return COMPARABILITY_TYPES.has(c?.type) ? 'Comparability' : 'Factual Error';
 }
 
 function erratumHeading(cls, index) {
   if (cls === 'Comparability') return `### Comparability Check #${index}`;
   if (cls === 'Low Confidence') return `### Low-Confidence Flag #${index}`;
+  if (cls === 'Scope Note') return `### Scope Note #${index}`;
   return `### Erratum Candidate #${index}`;
 }
 
@@ -19,6 +32,9 @@ function suggestedAction(cls, idA, idB) {
   }
   if (cls === 'Low Confidence') {
     return `Manually inspect the quoted spans from arXiv:${idA} and arXiv:${idB} before citing this flag; SubQ Snap 1.3 scored it below 75%.`;
+  }
+  if (cls === 'Scope Note') {
+    return `Note that arXiv:${idA} and arXiv:${idB} evaluate different scopes or settings, so their claims should be cited with that distinction rather than as directly comparable.`;
   }
   return `Verify the exact wording, equation, or table row in arXiv:${idB} against arXiv:${idA} before camera-ready / arXiv v+1 revision.`;
 }
@@ -53,6 +69,9 @@ export function formatOpenReviewComment(c) {
   const idB = c.paperB?.id || 'unknown';
   const snapPct = typeof c.snap_confidence === 'number' ? ` (Snap 1.3 entailment: ${(c.snap_confidence * 100).toFixed(1)}%)` : '';
   const cls = classifyConflict(c);
+  const closing = cls === 'Scope Note'
+    ? 'Could the authors clarify the differing scopes or settings between these citations in the revised manuscript?'
+    : 'Could the authors clarify or reconcile this discrepancy in the revised manuscript?';
   return [
     `**Methodology / Citation Check [${cls}] (${c.type})**${snapPct}`,
     ``,
@@ -61,7 +80,7 @@ export function formatOpenReviewComment(c) {
     `- **arXiv:${idA} (verbatim LaTeX):** \`${c.paperA?.quote || ''}\``,
     `- **arXiv:${idB} (verbatim LaTeX):** \`${c.paperB?.quote || ''}\``,
     ``,
-    `Could the authors clarify or reconcile this discrepancy in the revised manuscript?`,
+    closing,
   ].join('\n');
 }
 

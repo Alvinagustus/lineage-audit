@@ -56,6 +56,16 @@ All three arms run the exact same `subq-savant-1.4` model, the exact same 80 rea
 
 Even when **Savant 1.4 itself** reads the 80-paper digest and plans 6 targeted search queries, top-60 chunk retrieval still leaves **70% of the corpus invisible** and misses **8 of 10** flagship catches.
 
+#### Pre-Registered Clean-Draft Recall Benchmark (Non-Circular)
+
+To measure recall on known errata without contaminating the prompt, we started from the real `2601.07832` draft (which scored `0` conflicts on its own), planted `3` errata, and wrote them to [`results/80-papers/planted_check_ground_truth.json`](results/80-papers/planted_check_ground_truth.json) before any model call. All three arms use the exact `lineage check` prompt and verifier ([`scripts/benchmark-planted-check.mjs`](scripts/benchmark-planted-check.mjs)):
+
+| Arm (Same Draft, Same 80-Paper Corpus) | Prompt Tokens | Papers Visible | Planted Recall | Precision | Avg Snap 1.3 | Catches |
+|---|---:|---:|---:|---:|---:|---|
+| **Whole-Corpus `lineage check` (1.92M)** | **1,925,045** (`1,924,992` cached = `99.997%`) | **80 / 80 (100%)** | **2 / 3 (66.7%)** | **100%** (`2/2`) | **98.8%** | `planted-1` GLA + `planted-2` S4; `planted-3` Mamba missed |
+| BM25 Top-60 RAG (6 neutral queries) | 58,429 | 27 / 80 | 1 / 3 (33.3%) | 100% (`1/1`) | 82.2% | `planted-1` GLA only |
+| Agentic 6-Query RAG | 96,062 | 19 / 80 | **0 / 3 (0.0%)** | 0% (`0/1` unrelated) | 99.3% (unrelated) | Missed all 3 planted errata |
+
 ### Track 2: 2026 arXiv Preprints & Pre-Submission Validation (`lineage check`)
 
 Every single finding is backed by real unmodified arXiv LaTeX, including **August–December 2026 preprints** and live pre-submission linting:
@@ -70,6 +80,7 @@ Scaling the exact same pipeline to **160 real arXiv LaTeX papers** (`14.1M` char
 
 - **Prompt tokens:** `3,715,577` | **Completion tokens:** `79,876` (`78,120` reasoning) | **Total:** **`3,795,453` tokens (94.9% of Savant 1.4's 4M window)**, strictly impossible on 1M/2M models.
 - Surfaced `94.5%–99.7%` Snap-verified catches including **Mamba length-extrapolation drift** (`2406.07522` ↔ `2406.02080`: 1M tokens vs. failing past 4K under incompatible regimes) and **SWA baseline omission** (`2505.03005` ↔ `2608.28444`). At this scale, `80/160` populated tombstones (`50%` paper-level recall) coexist with `341/350` verified readiness fields (`96.6%` Snap 1.3) and `4/11` candidate cross-paper conflicts surviving deterministic verification (`4/4` >= 75% Snap 1.3, `97.9%` avg; `7` dropped including `2` unknown paper IDs).
+- **Honest scope of Track 3:** At 3.72M tokens, all `80` populated tombstones and all `4` surviving conflicts came from the initial 80 papers (`0/80` new-paper tombstone recall), so Track 3 is a 4M capacity and degradation boundary test rather than a demonstration of new-paper recall.
 
 ### Track 4: Whole-Corpus Empirical Census (1.91M vs. 3.71M Tokens)
 
@@ -99,7 +110,11 @@ Researchers run `lineage check <draft.tex|arxiv-id> <corpusDir>` before NeurIPS/
 | Live Validation Run | Mode | Prompt Tokens | Verified Findings | Snap 1.3 | Outcome |
 |---|---|---:|---:|---:|---|
 | **LASP (`2404.02882`)** vs. 79 refs | `held-out` | `1,904,435` | **1** (`2312.06635 ↔ 2404.02882`) | **99.9%** | **Caught GLA gating inversion pre-submission** ([`CHECK.md`](results/80-papers/check-lasp/CHECK.md)) |
-| **Unseen Dec 16, 2026 (`2612.25687`)** vs. 80 refs | `external-arxiv` | `1,988,182` | **0** (`0` demoted) | N/A | **Clean pass, 0 false positives** ([`CHECK.md`](results/80-papers/check-2612.25687/CHECK.md)) |
+| **External Feb 2026 (`2602.04346`)** vs. 80 refs | `local-dir` | `1,918,919` (`1,899,264` cached = `98.98%`) | **2** (`InLine-Swin-B 82.0 vs 84.1` + `MALA` misattribution) | **99.6%** avg (`99.9%` + `99.4%`) | **Caught InLine baseline drift + MALA mechanism misattribution** ([`CHECK.md`](results/80-papers/check-2602.04346/CHECK.md)) |
+| **External Apr 2026 (`2604.20368`)** vs. 80 refs | `local-dir` | `1,920,343` (`1,899,264` cached = `98.90%`) | **0** (`1` candidate demoted live by verifier: `1` proven / `1` unproven) | N/A | **Live verifier demoted the unproven candidate** ([`CHECK.md`](results/80-papers/check-2604.20368/CHECK.md)) |
+| **External Dec 2026 (`2612.25687`)** vs. 80 refs | `external-arxiv` | `1,988,182` | **0** (`0` demoted) | N/A | **Clean pass, 0 false positives** ([`CHECK.md`](results/80-papers/check-2612.25687/CHECK.md)) |
+| **External Jan 2026 (`2601.07832`)** vs. 80 refs | `local-dir` | `1,924,931` | **0** (`0` demoted) | N/A | **Clean pass, 0 false positives** ([`CHECK.md`](results/80-papers/check-2601.07832/CHECK.md)) |
+| **External Mar 2026 (`2603.02727`)** vs. 80 refs | `local-dir` | `1,915,483` (`1,915,392` cached = `99.995%`) | **0** (`0` demoted) | N/A | **Clean pass, 0 false positives** ([`CHECK.md`](results/80-papers/check-2603.02727/CHECK.md)) |
 
 ---
 
@@ -168,13 +183,13 @@ node bin/lineage.mjs check 2404.02882 corpus --out out/check-lasp
 # 4. Run whole-corpus empirical census (optional --dry-run for exact ground truth)
 node scripts/benchmark-count-hay.mjs corpus --out out/count-hay --budget 3000000
 
-# 5. Run unit tests (12/12 passing)
+# 5. Run unit tests (13/13 passing)
 npm test
 ```
 
 ---
 
-## Repository Layout
+## Repository Layout & Reproducibility
 
 ```text
 bin/lineage.mjs            CLI: pack | audit | conflicts | snap | check | parse | verify | report
@@ -196,12 +211,14 @@ scripts/
   ablation-rag.mjs         Controlled BM25 Top-60 RAG ablation harness
   ablation-agentic.mjs     Controlled Agentic 6-Query RAG (+cached repair) ablation harness
   benchmark-count-hay.mjs  Whole-corpus empirical census runner (1.91M / 3.71M scaling benchmark)
+  benchmark-planted-check.mjs  Pre-registered clean-draft planted-errata recall benchmark (whole-corpus vs RAG)
   build-site.mjs           Generates docs/index.html monograph & interactive Fault-Line Graph
 results/
   80-papers/               Primary 1.92M-token verified corpus + 3-way ablation + live checks
+    manifest.json          80-paper SHA-256 LaTeX manifest
   160-papers/              4M-context stress track (3.72M prompt / 3.80M total tokens)
 docs/index.html            Interactive GitHub Pages monograph & Fault-Line Graph
-tests/lineage.test.mjs     Unit & CLI integration test suite (12/12 passing)
+tests/lineage.test.mjs     Unit & CLI integration test suite (13/13 passing)
 ```
 
 ---

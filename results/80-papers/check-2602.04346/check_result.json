@@ -1,0 +1,70 @@
+{
+  "draft": {
+    "id": "2602.04346",
+    "title": "2602.04346"
+  },
+  "mode": "local-dir",
+  "ref_papers": 80,
+  "usage": {
+    "prompt_tokens": 1918919,
+    "completion_tokens": 36027,
+    "total_tokens": 1954946,
+    "prompt_tokens_details": {
+      "cached_tokens": 1899264
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 35585
+    }
+  },
+  "mechanical": {
+    "proven": 4,
+    "unproven": 0
+  },
+  "snap": {
+    "model": "subq-snap-1.3",
+    "threshold": 0.75,
+    "conflictsChecked": 2,
+    "conflictsHighConf": 2,
+    "avgConflictConf": 0.9964,
+    "fieldsChecked": 0,
+    "fieldsHighConf": 0,
+    "avgFieldConf": 0,
+    "usage": {
+      "input_tokens": 607,
+      "output_tokens": 0,
+      "requests": 1
+    }
+  },
+  "conflicts": [
+    {
+      "type": "citation_telephone",
+      "paperA": {
+        "id": "2507.00698",
+        "quote": "Linear Attention entirely disregards the magnitude information of the Query",
+        "claim": "MALA attributes the linear-attention performance gap to the normalized formulation cancelling the Query's magnitude."
+      },
+      "paperB": {
+        "id": "2602.04346",
+        "quote": "MALA \\citep{mala} and NaLaFormer \\citep{nalaformer} also link this gap to information loss induced by non-negative feature maps.",
+        "claim": "The candidate attributes MALA's diagnosis to information loss caused by non-negative feature maps."
+      },
+      "why": "MALA's stated cause is magnitude neglect: the denominator normalization makes the attention weights independent of ||phi(Q)||, which is a property of the division, not of the non-negativity of the feature map. The candidate misattributes MALA's mechanism to the kernel constraint.",
+      "snap_confidence": 0.9941
+    },
+    {
+      "type": "baseline_drift",
+      "paperA": {
+        "id": "2412.06590",
+        "quote": "& ${224}^2$     & 88M       & 15.4G     & \\textbf{84.1\\,{\\scriptsize (+0.6)}}",
+        "claim": "InLine-Swin-B at 224^2, 88M parameters and 15.4G FLOPs reaches 84.1 top-1 accuracy."
+      },
+      "paperB": {
+        "id": "2602.04346",
+        "quote": "InLine-Swin-B \\citep{inline}  &88M    &15.4G   &82.0",
+        "claim": "The candidate reports InLine-Swin-B at 88M/15.4G with only 82.0 top-1 accuracy."
+      },
+      "why": "The candidate re-reports the InLine baseline as 82.0, 2.1 points below the original paper's 84.1 for the same parameter count and FLOPs; within the candidate's own table 82.0 is even lower than InLine-Swin-T (82.4), which is inconsistent with the InLine paper where the B variant is the stronger model.",
+      "snap_confidence": 0.9987
+    }
+  ]
+}

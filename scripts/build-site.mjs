@@ -32,6 +32,20 @@ const ablationAgentic = readJsonOpt(path.join(dir80, 'ablation_agentic.json'));
 
 const checkLasp = readJsonOpt(path.join(dir80, 'check-lasp', 'check_result.json'));
 const checkUnseen = readJsonOpt(path.join(dir80, 'check-2612.25687', 'check_result.json'));
+const plantedCheck = readJsonOpt(path.join(dir80, 'planted_check_benchmark.json'));
+
+const CHECK_RUN_META = [
+  { dir: 'check-lasp', label: 'LASP (<code>2404.02882</code>) vs. 79 refs', outcome: 'Caught GLA gating inversion pre-submission' },
+  { dir: 'check-2602.04346', label: 'External Feb 2026 (<code>2602.04346</code>) vs. 80 refs', outcome: 'Caught InLine-Swin-B <code>82.0</code> vs <code>84.1</code> (<code>99.9%</code> Snap) + <code>MALA</code> misattribution (<code>99.4%</code> Snap)' },
+  { dir: 'check-2604.20368', label: 'External Apr 2026 (<code>2604.20368</code>) vs. 80 refs', outcome: 'Live verifier demoted the unproven candidate' },
+  { dir: 'check-2612.25687', label: 'External Dec 2026 (<code>2612.25687</code>) vs. 80 refs', outcome: 'Clean pass, 0 false positives' },
+  { dir: 'check-2601.07832', label: 'External Jan 2026 (<code>2601.07832</code>) vs. 80 refs', outcome: 'Clean pass, 0 false positives' },
+  { dir: 'check-2603.02727', label: 'External Mar 2026 (<code>2603.02727</code>) vs. 80 refs', outcome: 'Clean pass, 0 false positives' },
+];
+const checkRuns = CHECK_RUN_META.map((meta) => ({
+  ...meta,
+  result: readJsonOpt(path.join(dir80, meta.dir, 'check_result.json')),
+}));
 
 const findings160 = readJsonOpt('results/160-papers/findings.json');
 const usage160 = readJsonOpt('results/160-papers/conflicts_usage.json');
@@ -48,6 +62,117 @@ const cacheHitPctOf = (u) => {
 const cacheHit80 = cacheHitPctOf(countHay80?.usage);
 const tok80M = countHay80 ? (countHay80.usage.prompt_tokens / 1e6).toFixed(2) : '1.91';
 const tok160M = countHay160 ? (countHay160.usage.prompt_tokens / 1e6).toFixed(2) : '3.71';
+
+const fmtInt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : 'n/a');
+const fmtPct1 = (n) => (typeof n === 'number' ? (n * 100).toFixed(1) + '%' : 'n/a');
+const cacheShare = (u) => {
+  const p = u?.prompt_tokens || 0;
+  const c = u?.prompt_tokens_details?.cached_tokens || 0;
+  if (!p || !c) return null;
+  const v = (c / p) * 100;
+  return (v > 99.99 ? v.toFixed(3) : v.toFixed(2)) + '%';
+};
+const promptCell = (u) => {
+  if (!u) return 'n/a';
+  const share = cacheShare(u);
+  if (!share) return fmtInt(u.prompt_tokens);
+  return fmtInt(u.prompt_tokens) + ' (' + fmtInt(u.prompt_tokens_details.cached_tokens) + ' cached = ' + share + ')';
+};
+
+function plantedCheckTableHtml() {
+  const arms = plantedCheck?.arms;
+  if (!arms) return '<p>Planted clean-draft benchmark JSON not found.</p>';
+  const { whole_corpus: whole, bm25_rag: bm25, agentic_rag: agentic } = arms;
+  const corpus = plantedCheck.corpus_papers || 80;
+  const labels = { 'planted-1': 'GLA', 'planted-2': 'S4', 'planted-3': 'Mamba' };
+  const hitMatrix = plantedCheck.hit_matrix || [];
+  const catchText = (armKey) => {
+    const hitRows = hitMatrix.filter((r) => r[armKey]?.hit);
+    if (!hitRows.length) return 'Missed all 3 planted errata';
+    const hits = hitRows.map((r) => `${r.id} ${labels[r.id] || ''}`.trim()).join(' + ');
+    const misses = hitMatrix
+      .filter((r) => !r[armKey]?.hit)
+      .map((r) => `${r.id} ${labels[r.id] || ''}`.trim());
+    if (!misses.length) return hits;
+    if (hitRows.length === 1) return `${hits} only`;
+    return `${hits}; ${misses.join(' + ')} missed`;
+  };
+  const recallText = (score) => `${score.hits} / ${score.total} (${fmtPct1(score.recall)})`;
+  const precisionText = (score) => {
+    const unrelated = score.matched_conflicts === 0 && score.false_positives > 0 ? ' unrelated' : '';
+    return `${Math.round(score.precision * 100)}% (${score.matched_conflicts}/${score.verified_conflicts}${unrelated})`;
+  };
+  const snapText = (arm) => (arm.snap?.avgConflictConf != null ? (arm.score.hits > 0 ? fmtPct1(arm.snap.avgConflictConf) : fmtPct1(arm.snap.avgConflictConf) + ' (unrelated)') : 'n/a');
+  const row = (label, arm, armKey, tokensCell, visibleCount, strong) => {
+    const b = (s) => (strong ? `<strong>${s}</strong>` : s);
+    const visible = `${visibleCount} / ${corpus}${visibleCount === corpus ? ' (100%)' : ''}`;
+    return `<tr>
+      <td>${b(label)}</td>
+      <td class="num">${b(tokensCell)}</td>
+      <td class="num">${b(visible)}</td>
+      <td class="num">${b(recallText(arm.score))}</td>
+      <td class="num">${b(precisionText(arm.score))}</td>
+      <td class="num">${b(snapText(arm))}</td>
+      <td>${b(catchText(armKey))}</td>
+    </tr>`;
+  };
+  return `<div class="tbl-wrap" style="margin-bottom:14px;">
+    <table>
+      <thead><tr>
+        <th>Arm (Same Draft, Same 80-Paper Corpus)</th>
+        <th class="num">Prompt Tokens</th>
+        <th class="num">Papers Visible</th>
+        <th class="num">Planted Recall</th>
+        <th class="num">Precision</th>
+        <th class="num">Avg Snap 1.3</th>
+        <th>Catches</th>
+      </tr></thead>
+      <tbody>
+        ${row('Whole-Corpus <code>lineage check</code> (1.92M)', whole, 'whole_corpus', promptCell(whole.usage), corpus, true)}
+        ${row('BM25 Top-60 RAG (6 neutral queries)', bm25, 'bm25_rag', fmtInt(bm25.usage.prompt_tokens), bm25.papers_touched, false)}
+        ${row('Agentic 6-Query RAG', agentic, 'agentic_rag', fmtInt(agentic.prompt_tokens), agentic.papers_touched, false)}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function checkRunsTableHtml() {
+  const rows = checkRuns.map((run) => {
+    const d = run.result;
+    if (!d) return `<tr><td><strong>${run.label}</strong></td><td colspan="5">Missing check_result.json</td></tr>`;
+    const conflicts = d.conflicts || [];
+    const proven = d.mechanical?.proven || 0;
+    const unproven = d.mechanical?.unproven || 0;
+    let findings;
+    if (conflicts.length) {
+      findings = `<strong>${conflicts.length}</strong>`;
+    } else if (unproven) {
+      findings = `<strong>0</strong> (${unproven} candidate demoted live by verifier: ${proven} proven / ${unproven} unproven)`;
+    } else {
+      findings = `<strong>0</strong> (0 demoted)`;
+    }
+    const snapCell = conflicts.length && d.snap
+      ? `<strong>${fmtPct1(d.snap.avgConflictConf)}</strong>${conflicts.length > 1 ? ' avg' : ''}`
+      : 'N/A';
+    return `<tr>
+      <td><strong>${run.label}</strong></td>
+      <td><code>${d.mode}</code></td>
+      <td class="num">${promptCell(d.usage)}</td>
+      <td class="num">${findings}</td>
+      <td class="num">${snapCell}</td>
+      <td>${run.outcome}</td>
+    </tr>`;
+  }).join('');
+  return `<div class="tbl-wrap" style="margin-bottom:22px;">
+    <table>
+      <thead><tr><th>Live Validation Run</th><th>Mode</th><th class="num">Prompt Tokens</th><th class="num">Verified Findings</th><th class="num">Snap 1.3</th><th>Outcome</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+const plantedCheckHtml = plantedCheckTableHtml();
+const checkRunsHtml = checkRunsTableHtml();
 const ledgerProven = ledger.filter((l) => l.status === 'proven').length;
 const ledgerDemoted = ledger.filter((l) => l.status === 'unproven').length;
 const ledgerAbsent = ledger.filter((l) => l.status === 'absent').length;
@@ -534,11 +659,17 @@ const html = `<!doctype html>
       </div>
       <div class="callout" id="track1-discovery-callout"></div>
 
+      <h4>Pre-Registered Clean-Draft Recall Benchmark (Non-Circular)</h4>
+      <p class="lead" style="margin-bottom:12px;">
+        To measure recall on known errata without contaminating the prompt, we started from the real <code>2601.07832</code> draft (which scored <code>0</code> conflicts on its own), planted <code>3</code> errata, and wrote them to <code>results/80-papers/planted_check_ground_truth.json</code> before any model call. All three arms use the exact <code>lineage check</code> prompt and verifier (<code>scripts/benchmark-planted-check.mjs</code>).
+      </p>
+      ${plantedCheckHtml}
+
       <h3>Track 2: 2026 arXiv Preprints &amp; Pre-Submission Validation (<code>lineage check</code>)</h3>
       <p class="lead" style="margin-bottom:12px;">
-        Verified on real 2026 arXiv preprints and live pre-submission linting, combining high recall on real errors with 0 false positives on the unseen Dec 16, 2026 preprint (2612.25687; n=2 total live check runs).
+        Verified on real 2026 arXiv preprints and live pre-submission linting (n=6 live check runs over the 79-80 paper reference corpus), combining catches on real errors with 0 false positives on clean drafts after live verifier demotion.
       </p>
-      <div id="perturb-panel"></div>
+      <div id="perturb-panel">${checkRunsHtml}</div>
 
       <h3>Track 3: 4M-Context Stress Track (160 Real Papers, 3.72M Prompt Tokens)</h3>
       <div id="scale160-panel"></div>
@@ -1122,19 +1253,6 @@ document.getElementById('ablation-3way-body').innerHTML = \`
   </tr>
 \`;
 
-document.getElementById('perturb-panel').innerHTML = \`
-  <div class="tbl-wrap" style="margin-bottom:22px;">
-    <table>
-      <thead><tr><th>Live Validation Case</th><th>Date / Regime</th><th class="num">Prompt Tokens</th><th>Outcome</th><th class="num">Snap 1.3</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Held-Out LASP (2404.02882)</strong> vs 79 refs</td><td>Pre-submission lint</td><td class="num">1,904,435</td><td>Caught GLA gating inversion (<code>2312.06635 &harr; 2404.02882</code>)</td><td class="num"><span class="pill high">99.9%</span></td></tr>
-        <tr><td><strong>Unseen Preprint (2612.25687)</strong> vs 80 refs</td><td>Dec 16, 2026 (unseen)</td><td class="num">1,988,182</td><td>Clean pass: 0 false positives, 0 demoted quotes</td><td class="num"><span class="pill high">0 FP</span></td></tr>
-        <tr><td><strong>Aug 2026 MMLU Aliasing</strong> (2608.28444)</td><td>Aug 2026 arXiv</td><td class="num">1,917,734</td><td>5-shot vs zero-shot MMLU comparison (<code>2510.05901</code>)</td><td class="num"><span class="pill high">99.9%</span></td></tr>
-        <tr><td><strong>Aug 2026 Swin-T/Swin-B</strong> (2608.07616)</td><td>Aug 2026 arXiv</td><td class="num">1,917,734</td><td>28.3M Swin-T row mislabeled as 88M Swin-B (<code>2501.16182</code>)</td><td class="num"><span class="pill high">99.4%</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-\`;
 
 const scaleEl = document.getElementById('scale160-panel');
 if (s160) {
@@ -1162,7 +1280,7 @@ if (s160) {
       '</p>',
       '<ul style="margin:0;padding-left:18px;font-size:13.5px;color:var(--ink);">' + conflictItems + '</ul>',
       '<div class="callout" style="margin:12px 0 0;">',
-        'At this scale: <strong>' + pop + '/' + s160.papers + ' populated tombstones</strong> (' + popPct + '% paper-level recall), <strong>' + (snap160.fieldsHighConf ?? 0) + '/' + (snap160.fieldsChecked ?? 0) + ' verified readiness fields</strong> at ' + pct(snap160.avgFieldConf) + ' Snap 1.3, and <strong>' + (snap160.conflictsHighConf ?? 0) + '/11 candidate conflicts verified</strong> (4/4 >= 75% at ' + pct(snap160.avgConflictConf) + ' avg Snap 1.3; 7 dropped including 2 unknown IDs).',
+        'At this scale: <strong>' + pop + '/' + s160.papers + ' populated tombstones</strong> (' + popPct + '% paper-level recall), <strong>' + (snap160.fieldsHighConf ?? 0) + '/' + (snap160.fieldsChecked ?? 0) + ' verified readiness fields</strong> at ' + pct(snap160.avgFieldConf) + ' Snap 1.3, and <strong>' + (snap160.conflictsHighConf ?? 0) + '/11 candidate conflicts verified</strong> (4/4 >= 75% at ' + pct(snap160.avgConflictConf) + ' avg Snap 1.3; 7 dropped including 2 unknown IDs). At ' + (s160.prompt_tokens / 1e6).toFixed(2) + 'M tokens, all <strong>' + pop + '</strong> populated tombstones and all <strong>' + (s160.conflicts || []).length + '</strong> surviving conflicts came from the initial 80 papers (<strong>0/' + (s160.papers - pop) + '</strong> new-paper tombstone recall), so Track 3 is a 4M capacity and degradation boundary test.',
       '</div>',
     '</div>',
   ].join('');

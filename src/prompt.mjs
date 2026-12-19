@@ -24,7 +24,7 @@ export function buildConflictPrompt({ digest, paperCount }) {
 The full LaTeX source of all ${paperCount} papers is attached. Below is the tombstone digest extracted from them:
 ${rows}
 
-Your job is to report only clear, high-signal cross-paper factual errors, table corruptions, citation inversions, or concrete protocol/comparability mismatches that ONLY a whole-corpus reader holding all ${paperCount} papers at once can spot. If none exist, return {"conflicts": []} rather than padding with weak scope differences. Look across all 6 categories:
+Your job is to thoroughly audit all ${paperCount} papers and surface every distinct, high-signal cross-paper finding that ONLY a whole-corpus reader holding all ${paperCount} papers at once can spot. Look across all 6 categories:
 1. incompatible_baseline: paper A claims to beat baseline X, but X was configured (compute budget, hyperparameters, data, sequence length) differently in A than in B, which also evaluates X.
 2. metric_aliasing: the same metric name (e.g. MMLU, perplexity, accuracy) is computed differently across A and B (5-shot vs 0-shot, SentencePiece-renormalized vs raw perplexity, acc vs acc_norm, different tokenizers).
 3. split_mismatch: the same dataset or benchmark is evaluated on incompatible splits, subsets, or context-length regimes.
@@ -37,12 +37,12 @@ CRITICAL VERBATIM QUOTE RULES (every quote is mechanically substring-checked aga
 - Keep any LaTeX commands inside the span (like \\textit{...}, \\cite{...}, $...$) EXACTLY as written, OR choose a clean contiguous prose span inside one sentence that has no LaTeX commands.
 - NEVER paraphrase, NEVER normalize punctuation/hyphens, NEVER drop words or \\cite{} macros, NEVER use ellipses (...), and NEVER stitch two non-adjacent clauses together.
 - Both paperA.id and paperB.id MUST be exact arXiv IDs from the attached corpus, and each pair must be distinct.
-- Report only clear, high-signal cross-paper factual errors, table corruptions, citation inversions, or concrete protocol/comparability mismatches spanning multiple papers and categories. If none exist, return {"conflicts": []} rather than padding with weak scope differences.`;
+- Be thorough across all ${paperCount} papers and all 6 categories: surface every concrete factual error, table corruption, citation inversion, or protocol/comparability discrepancy backed by exact verbatim quotes (no artificial quota, and do not pad with generic framing differences).`;
 }
 
 export function buildConflictReminder() {
   return `REMINDER: Return ONE JSON object only: {"conflicts":[{"type":"incompatible_baseline|metric_aliasing|split_mismatch|buried_contradiction|baseline_drift|citation_telephone","paperA":{"id":"","quote":"","claim":""},"paperB":{"id":"","quote":"","claim":""},"why":""}]}
-Report only clear, high-signal cross-paper factual errors, table corruptions, citation inversions, or concrete protocol/comparability mismatches; return {"conflicts": []} if none exist rather than padding with weak scope differences. Every quote MUST be an exact contiguous substring copied verbatim from that paper's LaTeX (keep macros intact or pick a macro-free contiguous span). No prose, no code fences.`;
+Be thorough across all 6 categories and report every concrete, verbatim-backed discrepancy you find across distinct paper pairs (no artificial quota, and do not pad with generic framing differences). Every quote MUST be an exact contiguous substring copied verbatim from that paper's LaTeX (keep macros intact or pick a macro-free contiguous span). No prose, no code fences.`;
 }
 
 export function buildPrompt({ papers, chunkCount = 1 }) {

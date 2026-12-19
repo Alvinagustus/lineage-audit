@@ -1,0 +1,25 @@
+{
+  "draft": {
+    "id": "2601.07832",
+    "title": "2601.07832"
+  },
+  "mode": "local-dir",
+  "ref_papers": 80,
+  "usage": {
+    "prompt_tokens": 1924931,
+    "completion_tokens": 34207,
+    "total_tokens": 1959138,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 34199
+    }
+  },
+  "mechanical": {
+    "proven": 0,
+    "unproven": 0
+  },
+  "snap": null,
+  "conflicts": []
+}
